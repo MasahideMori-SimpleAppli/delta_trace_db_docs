@@ -14,7 +14,7 @@ Contents: [Common arguments](#common-arguments) · [add](#add) · [search / sear
 
 | Argument | Meaning |
 |---|---|
-| `target` | Collection name. A missing collection is created automatically. |
+| `target` | Collection name. Only `add`, `addCsv`, `clearAdd` and `clearAddCsv` create a missing collection; other queries treat it as empty. |
 | `query_node` | Condition (see `conditions_and_sort.md`). |
 | `sort_obj` | `SingleSort` or `MultiSort`. |
 | `return_data` | Return the added / changed / deleted items in `result`. Default `False`. |

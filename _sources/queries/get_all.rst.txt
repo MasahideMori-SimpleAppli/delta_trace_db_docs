@@ -235,7 +235,7 @@ Example output:
 Notes
 ----------------------------
 
-- Collections are automatically created if they do not exist.
+- If the collection does not exist, it is not created, and the query works as on an empty collection.
 - Paging can be controlled using **offset**, **startAfter**, or **endBefore**:
 
   - :code:`offset`

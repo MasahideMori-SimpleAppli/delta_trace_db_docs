@@ -408,7 +408,7 @@ Notes
 - **limit** restricts the number of returned results.
 - **searchOne** stops when the first matching item is found — useful for exact lookups.
 - **cause** can be specified for auditing or for tracking the initiator of a query.
-- Collections are automatically created if they do not exist.
+- If the collection does not exist, it is not created, and the query works as on an empty collection.
 - Nested fields in objects can be accessed using **dot notation**. For example, to access {"a": {"b": "c"}}, use :code:`"a.b"` as the field name.
 
 API
