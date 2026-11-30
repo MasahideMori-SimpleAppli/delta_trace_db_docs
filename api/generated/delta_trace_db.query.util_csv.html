@@ -44,7 +44,7 @@
 <td><p>(en) The kind of error found while reading a CSV file.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#delta_trace_db.query.util_csv.UtilCsv" title="delta_trace_db.query.util_csv.UtilCsv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UtilCsv</span></code></a>()</p></td>
-<td><p>(en) Reads CSV text into items for DeltaTraceDB.</p></td>
+<td><p>(en) Converts between CSV text and items of DeltaTraceDB.</p></td>
 </tr>
 </tbody>
 </table>
@@ -117,10 +117,45 @@
 <dt class="sig sig-object py" id="delta_trace_db.query.util_csv.UtilCsv">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">delta_trace_db.query.util_csv.</span></span><span class="sig-name descname"><span class="pre">UtilCsv</span></span><a class="headerlink" href="#delta_trace_db.query.util_csv.UtilCsv" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>(en) Reads CSV text into items for DeltaTraceDB.
-This is used by the addCsv and clearAddCsv queries.</p>
-<p>(ja) CSV のテキストを DeltaTraceDB の要素に変換します。
-addCsv 及び clearAddCsv クエリで使用されます。</p>
+<p>(en) Converts between CSV text and items of DeltaTraceDB.
+Reading is used by the addCsv and clearAddCsv queries.</p>
+<p>(ja) CSV のテキストと DeltaTraceDB の要素を相互に変換します。
+読み込みは addCsv 及び clearAddCsv クエリで使用されます。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.query.util_csv.UtilCsv.from_items">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#delta_trace_db.query.util_csv.UtilCsv.from_items" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Converts a list of dicts to CSV text. This is the reverse of to_items.
+The first record is the header, and the columns are the top-level keys of
+all items in the order they first appear.
+Values are written as follows: None and missing keys as empty cells,
+strings as they are, bools as ‘true’ / ‘false’, ints in decimal,
+floats in plain notation without exponent (e.g. ‘10000000000000000.0’,
+‘0.00001’, and ‘NaN’, ‘Infinity’, ‘-Infinity’), and dicts and lists as
+JSON without spaces, at any depth. The output is the same as the Dart version.
+Records end with CRLF, and only values that contain a comma,
+a double quote or a line break are enclosed in double quotes.
+With only one column, an empty value is written as ‘””’, so that it is
+not read as an empty line. No BOM is added.</p>
+<p>(ja) dict のリストを CSV のテキストに変換します。to_items の逆の変換です。
+最初のレコードはヘッダーで、列は全要素の第1階層のキーを最初に出てきた順で
+並べたものです。値は次のように書きます：None とキーが無い場合は空のセル、
+文字列はそのまま、bool は ‘true’ / ‘false’、int は10進数、float は指数を
+使わない表記（例：’10000000000000000.0’、’0.00001’、及び ‘NaN’、’Infinity’、
+‘-Infinity’）、dict とリストは深さに関係なく空白無しの JSON。
+出力は Dart 版と同じです。各レコードは CRLF で終わり、カンマ、
+ダブルクォート、改行を含む値だけをダブルクォートで囲みます。
+列が1つだけの場合、空の値は空行と読まれないように ‘””’ と書きます。
+BOM は付けません。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>items</strong> (<em>List</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – The items to convert.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If a value cannot be converted, such as a datetime, or NaN in a dict or list.</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.query.util_csv.UtilCsv.to_items">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">to_items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#delta_trace_db.query.util_csv.UtilCsv.to_items" title="Link to this definition">¶</a></dt>
@@ -130,13 +165,15 @@ a dict of {column name: cell text}. All values are kept as strings.
 Values are separated by commas, may be enclosed in double quotes
 (‘””’ inside quotes is a quote, and quoted values may contain line breaks),
 and lines end with LF, CRLF or CR. A leading BOM and trailing empty lines
-are ignored.</p>
+are ignored. A line of only ‘””’ is not an empty line, but a record with
+an empty value.</p>
 <p>(ja) CSV のテキストを dict のリストに変換します。
 最初のレコードをヘッダーとし、以降の各レコードを {列名: セルの文字列} の
 dict にします。値は全て文字列のままです。
 値はカンマ区切りで、ダブルクォートで囲めます（囲んだ中の ‘””’ は引用符1つで、
 改行も含められます）。行末は LF、CRLF、CR のいずれかです。
-先頭の BOM と末尾の空行は無視します。</p>
+先頭の BOM と末尾の空行は無視します。’””’ だけの行は空行ではなく、
+空の値を持つレコードです。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – The CSV text.</p>

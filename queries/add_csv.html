@@ -55,7 +55,8 @@ the imported data as it was given.</p>
 (for example, with <code class="code docutils literal notranslate"><span class="pre">conformToTemplate</span></code> or <code class="code docutils literal notranslate"><span class="pre">update</span></code>).</p></li>
 <li><p>Values are separated by commas and may be enclosed in double quotes.
 Inside quotes, <code class="code docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> is a quote, and line breaks may be included.</p></li>
-<li><p>Lines end with LF, CRLF or CR. A leading BOM and trailing empty lines are ignored.</p></li>
+<li><p>Lines end with LF, CRLF or CR. A leading BOM and trailing empty lines are ignored.
+A line of only <code class="code docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> is not an empty line, but a row with an empty value.</p></li>
 </ul>
 <p>If the CSV is invalid, the query fails and <strong>nothing is changed</strong>
 (a new collection is not created either). The <code class="code docutils literal notranslate"><span class="pre">errorMessage</span></code> of the result is one of:</p>
@@ -158,6 +159,82 @@ is the number of cleared items plus the number of added items.</p></li>
 <li><p>To allow these queries on a server, add <code class="code docutils literal notranslate"><span class="pre">addCsv</span></code> / <code class="code docutils literal notranslate"><span class="pre">clearAddCsv</span></code> to the
 <code class="code docutils literal notranslate"><span class="pre">Permission</span></code> of the collection.</p></li>
 </ul>
+</section>
+<section id="exporting-to-csv">
+<span id="export-to-csv"></span><h2>Exporting to CSV<a class="headerlink" href="#exporting-to-csv" title="Link to this heading">¶</a></h2>
+<p><code class="code docutils literal notranslate"><span class="pre">UtilCsv.fromItems</span></code> (Python: <code class="code docutils literal notranslate"><span class="pre">UtilCsv.from_items</span></code>) converts items to CSV text.
+This is the reverse of <code class="code docutils literal notranslate"><span class="pre">UtilCsv.toItems</span></code>, and is useful for moving data to SQL databases
+or spreadsheets. It is a utility function, not a query.</p>
+<ul class="simple">
+<li><p>The first record is the header. The columns are the top-level keys of all items,
+in the order they first appear.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">null</span></code> / <code class="code docutils literal notranslate"><span class="pre">None</span></code> and missing keys are empty cells, strings are written as they are,
+booleans as <code class="code docutils literal notranslate"><span class="pre">true</span></code> / <code class="code docutils literal notranslate"><span class="pre">false</span></code>, and integers in decimal.</p></li>
+<li><p>Floating-point numbers are written <strong>without exponent</strong> (e.g. <code class="code docutils literal notranslate"><span class="pre">10000000000000000.0</span></code>, <code class="code docutils literal notranslate"><span class="pre">0.00001</span></code>),
+so that they can also be read with <code class="code docutils literal notranslate"><span class="pre">decimal_</span></code> and <code class="code docutils literal notranslate"><span class="pre">rational_</span></code>.
+Non-finite values are <code class="code docutils literal notranslate"><span class="pre">NaN</span></code>, <code class="code docutils literal notranslate"><span class="pre">Infinity</span></code> and <code class="code docutils literal notranslate"><span class="pre">-Infinity</span></code>.</p></li>
+<li><p><strong>Nested maps and lists are written as JSON without spaces in one cell</strong>, at any depth
+(e.g. <code class="code docutils literal notranslate"><span class="pre">{&quot;city&quot;:&quot;Tokyo&quot;}</span></code>). They can be loaded into a JSON column of a SQL database.</p></li>
+<li><p>Records end with CRLF. Only values that contain a comma, a double quote or a line break
+are enclosed in double quotes. With only one column, an empty value is written as <code class="code docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+<li><p>The output is the same in the Dart and Python versions, except for numbers inside JSON,
+which are written in the standard way of each language (e.g. <code class="code docutils literal notranslate"><span class="pre">1e+16</span></code> in Python).</p></li>
+<li><p>A BOM is not added. Add <code class="code docutils literal notranslate"><span class="pre">uFEFF</span></code> at the beginning if the application that opens the file needs it.</p></li>
+<li><p>A value that cannot be converted (e.g. a <code class="code docutils literal notranslate"><span class="pre">DateTime</span></code>, or <code class="code docutils literal notranslate"><span class="pre">NaN</span></code> inside a map or list)
+raises an error (Dart: <code class="code docutils literal notranslate"><span class="pre">ArgumentError</span></code>, Python: <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>).</p></li>
+</ul>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Dart</label><div class="sd-tab-content docutils">
+<div class="highlight-dart notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="s1">&#39;package:delta_trace_db/delta_trace_db.dart&#39;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DeltaTraceDatabase</span><span class="p">();</span>
+<span class="w">  </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="nl">target:</span><span class="w"> </span><span class="s1">&#39;users&#39;</span><span class="p">,</span><span class="w"> </span><span class="nl">rawAddData:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="s1">&#39;id&#39;</span><span class="o">:</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">      </span><span class="s1">&#39;name&#39;</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Ann&#39;</span><span class="p">,</span>
+<span class="w">      </span><span class="s1">&#39;active&#39;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="s1">&#39;address&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="s1">&#39;city&#39;</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Tokyo&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;geo&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="s1">&#39;lat&#39;</span><span class="o">:</span><span class="w"> </span><span class="m">35.5</span><span class="p">}},</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="o">:</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;name&#39;</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Bob, Jr.&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;score&#39;</span><span class="o">:</span><span class="w"> </span><span class="m">0.00001</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;tags&#39;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;b&#39;</span><span class="p">]},</span>
+<span class="w">  </span><span class="p">]).</span><span class="n">build</span><span class="p">());</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">getAll</span><span class="p">(</span><span class="nl">target:</span><span class="w"> </span><span class="s1">&#39;users&#39;</span><span class="p">).</span><span class="n">build</span><span class="p">()).</span><span class="n">result</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">csv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UtilCsv</span><span class="p">.</span><span class="n">fromItems</span><span class="p">(</span><span class="n">items</span><span class="p">);</span>
+<span class="w">  </span><span class="n">print</span><span class="p">(</span><span class="n">csv</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Python</label><div class="sd-tab-content docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">delta_trace_db</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeltaTraceDatabase</span><span class="p">,</span> <span class="n">RawQueryBuilder</span><span class="p">,</span> <span class="n">UtilCsv</span>
+
+<span class="n">db</span> <span class="o">=</span> <span class="n">DeltaTraceDatabase</span><span class="p">()</span>
+<span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="s2">&quot;users&quot;</span><span class="p">,</span> <span class="n">raw_add_data</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Ann&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;active&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="s2">&quot;Tokyo&quot;</span><span class="p">,</span> <span class="s2">&quot;geo&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="mf">35.5</span><span class="p">}},</span>
+    <span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Bob, Jr.&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span><span class="p">:</span> <span class="mf">0.00001</span><span class="p">,</span> <span class="s2">&quot;tags&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">]},</span>
+<span class="p">])</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="n">items</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">get_all</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="s2">&quot;users&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span><span class="o">.</span><span class="n">result</span>
+<span class="n">csv</span> <span class="o">=</span> <span class="n">UtilCsv</span><span class="o">.</span><span class="n">from_items</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">csv</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>id,name,active,address,score,tags
+1,Ann,true,&quot;{&quot;&quot;city&quot;&quot;:&quot;&quot;Tokyo&quot;&quot;,&quot;&quot;geo&quot;&quot;:{&quot;&quot;lat&quot;&quot;:35.5}}&quot;,,
+2,&quot;Bob, Jr.&quot;,,,0.00001,&quot;[&quot;&quot;a&quot;&quot;,&quot;&quot;b&quot;&quot;]&quot;
+</pre></div>
+</div>
 </section>
 <section id="api">
 <h2>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>

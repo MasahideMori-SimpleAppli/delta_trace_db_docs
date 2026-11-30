@@ -192,6 +192,21 @@ final bad = db.executeQuery(QueryBuilder.addCsv(target: "items", csvText: "id,na
 print(bad.errorMessage); // CsvFormatError(columnCount, line 2)
 ```
 
+`UtilCsv.fromItems(items)` is the reverse: it converts items (e.g. the `result` of a `getAll` query) to CSV text
+for SQL databases or spreadsheets. The columns are the top-level keys in the order they first appear;
+null and missing keys are empty cells, bools are `true` / `false`, doubles are written without exponent,
+and nested maps and lists are JSON in one cell. Records end with CRLF, and no BOM is added.
+It throws `ArgumentError` for a value that cannot be converted (e.g. a `DateTime`).
+Requires DeltaTraceDB 0.7.0 or later.
+
+```dart
+final csv = UtilCsv.fromItems([
+  {"id": 1, "user": {"name": "Ann"}, "score": 1e16},
+  {"id": 2, "tags": ["a", "b"]},
+]);
+print(csv.replaceAll("\r\n", "|")); // id,user,score,tags|1,"{""name"":""Ann""}",10000000000000000.0,|2,,,"[""a"",""b""]"|
+```
+
 ## conformToTemplate
 
 Changes the shape of every item: fields missing from `template` are deleted, and fields only in

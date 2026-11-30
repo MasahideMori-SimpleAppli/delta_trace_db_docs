@@ -24,6 +24,7 @@ CSV format:
 - Values are separated by commas and may be enclosed in double quotes.
   Inside quotes, :code:`""` is a quote, and line breaks may be included.
 - Lines end with LF, CRLF or CR. A leading BOM and trailing empty lines are ignored.
+  A line of only :code:`""` is not an empty line, but a row with an empty value.
 
 If the CSV is invalid, the query fails and **nothing is changed**
 (a new collection is not created either). The :code:`errorMessage` of the result is one of:
@@ -127,6 +128,84 @@ Notes
 - Both queries can be used in a transaction.
 - To allow these queries on a server, add :code:`addCsv` / :code:`clearAddCsv` to the
   :code:`Permission` of the collection.
+
+.. _export-to-csv:
+
+Exporting to CSV
+----------------------------
+
+:code:`UtilCsv.fromItems` (Python: :code:`UtilCsv.from_items`) converts items to CSV text.
+This is the reverse of :code:`UtilCsv.toItems`, and is useful for moving data to SQL databases
+or spreadsheets. It is a utility function, not a query.
+
+- The first record is the header. The columns are the top-level keys of all items,
+  in the order they first appear.
+- :code:`null` / :code:`None` and missing keys are empty cells, strings are written as they are,
+  booleans as :code:`true` / :code:`false`, and integers in decimal.
+- Floating-point numbers are written **without exponent** (e.g. :code:`10000000000000000.0`, :code:`0.00001`),
+  so that they can also be read with :code:`decimal_` and :code:`rational_`.
+  Non-finite values are :code:`NaN`, :code:`Infinity` and :code:`-Infinity`.
+- **Nested maps and lists are written as JSON without spaces in one cell**, at any depth
+  (e.g. :code:`{"city":"Tokyo"}`). They can be loaded into a JSON column of a SQL database.
+- Records end with CRLF. Only values that contain a comma, a double quote or a line break
+  are enclosed in double quotes. With only one column, an empty value is written as :code:`""`.
+- The output is the same in the Dart and Python versions, except for numbers inside JSON,
+  which are written in the standard way of each language (e.g. :code:`1e+16` in Python).
+- A BOM is not added. Add :code:`\uFEFF` at the beginning if the application that opens the file needs it.
+- A value that cannot be converted (e.g. a :code:`DateTime`, or :code:`NaN` inside a map or list)
+  raises an error (Dart: :code:`ArgumentError`, Python: :code:`ValueError`).
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+        import 'package:delta_trace_db/delta_trace_db.dart';
+
+        void main() {
+          final db = DeltaTraceDatabase();
+          db.executeQuery(RawQueryBuilder.add(target: 'users', rawAddData: [
+            {
+              'id': 1,
+              'name': 'Ann',
+              'active': true,
+              'address': {'city': 'Tokyo', 'geo': {'lat': 35.5}},
+            },
+            {'id': 2, 'name': 'Bob, Jr.', 'score': 0.00001, 'tags': ['a', 'b']},
+          ]).build());
+          final items = db.executeQuery(RawQueryBuilder.getAll(target: 'users').build()).result;
+          final csv = UtilCsv.fromItems(items);
+          print(csv);
+        }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+        from delta_trace_db import DeltaTraceDatabase, RawQueryBuilder, UtilCsv
+
+        db = DeltaTraceDatabase()
+        db.execute_query(RawQueryBuilder.add(target="users", raw_add_data=[
+            {
+                "id": 1,
+                "name": "Ann",
+                "active": True,
+                "address": {"city": "Tokyo", "geo": {"lat": 35.5}},
+            },
+            {"id": 2, "name": "Bob, Jr.", "score": 0.00001, "tags": ["a", "b"]},
+        ]).build())
+        items = db.execute_query(RawQueryBuilder.get_all(target="users").build()).result
+        csv = UtilCsv.from_items(items)
+        print(csv)
+
+Output:
+
+.. code-block:: text
+
+    id,name,active,address,score,tags
+    1,Ann,true,"{""city"":""Tokyo"",""geo"":{""lat"":35.5}}",,
+    2,"Bob, Jr.",,,0.00001,"[""a"",""b""]"
 
 API
 ----------------------------
