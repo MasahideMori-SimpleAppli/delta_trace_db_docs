@@ -70,6 +70,83 @@ See :doc:`../queries/comparison_nodes` for details.
 
 Invalid date-times such as month 13 or hour 24 are treated as conversion failures.
 
+.. _searching-by-month:
+
+Searching by Month
+------------------
+
+The labels of ``month`` groups in ``aggregate`` queries (e.g. ``2026-10``) are not date-times,
+and cannot be used as compare values.
+To search the items of a month, use the start of the month (``>=``) and the start of the next month (``<``),
+in the same time zone as ``utcOffsetMinutes`` / ``utc_offset_minutes`` of the grouping.
+With ``<`` and the start of the next month, the whole last day of the month is included.
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+        import 'package:delta_trace_db/delta_trace_db.dart';
+
+        void main() {
+          final db = DeltaTraceDatabase();
+          db.executeQuery(RawQueryBuilder.add(target: "orders", rawAddData: [
+            {"orderedAt": "2026-09-30T23:00:00+09:00"},
+            {"orderedAt": "2026-10-01T00:00:00+09:00"},
+            {"orderedAt": "2026-10-31T23:59:59+09:00"},
+            {"orderedAt": "2026-11-01T00:00:00+09:00"},
+          ]).build());
+          // The label of a month group made with utcOffsetMinutes: 540 (Japan).
+          const label = "2026-10";
+          final parts = label.split("-");
+          final year = int.parse(parts[0]);
+          final month = int.parse(parts[1]);
+          const offset = Duration(minutes: 540);
+          // The start of the month and of the next month in Japan time.
+          final start = DateTime.utc(year, month, 1).subtract(offset);
+          final end = DateTime.utc(year, month + 1, 1).subtract(offset);
+          final r = db.executeQuery(RawQueryBuilder.search(
+            target: "orders",
+            queryNode: AndNode([
+              FieldGreaterThanOrEqual("orderedAt", start),
+              FieldLessThan("orderedAt", end),
+            ]),
+          ).build());
+          print(r.hitCount); // 2
+        }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+        from datetime import datetime, timedelta, timezone
+
+        from delta_trace_db import AndNode, DeltaTraceDatabase, FieldGreaterThanOrEqual, FieldLessThan, RawQueryBuilder
+
+        db = DeltaTraceDatabase()
+        db.execute_query(RawQueryBuilder.add(target="orders", raw_add_data=[
+            {"orderedAt": "2026-09-30T23:00:00+09:00"},
+            {"orderedAt": "2026-10-01T00:00:00+09:00"},
+            {"orderedAt": "2026-10-31T23:59:59+09:00"},
+            {"orderedAt": "2026-11-01T00:00:00+09:00"},
+        ]).build())
+        # The label of a month group made with utc_offset_minutes=540 (Japan).
+        label = "2026-10"
+        year, month = map(int, label.split("-"))
+        jst = timezone(timedelta(minutes=540))
+        # The start of the month and of the next month in Japan time.
+        start = datetime(year, month, 1, tzinfo=jst)
+        end = datetime(year + month // 12, month % 12 + 1, 1, tzinfo=jst)
+        r = db.execute_query(RawQueryBuilder.search(
+            target="orders",
+            query_node=AndNode([
+                FieldGreaterThanOrEqual("orderedAt", start),
+                FieldLessThan("orderedAt", end),
+            ]),
+        ).build())
+        print(r.hit_count)  # 2
+
 Practical Notes
 ---------------
 

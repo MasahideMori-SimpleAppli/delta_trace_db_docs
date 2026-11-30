@@ -46,7 +46,7 @@ print(node.evaluate({"age": 30, "city": "Osaka", "banned": false})); // true
 | Value | Comparison |
 |---|---|
 | `auto_` (default) | Values as they are, without conversion. |
-| `datetime_` | Both parsed as ISO 8601 and compared as date-times. Set automatically when the value is a `DateTime`. |
+| `datetime_` | The field value is parsed as ISO 8601 and compared with the compare value, which must be a `DateTime` (a string compare value never matches). Set automatically when the value is a `DateTime`. |
 | `int_` | Both converted to integers. |
 | `floatStrict_` | Both converted to doubles, compared exactly. |
 | `floatEpsilon12_` | Doubles; equal if the difference is below 1e-12. |

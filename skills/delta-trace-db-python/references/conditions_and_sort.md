@@ -49,7 +49,7 @@ Member names are written exactly as below (camelCase with a trailing underscore)
 | Value | Comparison |
 |---|---|
 | `auto_` (default) | Values as they are, without conversion. |
-| `datetime_` | Both parsed as ISO 8601 and compared as datetimes. Set automatically when the value is a `datetime`. |
+| `datetime_` | The field value is parsed as ISO 8601 and compared with the compare value, which must be a `datetime` (a string compare value never matches). Set automatically when the value is a `datetime`. |
 | `int_` | Both converted to int. |
 | `floatStrict_` | Both converted to float, compared exactly. |
 | `floatEpsilon12_` | Float; equal if the difference is below 1e-12. |

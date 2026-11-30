@@ -104,6 +104,82 @@ on the node or sort. Naive values are then interpreted as times at UTC + that ma
 See <a class="reference internal" href="../queries/comparison_nodes.html"><span class="doc">Comparison Nodes</span></a> for details.</p>
 <p>Invalid date-times such as month 13 or hour 24 are treated as conversion failures.</p>
 </section>
+<section id="searching-by-month">
+<span id="id1"></span><h2>Searching by Month<a class="headerlink" href="#searching-by-month" title="Link to this heading">¶</a></h2>
+<p>The labels of <code class="docutils literal notranslate"><span class="pre">month</span></code> groups in <code class="docutils literal notranslate"><span class="pre">aggregate</span></code> queries (e.g. <code class="docutils literal notranslate"><span class="pre">2026-10</span></code>) are not date-times,
+and cannot be used as compare values.
+To search the items of a month, use the start of the month (<code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>) and the start of the next month (<code class="docutils literal notranslate"><span class="pre">&lt;</span></code>),
+in the same time zone as <code class="docutils literal notranslate"><span class="pre">utcOffsetMinutes</span></code> / <code class="docutils literal notranslate"><span class="pre">utc_offset_minutes</span></code> of the grouping.
+With <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and the start of the next month, the whole last day of the month is included.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Dart</label><div class="sd-tab-content docutils">
+<div class="highlight-dart notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="s1">&#39;package:delta_trace_db/delta_trace_db.dart&#39;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DeltaTraceDatabase</span><span class="p">();</span>
+<span class="w">  </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="nl">target:</span><span class="w"> </span><span class="s2">&quot;orders&quot;</span><span class="p">,</span><span class="w"> </span><span class="nl">rawAddData:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2026-09-30T23:00:00+09:00&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2026-10-01T00:00:00+09:00&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2026-10-31T23:59:59+09:00&quot;</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2026-11-01T00:00:00+09:00&quot;</span><span class="p">},</span>
+<span class="w">  </span><span class="p">]).</span><span class="n">build</span><span class="p">());</span>
+<span class="w">  </span><span class="c1">// The label of a month group made with utcOffsetMinutes: 540 (Japan).</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2026-10&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">label</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="m">0</span><span class="p">]);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">month</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="m">1</span><span class="p">]);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">minutes:</span><span class="w"> </span><span class="m">540</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// The start of the month and of the next month in Japan time.</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">utc</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">month</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">).</span><span class="n">subtract</span><span class="p">(</span><span class="n">offset</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">utc</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">month</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">).</span><span class="n">subtract</span><span class="p">(</span><span class="n">offset</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">search</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">target:</span><span class="w"> </span><span class="s2">&quot;orders&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nl">queryNode:</span><span class="w"> </span><span class="n">AndNode</span><span class="p">([</span>
+<span class="w">      </span><span class="n">FieldGreaterThanOrEqual</span><span class="p">(</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">),</span>
+<span class="w">      </span><span class="n">FieldLessThan</span><span class="p">(</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">),</span>
+<span class="w">    </span><span class="p">]),</span>
+<span class="w">  </span><span class="p">).</span><span class="n">build</span><span class="p">());</span>
+<span class="w">  </span><span class="n">print</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">hitCount</span><span class="p">);</span><span class="w"> </span><span class="c1">// 2</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Python</label><div class="sd-tab-content docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">delta_trace_db</span><span class="w"> </span><span class="kn">import</span> <span class="n">AndNode</span><span class="p">,</span> <span class="n">DeltaTraceDatabase</span><span class="p">,</span> <span class="n">FieldGreaterThanOrEqual</span><span class="p">,</span> <span class="n">FieldLessThan</span><span class="p">,</span> <span class="n">RawQueryBuilder</span>
+
+<span class="n">db</span> <span class="o">=</span> <span class="n">DeltaTraceDatabase</span><span class="p">()</span>
+<span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="s2">&quot;orders&quot;</span><span class="p">,</span> <span class="n">raw_add_data</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-09-30T23:00:00+09:00&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-10-01T00:00:00+09:00&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-10-31T23:59:59+09:00&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-11-01T00:00:00+09:00&quot;</span><span class="p">},</span>
+<span class="p">])</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="c1"># The label of a month group made with utc_offset_minutes=540 (Japan).</span>
+<span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;2026-10&quot;</span>
+<span class="n">year</span><span class="p">,</span> <span class="n">month</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">label</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">))</span>
+<span class="n">jst</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">540</span><span class="p">))</span>
+<span class="c1"># The start of the month and of the next month in Japan time.</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">jst</span><span class="p">)</span>
+<span class="n">end</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="n">year</span> <span class="o">+</span> <span class="n">month</span> <span class="o">//</span> <span class="mi">12</span><span class="p">,</span> <span class="n">month</span> <span class="o">%</span> <span class="mi">12</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">jst</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;orders&quot;</span><span class="p">,</span>
+    <span class="n">query_node</span><span class="o">=</span><span class="n">AndNode</span><span class="p">([</span>
+        <span class="n">FieldGreaterThanOrEqual</span><span class="p">(</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">,</span> <span class="n">start</span><span class="p">),</span>
+        <span class="n">FieldLessThan</span><span class="p">(</span><span class="s2">&quot;orderedAt&quot;</span><span class="p">,</span> <span class="n">end</span><span class="p">),</span>
+    <span class="p">]),</span>
+<span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">hit_count</span><span class="p">)</span>  <span class="c1"># 2</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 <section id="practical-notes">
 <h2>Practical Notes<a class="headerlink" href="#practical-notes" title="Link to this heading">¶</a></h2>
 <ul class="simple">

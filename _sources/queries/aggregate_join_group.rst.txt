@@ -126,6 +126,9 @@ The labels of the periods sort in time order:
      - The first and last months
      - ``2026-01/2026-12``, or ``2026-04/2027-03`` with ``startMonth: 4``
 
+The labels are not date-times. To search the items of a period, see
+:ref:`Searching by Month <searching-by-month>`.
+
 Usage
 ----------------------------
 

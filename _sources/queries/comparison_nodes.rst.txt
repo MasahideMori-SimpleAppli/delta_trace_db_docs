@@ -72,7 +72,8 @@ If a cast fails (e.g. the value cannot be converted to the specified type), the 
    * - ``auto_`` *(default)*
      - Compares values as-is without any conversion.
    * - ``datetime_``
-     - Parses both values as ISO 8601 strings and compares them as DateTime objects.
+     - Parses the field value as an ISO 8601 string and compares it with the compare value,
+       which must be a ``DateTime`` object (``datetime`` in Python). A string compare value never matches.
        If a ``DateTime`` object is passed directly as the value, this type is set automatically.
    * - ``int_``
      - Converts both values to integers before comparing.

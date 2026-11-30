@@ -105,7 +105,8 @@ If a cast fails (e.g. the value cannot be converted to the specified type), the 
 <td><p>Compares values as-is without any conversion.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datetime_</span></code></p></td>
-<td><p>Parses both values as ISO 8601 strings and compares them as DateTime objects.
+<td><p>Parses the field value as an ISO 8601 string and compares it with the compare value,
+which must be a <code class="docutils literal notranslate"><span class="pre">DateTime</span></code> object (<code class="docutils literal notranslate"><span class="pre">datetime</span></code> in Python). A string compare value never matches.
 If a <code class="docutils literal notranslate"><span class="pre">DateTime</span></code> object is passed directly as the value, this type is set automatically.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int_</span></code></p></td>
