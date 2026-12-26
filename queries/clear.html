@@ -178,7 +178,8 @@ to automatically update when the underlying data changes.</p>
 <li><p><code class="code docutils literal notranslate"><span class="pre">serialKey</span></code> assigns unique integer IDs to inserted items.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">resetSerial</span></code> resets the internal counter used for <code class="code docutils literal notranslate"><span class="pre">serialKey</span></code>.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">mustAffectAtLeastOne</span></code> can enforce that the operation must change data.
-If true and no items are affected, the query will be marked as <strong>failed</strong>.</p></li>
+If true and no items are affected, the query will be marked as <strong>failed</strong>, and the counter is not reset either.
+To reset the counter of an empty collection, set it to false.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">cause</span></code> can store metadata useful for logging, auditing, or AI agent explainability.</p></li>
 </ul>
 </section>

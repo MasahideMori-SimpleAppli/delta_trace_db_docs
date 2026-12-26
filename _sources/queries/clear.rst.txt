@@ -149,7 +149,8 @@ Notes
 - :code:`serialKey` assigns unique integer IDs to inserted items.
 - :code:`resetSerial` resets the internal counter used for :code:`serialKey`.
 - :code:`mustAffectAtLeastOne` can enforce that the operation must change data.
-  If true and no items are affected, the query will be marked as **failed**.
+  If true and no items are affected, the query will be marked as **failed**, and the counter is not reset either.
+  To reset the counter of an empty collection, set it to false.
 - :code:`cause` can store metadata useful for logging, auditing, or AI agent explainability.
 
 API

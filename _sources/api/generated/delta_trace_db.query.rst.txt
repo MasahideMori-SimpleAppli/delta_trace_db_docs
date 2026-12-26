@@ -23,6 +23,7 @@
    sort
    transaction_query
    transaction_query_result
+   util_compare
    util_csv
    util_field
    util_portable_numeric

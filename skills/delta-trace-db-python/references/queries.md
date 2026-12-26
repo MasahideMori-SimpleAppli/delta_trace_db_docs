@@ -20,7 +20,8 @@ Contents: [Common arguments](#common-arguments) · [add](#add) · [search / sear
 | `return_data` | Return the added / changed / deleted items in `result`. Default `False`. |
 | `must_affect_at_least_one` | Fail when 0 items are affected. Default `True`. |
 | `serial_key` | Field that receives an auto-increment integer (0, 1, 2, ... per collection). The field must exist in every added item. |
-| `reset_serial` | Reset the serial counter to 0 (clear / clear_add). |
+| `reset_serial` | Reset the serial counter to 0 (clear / clear_add). For an empty collection, also set `must_affect_at_least_one` to `False`; otherwise the query fails and the counter is not reset. |
+| `skip_duplicate_keys` | Do not add items that already exist (add / add_csv). See [add](#add). |
 | `cause` | Audit metadata (see `metadata_and_server.md`). |
 
 ## add
@@ -40,6 +41,27 @@ r = db.execute_query(RawQueryBuilder.add(
     return_data=True,
 ).build())
 print([e["id"] for e in r.result])  # [0, 1, 2]
+```
+
+`skip_duplicate_keys` (0.9.0 or later; also for `add_csv`) skips duplicates in one query, e.g. when a request is sent again
+or a CSV is imported again. An item is skipped if the values of **all** these keys equal those of an existing item
+or of an earlier item to add. Values are compared as with `auto_` (`True` and `1` differ, lists and dicts by contents).
+- An item in which a key is missing or `None` is always added. Nested fields use `.`, e.g. `address.city`.
+- `update_count`, `result` and serial numbers cover only the items that were added. If all are skipped, the query fails
+  unless `must_affect_at_least_one` is `False`.
+- An empty list, or a list that contains the `serial_key`, makes the query fail.
+- It is **not a unique constraint**: an `add` without it, or an `update`, can still create duplicates.
+- It scans the collection once per query, so add many items in one query rather than one by one.
+- With permissions, the user also needs `search` or `searchOne` on the collection. A server older than 0.9.0
+  ignores the argument and adds the duplicates.
+
+```python
+s = db.execute_query(RawQueryBuilder.add(
+    target="members",
+    raw_add_data=[{"email": "a@example.com"}, {"email": "b@example.com"}, {"email": "a@example.com"}],
+    skip_duplicate_keys=["email"],
+).build())
+print(s.update_count)  # 2
 ```
 
 ## search / search_one / get_all
@@ -129,7 +151,7 @@ db.execute_query(RawQueryBuilder.clear(target="tags").build())
 ## add_csv / clear_add_csv
 
 `add_csv` adds the rows of CSV text (like `add`), and `clear_add_csv` empties the collection first (like `clear_add`).
-They accept `serial_key`, `return_data` and `must_affect_at_least_one` (and `reset_serial` for `clear_add_csv`).
+They accept `serial_key`, `return_data` and `must_affect_at_least_one` (and `reset_serial` for `clear_add_csv`, `skip_duplicate_keys` for `add_csv`).
 The first record is the header, and each following row becomes an item of `{column name: cell text}`.
 **All values are strings** — use `decimal_` (or another `v_type`) to compare, sort or aggregate them as numbers.
 Quoted values (`"a, b"`, `""` for a quote, line breaks inside quotes), LF / CRLF / CR line ends, a leading BOM

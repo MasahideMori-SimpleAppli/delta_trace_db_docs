@@ -275,6 +275,59 @@ Example output:
     ],
     dbLength: 2, updateCount: 2, hitCount: 0, errorMessage: null}
 
+.. _skip-duplicates:
+
+Skipping duplicates
+----------------------------
+
+If **skipDuplicateKeys / skip_duplicate_keys** is specified, items that already exist are not added.
+This is useful when a request is sent again or a CSV is imported again.
+It is also available for :code:`addCsv`. Requires version 0.9.0 or later.
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+        final query = RawQueryBuilder.add(
+          target: 'users',
+          rawAddData: users,
+          serialKey: "id",
+          skipDuplicateKeys: ["email"],
+          mustAffectAtLeastOne: false,
+        ).build();
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+        query = RawQueryBuilder.add(
+            target="users",
+            raw_add_data=users,
+            serial_key="id",
+            skip_duplicate_keys=["email"],
+            must_affect_at_least_one=False,
+        ).build()
+
+- An item is skipped if the values of **all** the specified keys are equal to those of an existing item,
+  or of an earlier item to add. Nested fields can be specified with "." (e.g. :code:`address.city`).
+- Values are compared in the same way as :code:`auto_`: true and 1 are different,
+  and lists and maps are compared by their contents.
+- An item in which a key is missing or null is always added.
+- The updateCount, the result and the serial numbers cover only the items that were added.
+- If all items are skipped, the query fails. Set **mustAffectAtLeastOne / must_affect_at_least_one**
+  to false to treat this as a success.
+- The query fails if the list is empty or contains the serialKey.
+- If permissions are used, the executing user also needs the **search** or **searchOne** permission
+  on the collection, because the result shows whether a value exists.
+- The collection is scanned once per query. If you have many items, add them in one query.
+
+.. note::
+
+   This is not a unique constraint. An add query without this argument, or an update query,
+   can still create duplicates.
+
 Notes
 ----------------------------
 - The **serialKey / serial_key** must point to a numeric(Integer) field.

@@ -123,6 +123,7 @@ Notes
 
 - :code:`serialKey`, :code:`resetSerial`, :code:`returnData`, :code:`mustAffectAtLeastOne` and
   :code:`cause` work in the same way as in :code:`add` and :code:`clearAdd`.
+- :code:`addCsv` can skip rows that already exist. See :ref:`Skipping duplicates <skip-duplicates>`.
 - As with :code:`clearAdd`, the number of affected items (:code:`updateCount`) of :code:`clearAddCsv`
   is the number of cleared items plus the number of added items.
 - Both queries can be used in a transaction.

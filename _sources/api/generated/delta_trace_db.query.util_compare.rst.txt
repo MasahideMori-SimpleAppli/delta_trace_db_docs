@@ -1,0 +1,12 @@
+delta\_trace\_db.query.util\_compare
+====================================
+
+.. automodule:: delta_trace_db.query.util_compare
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      UtilCompare
+   

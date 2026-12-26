@@ -25,6 +25,8 @@ before comparing, and a conversion failure makes the node false (it never throws
 Numeric strings follow `int.parse` / `double.parse` (e.g. `int_` accepts `"0x10"`; `"1_000"` and `"inf"`
 are not converted), and `boolean_` accepts only `"true"` / `"false"`.
 `null` / missing fields are never greater or less than anything.
+The comparison and sort rules on this page are those of DeltaTraceDB 0.9.0 or later.
+Earlier versions gave different results in the Dart and Python versions for strings with `auto_`, lists and booleans.
 
 ## Logical nodes
 
@@ -45,13 +47,13 @@ print(node.evaluate({"age": 30, "city": "Osaka", "banned": false})); // true
 
 | Value | Comparison |
 |---|---|
-| `auto_` (default) | Values as they are, without conversion. |
+| `auto_` (default) | Values as they are, without conversion. Lists and maps are equal if their contents are equal. `true` and `1` are different. Numbers can be compared with numbers and strings with strings; for other combinations, greater / less is always false. |
 | `datetime_` | The field value is parsed as ISO 8601 and compared with the compare value, which must be a `DateTime` (a string compare value never matches). Set automatically when the value is a `DateTime`. |
 | `int_` | Both converted to integers. |
 | `floatStrict_` | Both converted to doubles, compared exactly. |
 | `floatEpsilon12_` | Doubles; equal if the difference is below 1e-12. |
 | `boolean_` | Both compared as booleans (string form, case-insensitive). |
-| `string_` | Both converted to strings. |
+| `string_` | Both converted to strings. Booleans become `"true"` / `"false"`. |
 | `stringIgnoreCase_` | Strings, case-insensitive. |
 | `decimal_` | Exact decimal comparison by value (`"1.50"` equals `"1.5"`). Set automatically when the value is a `PortableDecimal`. |
 | `rational_` | Exact rational comparison; also accepts fractions such as `"1/3"`. Set automatically when the value is a `PortableRational`. |
@@ -158,6 +160,10 @@ print(jst.evaluate({"createdAt": "2025-06-01T00:00:00"})); // true
   Pass `naiveUtcOffsetMinutes` to `SingleSort` to sort them together.
 - In a `MultiSort`, these rules apply to each `SingleSort`, and `naiveUtcOffsetMinutes` is set on each `SingleSort`.
 - `stringIgnoreCase_` gives case-insensitive alphabetical order.
+- Items with equal values keep their original order.
+- With `auto_`, `int` and `double` values cannot be sorted together and the query fails without changing anything;
+  use `floatStrict_`.
+- Strings that contain emoji may be ordered differently from the Python version.
 
 ```dart
 final db = DeltaTraceDatabase();

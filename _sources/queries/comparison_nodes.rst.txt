@@ -63,6 +63,9 @@ The equality and relational comparison nodes accept an optional ``vType`` parame
 This controls how both the field value and the comparison value are cast before the comparison is performed.
 If a cast fails (e.g. the value cannot be converted to the specified type), the result is always ``False``.
 
+The rules below are those of DeltaTraceDB 0.9.0 or later. Earlier versions gave different results in the Dart and
+Python versions for strings with ``auto_``, lists and booleans.
+
 .. list-table::
    :header-rows: 1
    :widths: 30 70
@@ -71,6 +74,9 @@ If a cast fails (e.g. the value cannot be converted to the specified type), the 
      - Behavior
    * - ``auto_`` *(default)*
      - Compares values as-is without any conversion.
+       Lists and maps (dicts) are equal if their contents are equal, and ``true`` and ``1`` are different.
+       Numbers can be compared with numbers and strings with strings.
+       For other combinations, greater / less comparisons are always ``False``.
    * - ``datetime_``
      - Parses the field value as an ISO 8601 string and compares it with the compare value,
        which must be a ``DateTime`` object (``datetime`` in Python). A string compare value never matches.
@@ -86,6 +92,7 @@ If a cast fails (e.g. the value cannot be converted to the specified type), the 
      - Converts both values to strings, lowercases them, and compares as booleans.
    * - ``string_``
      - Converts both values to strings and compares them.
+       Booleans are converted to ``"true"`` / ``"false"``.
    * - ``stringIgnoreCase_``
      - Converts both values to strings, lowercases them, and compares them
        (case-insensitive string comparison).

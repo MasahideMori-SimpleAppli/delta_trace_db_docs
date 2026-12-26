@@ -20,7 +20,8 @@ Contents: [Common arguments](#common-arguments) · [add](#add) · [search / sear
 | `returnData` | Return the added / changed / deleted items in `result`. Default `false`. |
 | `mustAffectAtLeastOne` | Fail when 0 items are affected. Default `true`. |
 | `serialKey` | Field that receives an auto-increment integer (0, 1, 2, ... per collection). The field must exist in every added item. |
-| `resetSerial` | Reset the serial counter to 0 (clear / clearAdd). |
+| `resetSerial` | Reset the serial counter to 0 (clear / clearAdd). For an empty collection, also set `mustAffectAtLeastOne` to `false`; otherwise the query fails and the counter is not reset. |
+| `skipDuplicateKeys` | Do not add items that already exist (add / addCsv). See [add](#add). |
 | `cause` | Audit metadata (see `metadata_and_server.md`). |
 
 ## add
@@ -42,6 +43,33 @@ final r = db.executeQuery(
   ).build(),
 );
 print(r.result.map((e) => e["id"]).toList()); // [0, 1, 2]
+```
+
+`skipDuplicateKeys` (0.9.0 or later; also for `addCsv`) skips duplicates in one query, e.g. when a request is sent again
+or a CSV is imported again. An item is skipped if the values of **all** these keys equal those of an existing item
+or of an earlier item to add. Values are compared as with `auto_` (`true` and `1` differ, lists and maps by contents).
+- An item in which a key is missing or null is always added. Nested fields use `.`, e.g. `address.city`.
+- `updateCount`, `result` and serial numbers cover only the items that were added. If all are skipped, the query fails
+  unless `mustAffectAtLeastOne` is `false`.
+- An empty list, or a list that contains the `serialKey`, makes the query fail.
+- It is **not a unique constraint**: an `add` without it, or an `update`, can still create duplicates.
+- It scans the collection once per query, so add many items in one query rather than one by one.
+- With permissions, the user also needs `search` or `searchOne` on the collection. A server older than 0.9.0
+  ignores the argument and adds the duplicates.
+
+```dart
+final members = db.executeQuery(
+  RawQueryBuilder.add(
+    target: "members",
+    rawAddData: [
+      {"email": "a@example.com"},
+      {"email": "b@example.com"},
+      {"email": "a@example.com"},
+    ],
+    skipDuplicateKeys: ["email"],
+  ).build(),
+);
+print(members.updateCount); // 2
 ```
 
 ## search / searchOne / getAll
@@ -167,7 +195,7 @@ db.executeQuery(RawQueryBuilder.clear(target: "tags").build());
 ## addCsv / clearAddCsv
 
 `addCsv` adds the rows of CSV text (like `add`), and `clearAddCsv` empties the collection first (like `clearAdd`).
-They accept `serialKey`, `returnData` and `mustAffectAtLeastOne` (and `resetSerial` for `clearAddCsv`).
+They accept `serialKey`, `returnData` and `mustAffectAtLeastOne` (and `resetSerial` for `clearAddCsv`, `skipDuplicateKeys` for `addCsv`).
 The first record is the header, and each following row becomes an item of `{column name: cell text}`.
 **All values are strings** — use `decimal_` (or another `vType`) to compare, sort or aggregate them as numbers.
 Quoted values (`"a, b"`, `""` for a quote, line breaks inside quotes), LF / CRLF / CR line ends, a leading BOM

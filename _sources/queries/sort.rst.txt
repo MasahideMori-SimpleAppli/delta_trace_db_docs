@@ -176,6 +176,10 @@ Notes
   converted (including numbers such as int and double) are treated as null.
 - With any **vType** except ``auto_``, a value that cannot be converted is treated as null
   (it moves to the end in ascending order). The conversion rules are described in :ref:`conversion_rules`.
+- With ``auto_``, int and double (float) values cannot be sorted together, and the query fails without changing anything.
+  Specify ``floatStrict_`` to sort them.
+- Items with equal values keep their original order (DeltaTraceDB 0.9.0 or later).
+- Strings that contain emoji may be ordered differently in the Dart and Python versions.
 - With ``datetime_``, when a timezone-aware value is compared with a naive value, the naive value is treated as null,
   so aware values come first and naive values follow them.
   To sort them together, specify **naiveUtcOffsetMinutes / naive_utc_offset_minutes** (e.g. 540 for UTC+9).

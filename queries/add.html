@@ -307,6 +307,59 @@ dbLength: 2, updateCount: 2, hitCount: 0, errorMessage: null}
 </pre></div>
 </div>
 </section>
+<section id="skipping-duplicates">
+<span id="skip-duplicates"></span><h2>Skipping duplicates<a class="headerlink" href="#skipping-duplicates" title="Link to this heading">¶</a></h2>
+<p>If <strong>skipDuplicateKeys / skip_duplicate_keys</strong> is specified, items that already exist are not added.
+This is useful when a request is sent again or a CSV is imported again.
+It is also available for <code class="code docutils literal notranslate"><span class="pre">addCsv</span></code>. Requires version 0.9.0 or later.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-4">
+Dart</label><div class="sd-tab-content docutils">
+<div class="highlight-dart notranslate"><div class="highlight"><pre><span></span><span class="kd">final</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">add</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">target:</span><span class="w"> </span><span class="s1">&#39;users&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">rawAddData:</span><span class="w"> </span><span class="n">users</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">serialKey:</span><span class="w"> </span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nl">skipDuplicateKeys:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nl">mustAffectAtLeastOne:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="p">).</span><span class="n">build</span><span class="p">();</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-5">
+Python</label><div class="sd-tab-content docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">query</span> <span class="o">=</span> <span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;users&quot;</span><span class="p">,</span>
+    <span class="n">raw_add_data</span><span class="o">=</span><span class="n">users</span><span class="p">,</span>
+    <span class="n">serial_key</span><span class="o">=</span><span class="s2">&quot;id&quot;</span><span class="p">,</span>
+    <span class="n">skip_duplicate_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">],</span>
+    <span class="n">must_affect_at_least_one</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>An item is skipped if the values of <strong>all</strong> the specified keys are equal to those of an existing item,
+or of an earlier item to add. Nested fields can be specified with “.” (e.g. <code class="code docutils literal notranslate"><span class="pre">address.city</span></code>).</p></li>
+<li><p>Values are compared in the same way as <code class="code docutils literal notranslate"><span class="pre">auto_</span></code>: true and 1 are different,
+and lists and maps are compared by their contents.</p></li>
+<li><p>An item in which a key is missing or null is always added.</p></li>
+<li><p>The updateCount, the result and the serial numbers cover only the items that were added.</p></li>
+<li><p>If all items are skipped, the query fails. Set <strong>mustAffectAtLeastOne / must_affect_at_least_one</strong>
+to false to treat this as a success.</p></li>
+<li><p>The query fails if the list is empty or contains the serialKey.</p></li>
+<li><p>If permissions are used, the executing user also needs the <strong>search</strong> or <strong>searchOne</strong> permission
+on the collection, because the result shows whether a value exists.</p></li>
+<li><p>The collection is scanned once per query. If you have many items, add them in one query.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is not a unique constraint. An add query without this argument, or an update query,
+can still create duplicates.</p>
+</div>
+</section>
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
 <ul class="simple">

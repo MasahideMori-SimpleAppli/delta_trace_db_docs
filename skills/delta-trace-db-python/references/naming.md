@@ -54,6 +54,7 @@ the keys are the camelCase form of the Python names:
 | `serial_key` / `reset_serial` | `serialKey` / `resetSerial` |
 | `rename_before` / `rename_after` | `renameBefore` / `renameAfter` |
 | `merge_query_params` | `mergeQueryParams` |
+| `skip_duplicate_keys` | `skipDuplicateKeys` |
 | `copy_to` | `copyTo` |
 | `mask_fields` / `mask_value` / `add_missing_fields` | `maskFields` / `maskValue` / `addMissingFields` |
 | `relation_key` / `source_keys` / `dsl_tmp` / `serial_base` | `relationKey` / `sourceKeys` / `dslTmp` / `serialBase` |

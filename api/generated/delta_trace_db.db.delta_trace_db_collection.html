@@ -57,9 +57,11 @@ DBに対する操作などが実装されています。</p>
 <dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.add_all">
 <span class="sig-name descname"><span class="pre">add_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.add_all" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Adds the data specified by the query.
-If the key specified by serialKey does not exist in the object being added, the operation will fail.</p>
+If the key specified by serialKey does not exist in the object being added, the operation will fail.
+If skipDuplicateKeys is specified, duplicate items are not added.</p>
 <p>(ja) クエリで指定されたデータを追加します。
-serialKeyで指定したキーが追加するオブジェクトに存在しない場合、操作は失敗します。</p>
+serialKeyで指定したキーが追加するオブジェクトに存在しない場合、操作は失敗します。
+skipDuplicateKeysを指定した場合、重複した要素は追加されません。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>

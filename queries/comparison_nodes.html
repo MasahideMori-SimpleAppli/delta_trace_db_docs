@@ -90,6 +90,8 @@ True if the field’s value ends with the specified suffix.</p></li>
 <p>The equality and relational comparison nodes accept an optional <code class="docutils literal notranslate"><span class="pre">vType</span></code> parameter of type <code class="docutils literal notranslate"><span class="pre">EnumValueType</span></code>.
 This controls how both the field value and the comparison value are cast before the comparison is performed.
 If a cast fails (e.g. the value cannot be converted to the specified type), the result is always <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>The rules below are those of DeltaTraceDB 0.9.0 or later. Earlier versions gave different results in the Dart and
+Python versions for strings with <code class="docutils literal notranslate"><span class="pre">auto_</span></code>, lists and booleans.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 30.0%" />
@@ -102,7 +104,10 @@ If a cast fails (e.g. the value cannot be converted to the specified type), the 
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auto_</span></code> <em>(default)</em></p></td>
-<td><p>Compares values as-is without any conversion.</p></td>
+<td><p>Compares values as-is without any conversion.
+Lists and maps (dicts) are equal if their contents are equal, and <code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">1</span></code> are different.
+Numbers can be compared with numbers and strings with strings.
+For other combinations, greater / less comparisons are always <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datetime_</span></code></p></td>
 <td><p>Parses the field value as an ISO 8601 string and compares it with the compare value,
@@ -123,7 +128,8 @@ if the absolute difference is less than <code class="docutils literal notranslat
 <td><p>Converts both values to strings, lowercases them, and compares as booleans.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">string_</span></code></p></td>
-<td><p>Converts both values to strings and compares them.</p></td>
+<td><p>Converts both values to strings and compares them.
+Booleans are converted to <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stringIgnoreCase_</span></code></p></td>
 <td><p>Converts both values to strings, lowercases them, and compares them
