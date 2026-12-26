@@ -46,7 +46,8 @@ What the Skills Cover
 - **Core rules**: building and executing queries, choosing between QueryBuilder and RawQueryBuilder,
   checking results, and common mistakes
 - **All query operations**: add, update, delete, search, getAll, count, aggregate, clear, clearAdd,
-  addCsv, clearAddCsv, conformToTemplate, renameField, removeCollection, merge, and transactions
+  addCsv, clearAddCsv, conformToTemplate, renameField, mask, getKeys, copyCollection,
+  removeCollection, merge, and transactions
 - **Search nodes and sorting**: comparison nodes, logical nodes, value types including exact
   ``decimal_`` / ``rational_``, SingleSort and MultiSort
 - **Aggregation**: count, sum, min, max and mean, joins across collections, and grouping by key or period
@@ -57,5 +58,5 @@ What the Skills Cover
 
 .. note::
 
-   Every code example in the skills has been executed and checked against DeltaTraceDB 0.7.0.
+   Every code example in the skills has been executed and checked against DeltaTraceDB 0.8.0.
    The skills are updated together with the library when the API changes.

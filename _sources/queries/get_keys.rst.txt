@@ -1,0 +1,91 @@
+======================================
+GetKeys
+======================================
+
+Get the names of all fields used in a collection.
+
+Overview
+----------------------------
+
+The **getKeys** operation scans **all items** of a collection and returns the field names without duplicates.
+Fields that only a few items have are also found, which is not guaranteed when looking at
+only the first items.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "users",
+               rawAddData: [
+                 {"a": "1", "b": "2"},
+                 {"a": "1", "c": {"d": "3"}},
+               ],
+             ).build(),
+           );
+
+           final result = db.executeQuery(
+             RawQueryBuilder.getKeys(target: "users").build(),
+           );
+           print(result.result.first["keys"]);
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="users",
+             raw_add_data=[
+                 {"a": "1", "b": "2"},
+                 {"a": "1", "c": {"d": "3"}},
+             ],
+         ).build())
+
+         result = db.execute_query(RawQueryBuilder.get_keys(target="users").build())
+         print(result.result[0]["keys"])
+
+Result
+----------------------------
+
+This function returns a :code:`QueryResult`.
+
+Example output:
+
+.. code-block:: text
+
+    [a, b, c, c.d]
+
+Notes
+----------------------------
+
+- :code:`result` contains one map, :code:`{"keys": [...]}`. The names are in the order in which they first appear.
+- Nested fields are also included, joined with a dot (:code:`c.d`), so the names can be used
+  as they are in the :code:`maskFields` of :doc:`mask`.
+- The inside of a list is not searched.
+- If the collection is empty or does not exist, the list is empty.
+- Only the names are returned, not the values. The **getKeys** permission is required on the server side.
+- If the keys themselves are data (e.g. a map whose keys are user names), they are returned as well.
+  Grant the permission only to users who may see them.
+- Requires DeltaTraceDB 0.8.0 or later.
+
+API
+----------------------------
+
+- Dart: `[QueryBuilder.getKeys] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.getKeys.html>`__
+- Dart(RawData): `[RawQueryBuilder.getKeys] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.getKeys.html>`__
+- Python: :py:meth:`[QueryBuilder.get_keys] <delta_trace_db.query.query_builder.QueryBuilder.get_keys>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.get_keys] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.get_keys>`

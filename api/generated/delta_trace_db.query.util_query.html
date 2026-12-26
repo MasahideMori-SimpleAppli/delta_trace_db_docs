@@ -57,10 +57,14 @@
 <dd><p>(en) Checks the collection operation permissions for the target query and
 returns true if there are no problems.
 For an aggregate query with joins, the search or searchOne permission on
-each joined collection is also required.</p>
+each joined collection is also required.
+A copyCollection query requires the search or searchOne permission on
+the target, and the copyCollection permission on the new collection.</p>
 <p>(ja) 対象クエリに関するコレクションの操作権限をチェックし、問題なければtrueを返します。
 結合を含む aggregate クエリでは、結合する各コレクションの search または
-searchOne の権限も必要です。</p>
+searchOne の権限も必要です。
+copyCollection クエリでは、複製元の search または searchOne の権限と、
+複製先の copyCollection の権限が必要です。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

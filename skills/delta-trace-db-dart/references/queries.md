@@ -8,7 +8,7 @@ The examples use `RawQueryBuilder`; `QueryBuilder` is identical except that it t
 Contents: [Common arguments](#common-arguments) · [add](#add) · [search / searchOne / getAll](#search--searchone--getall) ·
 [Paging](#paging) · [update / updateOne](#update--updateone) · [delete / deleteOne](#delete--deleteone) ·
 [count](#count) · [clear / clearAdd](#clear--clearadd) · [addCsv / clearAddCsv](#addcsv--clearaddcsv) · [conformToTemplate](#conformtotemplate) ·
-[renameField](#renamefield) · [removeCollection](#removecollection) · [Transactions](#transactions) · [merge](#merge)
+[renameField](#renamefield) · [getKeys](#getkeys) · [copyCollection](#copycollection) · [mask](#mask) · [removeCollection](#removecollection) · [Transactions](#transactions) · [merge](#merge)
 
 ## Common arguments
 
@@ -232,6 +232,69 @@ db.executeQuery(
 );
 ```
 
+## getKeys
+
+Returns the names of all fields used in the collection. Every item is scanned, so fields that only some items
+have are found. Nested fields are joined with `.`; the inside of a list is not searched.
+Keys that are data themselves (e.g. a map keyed by user name) are returned too.
+Requires DeltaTraceDB 0.8.0 or later.
+
+```dart
+db.executeQuery(
+  RawQueryBuilder.add(
+    target: "patients",
+    rawAddData: [
+      {"name": "Ann", "disease": "A", "address": {"city": "Tokyo", "zip": "100"}},
+      {"name": "Ben", "address": "Osaka 530"},
+      {"name": "Cid"},
+    ],
+  ).build(),
+);
+final keys = db.executeQuery(RawQueryBuilder.getKeys(target: "patients").build());
+print(keys.result.first["keys"]); // [name, disease, address, address.city, address.zip]
+```
+
+## copyCollection
+
+Deep copies a collection under a new name and inherits its serial counter; listeners are not copied.
+Fails if the target is missing or `copyTo` already exists. Not allowed in transactions.
+Permissions: search or searchOne on the target, and copyCollection on the new collection.
+Requires DeltaTraceDB 0.8.0 or later.
+
+```dart
+final copied = db.executeQuery(
+  RawQueryBuilder.copyCollection(target: "patients", copyTo: "maskedPatients").build(),
+);
+print(copied.updateCount); // 1
+```
+
+## mask
+
+Overwrites `maskFields` with one `maskValue` in **all** items. This cannot be undone, so mask a copy if the
+original is still needed. Requires DeltaTraceDB 0.8.0 or later.
+
+- `addMissingFields: true` (default) also adds the fields to items that lack them and moves the masked fields
+  to the end, so the absence of a value is hidden too. `false` leaves items without the field unchanged.
+- Nested fields use `.`. If the parent is a string, number or list, it is replaced with a map that has only the
+  masked field, in both modes. For data that is not uniform, mask the whole parent (`"address"`).
+- The inside of a list is not searched; specify the list itself.
+- A key that itself contains a dot cannot be masked. If all items have the key, rename it with `renameField` first.
+- `returnData: true` returns the changed items with their unmasked fields, even without the search permission.
+- If a field exists in no item (e.g. a typo), the query fails without changing anything.
+
+```dart
+db.executeQuery(
+  RawQueryBuilder.mask(
+    target: "maskedPatients",
+    maskFields: ["disease", "address.city"],
+    maskValue: "***",
+  ).build(),
+);
+print(db.collection("maskedPatients").raw[0]); // {name: Ann, disease: ***, address: {zip: 100, city: ***}}
+print(db.collection("maskedPatients").raw[1]); // {name: Ben, disease: ***, address: {city: ***}}
+print(db.collection("maskedPatients").raw[2]); // {name: Cid, disease: ***, address: {city: ***}}
+```
+
 ## removeCollection
 
 Deletes the collection itself. Listeners are not called, and it cannot be used in a transaction.
@@ -243,7 +306,7 @@ db.executeQuery(RawQueryBuilder.removeCollection(target: "tags", mustAffectAtLea
 ## Transactions
 
 `TransactionQuery` runs queries in order and reverts every involved collection if any query fails.
-Listeners are notified only on success. `removeCollection` and `merge` are not allowed inside.
+Listeners are notified only on success. `removeCollection`, `merge` and `copyCollection` are not allowed inside.
 Execute it with `executeTransactionQuery` (or `executeQueryObject`), not `executeQuery`.
 
 ```dart

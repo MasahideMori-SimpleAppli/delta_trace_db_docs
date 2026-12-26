@@ -23,7 +23,7 @@ data integrity.
    Transaction queries work by temporarily **buffering affected collections in memory**.
    If you perform large operations inside a transaction, the memory usage will increase.
 
-   Also note that some special operations (:code:`removeCollection`, :code:`merge`) **cannot**
+   Also note that some special operations (:code:`removeCollection`, :code:`merge`, :code:`copyCollection`) **cannot**
    be included in a transaction query.
 
 Usage
@@ -242,7 +242,7 @@ Notes
 ----------------------------
 
 - All queries inside the transaction must be normal queries (:code:`add`, :code:`update`, :code:`clear`, etc.).
-- Operations that modify **database structure** (:code:`removeCollection`, :code:`merge`),
+- Operations that modify **database structure** (:code:`removeCollection`, :code:`merge`, :code:`copyCollection`),
   **cannot** be used inside a transaction.
 - When a transaction fails, **every collection involved is fully reverted**.
 - UI listeners registered via :code:`db.addListener` are triggered **only if** the transaction succeeds.

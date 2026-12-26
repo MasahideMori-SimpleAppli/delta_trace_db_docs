@@ -78,8 +78,10 @@ Its meaning depends on [type]:</p>
 <li><p>For “add”: The list contains the added objects with serial keys.</p></li>
 <li><p>For “update”: The list contains updated objects.</p></li>
 <li><p>For “delete”: The list contains deleted objects.</p></li>
+<li><p>For “mask”: The list contains masked objects.</p></li>
+<li><p>For “getKeys”: The list contains one dict, {“keys”: [field names]}.</p></li>
 </ul>
-<p>Note: For add/update/delete, the list is only populated if the
+<p>Note: For add/update/delete/mask, the list is only populated if the
 query option [return_data] is set to true.</p>
 </p></li>
 <li><p><strong>db_length</strong> (<em>int</em>) – DB side item length.
@@ -89,7 +91,8 @@ For clearAdd and clearAddCsv, this is the number of cleared items
 plus the number of added items.
 When issuing a removeCollection query,
 if the target collection already exists, the result will be 1.
-if a non-existent collection is specified the result will be 0.</p></li>
+if a non-existent collection is specified the result will be 0.
+When issuing a copyCollection query, the result will be 1 if copied.</p></li>
 <li><p><strong>hit_count</strong> (<em>int</em>) – The total number of items searched.</p></li>
 <li><p><strong>error_message</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – A message that is added only if an error occurs.</p></li>
 </ul>

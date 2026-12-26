@@ -13,3 +13,4 @@
    delta_trace_db_collection
    delta_trace_db_core
    util_copy
+   util_mask

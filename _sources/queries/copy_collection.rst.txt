@@ -1,0 +1,103 @@
+======================================
+CopyCollection
+======================================
+
+Copy a collection under a new name.
+
+Overview
+----------------------------
+
+The **copyCollection** operation creates a new collection named **copyTo / copy_to**
+with the contents of the **target** collection.
+
+- All items are deep copied, so later changes to one collection do not affect the other.
+- The current serial number is inherited.
+- Listeners are not copied.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "users",
+               rawAddData: [
+                 {"id": 0, "name": "Alice"},
+                 {"id": 1, "name": "Bob"},
+               ],
+             ).build(),
+           );
+
+           final result = db.executeQuery(
+             RawQueryBuilder.copyCollection(
+               target: "users",
+               copyTo: "usersCopy",
+             ).build(),
+           );
+           print(result.toDict());
+           print(db.collection("usersCopy").raw);
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="users",
+             raw_add_data=[
+                 {"id": 0, "name": "Alice"},
+                 {"id": 1, "name": "Bob"},
+             ],
+         ).build())
+
+         result = db.execute_query(RawQueryBuilder.copy_collection(
+             target="users",
+             copy_to="usersCopy",
+         ).build())
+         print(result.to_dict())
+         print(db.collection("usersCopy").raw)
+
+Result
+----------------------------
+
+This function returns a :code:`QueryResult`.
+
+Example output:
+
+.. code-block:: text
+
+    {className: QueryResult, version: 6, isSuccess: true, target: users, type: copyCollection,
+    result: [], dbLength: 2, updateCount: 1, hitCount: 0, errorMessage: null}
+    [{id: 0, name: Alice}, {id: 1, name: Bob}]
+
+Notes
+----------------------------
+
+- The query **fails** if the target collection does not exist, or if a collection with the new name
+  already exists. An existing collection is never overwritten.
+- :code:`updateCount` is 1 when the collection was copied. :code:`dbLength` is the number of items.
+  An empty collection can also be copied.
+- This query **cannot** be included in a transaction query.
+- The executing user needs the **search** or **searchOne** permission on the target collection,
+  and the **copyCollection** permission on the new collection.
+- Requires DeltaTraceDB 0.8.0 or later.
+
+API
+----------------------------
+
+- Dart: `[QueryBuilder.copyCollection] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.copyCollection.html>`__
+- Dart(RawData): `[RawQueryBuilder.copyCollection] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.copyCollection.html>`__
+- Python: :py:meth:`[QueryBuilder.copy_collection] <delta_trace_db.query.query_builder.QueryBuilder.copy_collection>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.copy_collection] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.copy_collection>`

@@ -33,7 +33,7 @@ print(q.to_dict()["cause"]["what"])  # Update profile
 
 `collection_permissions` maps a collection name to `Permission([...EnumQueryType])`.
 It is a whitelist: a query runs only if its type is listed for its target collection
-(`EnumQueryType.aggregate` and `EnumQueryType.merge` need their own entries).
+(`aggregate`, `merge`, `copyCollection`, `mask` and `getKeys` need their own entries).
 Passing `None` allows everything — fine in a local script, never on a server.
 Grant `aggregate` only together with read access: counts and min / max values can reveal the
 contents of a collection even though no items are returned.

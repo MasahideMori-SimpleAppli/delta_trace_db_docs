@@ -25,11 +25,14 @@ You can use these queries on both the client and the server side.
    queries/get_all
    queries/conform_to_template
    queries/rename_field
+   queries/mask
+   queries/get_keys
    queries/count
    queries/aggregate
    queries/aggregate_join_group
    queries/clear
    queries/add_csv
+   queries/copy_collection
    queries/remove_collection
    queries/merge
    queries/transaction

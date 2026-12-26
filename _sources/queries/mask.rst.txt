@@ -1,0 +1,151 @@
+======================================
+Mask
+======================================
+
+Overwrite the values of specified fields in all items, e.g. to hide personal information.
+
+Overview
+----------------------------
+
+The **mask** operation writes one value (**maskValue / mask_value**) to every field listed in
+**maskFields / mask_fields**, in all items of a collection.
+
+- Nested fields can be specified with dot notation (e.g. :code:`"address.city"`).
+- By default, the fields are also added to the items that do not have them.
+  If only some users have a :code:`disease` field, for example, the absence of the field itself
+  is information about the other users.
+- To use different values (e.g. a string and a number), run one query per value.
+
+.. warning::
+
+   This operation **overwrites the data of all items** and cannot be undone.
+   If the original data is still needed, copy the collection with :doc:`copy_collection` first
+   and mask the copy.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "users",
+               rawAddData: [
+                 {"name": "Alice", "disease": "A", "address": {"city": "Tokyo", "zip": "100"}},
+                 {"name": "Bob", "address": "Osaka 530"},
+                 {"name": "Carol"},
+               ],
+             ).build(),
+           );
+
+           final result = db.executeQuery(
+             RawQueryBuilder.mask(
+               target: "users",
+               maskFields: ["disease", "address.city"],
+               maskValue: "***",
+               returnData: true,
+             ).build(),
+           );
+           print(result.toDict());
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="users",
+             raw_add_data=[
+                 {"name": "Alice", "disease": "A", "address": {"city": "Tokyo", "zip": "100"}},
+                 {"name": "Bob", "address": "Osaka 530"},
+                 {"name": "Carol"},
+             ],
+         ).build())
+
+         result = db.execute_query(RawQueryBuilder.mask(
+             target="users",
+             mask_fields=["disease", "address.city"],
+             mask_value="***",
+             return_data=True,
+         ).build())
+         print(result.to_dict())
+
+Result
+----------------------------
+
+This function returns a :code:`QueryResult`.
+
+Example output:
+
+.. code-block:: text
+
+    {className: QueryResult, version: 6, isSuccess: true, target: users, type: mask,
+    result: [
+        {name: Alice, disease: ***, address: {zip: 100, city: ***}},
+        {name: Bob, disease: ***, address: {city: ***}},
+        {name: Carol, disease: ***, address: {city: ***}}
+    ], dbLength: 3, updateCount: 3, hitCount: 3, errorMessage: null}
+
+Notes
+----------------------------
+
+**addMissingFields / add_missing_fields**
+
+- :code:`true` (default): the fields are added to the items that do not have them. The masked fields are
+  also moved to the end of every item, because the order of the keys would otherwise reveal
+  which items had a value.
+- :code:`false`: items without the field are left unchanged, and the order of the keys is kept.
+
+The following table shows how :code:`address.city` is masked, depending on the value of :code:`address`:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Original :code:`address`
+     - :code:`true`
+     - :code:`false`
+   * - A map with or without :code:`city`
+     - :code:`city` is masked (added if missing)
+     - :code:`city` is masked only if it exists
+   * - A string, number or list
+     - Replaced with :code:`{"city": "***"}`
+     - Replaced with :code:`{"city": "***"}`
+   * - :code:`null` or missing
+     - :code:`{"city": "***"}` is added
+     - Unchanged
+
+**Other notes**
+
+- A string, number or list in place of a map is replaced even with :code:`false`, because it may contain
+  the information to hide.
+- Masking only a part of a nested map can still leave hints in the remaining fields.
+  To hide everything, or if the format of the data is not uniform, specify the whole field
+  (e.g. :code:`"address"`).
+- If both a field and its nested field are specified, the whole field is masked.
+- The inside of a list is not searched. Specify the list itself.
+- A key that itself contains a dot (e.g. a CSV column named :code:`address.city`) cannot be masked,
+  because the dot is always read as nesting. If all items have the key, rename it with :doc:`rename_field` first.
+- With :code:`returnData = true`, the result contains the changed items including their unmasked fields,
+  even if the user has no search permission. Reject it on the server if this is a problem.
+- If a specified field does not exist in **any** item, the query fails without changing anything,
+  so a typo does not leave data unmasked. Use :doc:`get_keys` to find the fields of a collection.
+- Requires DeltaTraceDB 0.8.0 or later.
+
+API
+----------------------------
+
+- Dart: `[QueryBuilder.mask] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.mask.html>`__
+- Dart(RawData): `[RawQueryBuilder.mask] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.mask.html>`__
+- Python: :py:meth:`[QueryBuilder.mask] <delta_trace_db.query.query_builder.QueryBuilder.mask>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.mask] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.mask>`

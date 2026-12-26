@@ -287,6 +287,18 @@ you can easily create paging through all items.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.get_keys">
+<span class="sig-name descname"><span class="pre">get_keys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.get_keys" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Gets the names of all fields used in the items, including nested fields.</p>
+<p>(ja) 要素で使われている全てのフィールドの名前を、ネストしたものも含めて取得します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.get_serial_num">
 <span class="sig-name descname"><span class="pre">get_serial_num</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.get_serial_num" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Gets the value of the currently managed serial number.</p>
@@ -298,6 +310,21 @@ you can easily create paging through all items.</p>
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">length</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.length" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Returns the number of data in the collection.</p>
 <p>(ja) コレクションのデータ数を返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.mask">
+<span class="sig-name descname"><span class="pre">mask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.mask" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Overwrites the specified fields of all items with the mask value.
+The operation will fail without changing anything if a specified field
+does not exist in any item.</p>
+<p>(ja) 全ての要素の指定フィールドを、マスク値で上書きします。
+どの要素にも存在しないフィールドが指定された場合は、何も変更せずに失敗します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">

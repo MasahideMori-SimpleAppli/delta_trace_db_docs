@@ -242,14 +242,14 @@ before making this call.
 During a transaction, after all operations are completed successfully,
 if there is a listener callback for each collection, it will be invoked.
 If there is a failure, nothing will be done.
-removeCollection and merge queries cannot be executed and will return an
-error message if they are included in a transaction.</p>
+removeCollection, merge and copyCollection queries cannot be executed and
+will return an error message if they are included in a transaction.</p>
 <p>(ja) トランザクションクエリを実行します。
 サーバーサイドでは、この呼び出しの前に正規の呼び出しであるかどうかの
 検証(JWTのチェックや呼び出し元ユーザーの権限のチェック)を行ってください。
 トランザクション時は、全ての処理が正常に完了後、各コレクションに
 リスナーのコールバックがあれば起動し、失敗の場合はなにもしません。
-removeCollection及びmergeクエリは実行できず、
+removeCollection、merge、copyCollectionクエリは実行できず、
 トランザクションに含まれる場合はエラーメッセージが返されます。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

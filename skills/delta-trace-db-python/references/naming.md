@@ -23,7 +23,7 @@ Enum members keep their original names, including camelCase and trailing undersc
 
 - `EnumQueryType`: `add`, `update`, `updateOne`, `delete`, `deleteOne`, `search`, `searchOne`, `getAll`,
   `conformToTemplate`, `renameField`, `count`, `clear`, `clearAdd`, `removeCollection`, `merge`, `aggregate`,
-  `addCsv`, `clearAddCsv`
+  `addCsv`, `clearAddCsv`, `copyCollection`, `mask`, `getKeys`
 - `EnumValueType`: `auto_`, `datetime_`, `int_`, `floatStrict_`, `floatEpsilon12_`, `boolean_`, `string_`,
   `stringIgnoreCase_`, `decimal_`, `rational_`
 - `EnumAggregateType`: `count_`, `sum_`, `min_`, `max_`, `mean_`
@@ -54,6 +54,8 @@ the keys are the camelCase form of the Python names:
 | `serial_key` / `reset_serial` | `serialKey` / `resetSerial` |
 | `rename_before` / `rename_after` | `renameBefore` / `renameAfter` |
 | `merge_query_params` | `mergeQueryParams` |
+| `copy_to` | `copyTo` |
+| `mask_fields` / `mask_value` / `add_missing_fields` | `maskFields` / `maskValue` / `addMissingFields` |
 | `relation_key` / `source_keys` / `dsl_tmp` / `serial_base` | `relationKey` / `sourceKeys` / `dslTmp` / `serialBase` |
 | `v_type` | `vType` |
 | `csv_text` | `csvText` |

@@ -54,7 +54,7 @@ data integrity.</p>
 <p class="admonition-title">Warning</p>
 <p>Transaction queries work by temporarily <strong>buffering affected collections in memory</strong>.
 If you perform large operations inside a transaction, the memory usage will increase.</p>
-<p>Also note that some special operations (<code class="code docutils literal notranslate"><span class="pre">removeCollection</span></code>, <code class="code docutils literal notranslate"><span class="pre">merge</span></code>) <strong>cannot</strong>
+<p>Also note that some special operations (<code class="code docutils literal notranslate"><span class="pre">removeCollection</span></code>, <code class="code docutils literal notranslate"><span class="pre">merge</span></code>, <code class="code docutils literal notranslate"><span class="pre">copyCollection</span></code>) <strong>cannot</strong>
 be included in a transaction query.</p>
 </div>
 </section>
@@ -266,7 +266,7 @@ committed.</p></li>
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>All queries inside the transaction must be normal queries (<code class="code docutils literal notranslate"><span class="pre">add</span></code>, <code class="code docutils literal notranslate"><span class="pre">update</span></code>, <code class="code docutils literal notranslate"><span class="pre">clear</span></code>, etc.).</p></li>
-<li><p>Operations that modify <strong>database structure</strong> (<code class="code docutils literal notranslate"><span class="pre">removeCollection</span></code>, <code class="code docutils literal notranslate"><span class="pre">merge</span></code>),
+<li><p>Operations that modify <strong>database structure</strong> (<code class="code docutils literal notranslate"><span class="pre">removeCollection</span></code>, <code class="code docutils literal notranslate"><span class="pre">merge</span></code>, <code class="code docutils literal notranslate"><span class="pre">copyCollection</span></code>),
 <strong>cannot</strong> be used inside a transaction.</p></li>
 <li><p>When a transaction fails, <strong>every collection involved is fully reverted</strong>.</p></li>
 <li><p>UI listeners registered via <code class="code docutils literal notranslate"><span class="pre">db.addListener</span></code> are triggered <strong>only if</strong> the transaction succeeds.</p></li>
@@ -323,11 +323,14 @@ committed.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="get_all.html">GetAll</a></li>
 <li class="toctree-l2"><a class="reference internal" href="conform_to_template.html">ConformToTemplate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rename_field.html">RenameField</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mask.html">Mask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_keys.html">GetKeys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="count.html">Count</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate.html">Aggregate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate_join_group.html">Aggregate: Joins &amp; Groups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="clear.html">Clear &amp; ClearAdd</a></li>
 <li class="toctree-l2"><a class="reference internal" href="add_csv.html">AddCsv &amp; ClearAddCsv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="copy_collection.html">CopyCollection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="remove_collection.html">Remove Collection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="merge.html">Merge</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Transaction Queries</a></li>

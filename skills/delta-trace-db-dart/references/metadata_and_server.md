@@ -33,7 +33,7 @@ print(q.toDict()["cause"]["what"]); // Update profile
 
 `collectionPermissions` maps a collection name to `Permission([...EnumQueryType])`.
 It is a whitelist: a query runs only if its type is listed for its target collection
-(`aggregate` and `merge` need their own entries). Passing `null` allows everything —
+(`aggregate`, `merge`, `copyCollection`, `mask` and `getKeys` need their own entries). Passing `null` allows everything —
 fine in a front-end app, never on a server.
 Grant `aggregate` only together with read access: counts and min / max values can reveal the
 contents of a collection even though no items are returned.

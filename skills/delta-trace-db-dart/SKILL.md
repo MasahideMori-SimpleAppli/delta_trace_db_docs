@@ -16,7 +16,7 @@ read the file that matches the task before writing non-trivial code.
 
 | Task | Read |
 |---|---|
-| Any query type (add, update, delete, search, getAll, count, clear, clearAdd, addCsv, clearAddCsv, conformToTemplate, renameField, removeCollection, merge), paging, transactions | `references/queries.md` |
+| Any query type (add, update, delete, search, getAll, count, clear, clearAdd, addCsv, clearAddCsv, conformToTemplate, renameField, mask, getKeys, copyCollection, removeCollection, merge), paging, transactions | `references/queries.md` |
 | Search conditions, `EnumValueType` (incl. exact `decimal_` / `rational_`), sorting | `references/conditions_and_sort.md` |
 | count / sum / min / max / mean, joins across collections, grouping by key or period (`aggregate` query) | `references/aggregate.md` |
 | Cause / Actor / Permission, server-side execution, saving and loading, listeners | `references/metadata_and_server.md` |
@@ -121,7 +121,7 @@ and `errorMessage`.
 - `FieldEquals("price", 10.5, vType: EnumValueType.decimal_)` — numbers are not converted by `decimal_`; pass `"10.5"`.
 - Expecting `count` to accept a condition — `count` returns the collection size;
   count matching items with `aggregate` + `EnumAggregateType.count_`.
-- Putting `removeCollection` or `merge` in a transaction — they are not allowed there.
+- Putting `removeCollection`, `merge` or `copyCollection` in a transaction — they are not allowed there.
 - `RawQueryBuilder.addCsv(...)` — the CSV constructors are on `QueryBuilder` only.
 - Aggregating CSV-imported numbers with the default `floatStrict_` for money — every CSV value is a string;
   use `decimal_` for exact totals.
