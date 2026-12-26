@@ -49,6 +49,9 @@ print(r.result.map((e) => e["id"]).toList()); // [0, 1, 2]
 or a CSV is imported again. An item is skipped if the values of **all** these keys equal those of an existing item
 or of an earlier item to add. Values are compared as with `auto_` (`true` and `1` differ, lists and maps by contents).
 - An item in which a key is missing or null is always added. Nested fields use `.`, e.g. `address.city`.
+- With `addCsv`, an empty cell is `""`, not null, so empty cells are equal to each other. If the only key is `email`,
+  just the first row without an email is added; add another key (e.g. `name`) to keep the others. CSV values are strings,
+  so they never equal existing numbers (`"100"` and `100` differ).
 - `updateCount`, `result` and serial numbers cover only the items that were added. If all are skipped, the query fails
   unless `mustAffectAtLeastOne` is `false`.
 - An empty list, or a list that contains the `serialKey`, makes the query fail.

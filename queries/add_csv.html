@@ -153,7 +153,16 @@ result: [
 <ul class="simple">
 <li><p><code class="code docutils literal notranslate"><span class="pre">serialKey</span></code>, <code class="code docutils literal notranslate"><span class="pre">resetSerial</span></code>, <code class="code docutils literal notranslate"><span class="pre">returnData</span></code>, <code class="code docutils literal notranslate"><span class="pre">mustAffectAtLeastOne</span></code> and
 <code class="code docutils literal notranslate"><span class="pre">cause</span></code> work in the same way as in <code class="code docutils literal notranslate"><span class="pre">add</span></code> and <code class="code docutils literal notranslate"><span class="pre">clearAdd</span></code>.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">addCsv</span></code> can skip rows that already exist. See <a class="reference internal" href="add.html#skip-duplicates"><span class="std std-ref">Skipping duplicates</span></a>.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">addCsv</span></code> can skip rows that already exist. See <a class="reference internal" href="add.html#skip-duplicates"><span class="std std-ref">Skipping duplicates</span></a>.
+Note the following two points:</p>
+<ul>
+<li><p>An empty cell is an empty string, not null, so empty cells are equal to each other.
+For example, if the only key is <code class="code docutils literal notranslate"><span class="pre">email</span></code>, just the first row without an email is added.
+Specify another key as well (e.g. <code class="code docutils literal notranslate"><span class="pre">name</span></code>) to keep the other rows.</p></li>
+<li><p>All values of a CSV are strings, so they are never equal to existing numbers
+(<code class="code docutils literal notranslate"><span class="pre">&quot;100&quot;</span></code> and <code class="code docutils literal notranslate"><span class="pre">100</span></code> are different).</p></li>
+</ul>
+</li>
 <li><p>As with <code class="code docutils literal notranslate"><span class="pre">clearAdd</span></code>, the number of affected items (<code class="code docutils literal notranslate"><span class="pre">updateCount</span></code>) of <code class="code docutils literal notranslate"><span class="pre">clearAddCsv</span></code>
 is the number of cleared items plus the number of added items.</p></li>
 <li><p>Both queries can be used in a transaction.</p></li>

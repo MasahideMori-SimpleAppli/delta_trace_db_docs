@@ -47,6 +47,9 @@ print([e["id"] for e in r.result])  # [0, 1, 2]
 or a CSV is imported again. An item is skipped if the values of **all** these keys equal those of an existing item
 or of an earlier item to add. Values are compared as with `auto_` (`True` and `1` differ, lists and dicts by contents).
 - An item in which a key is missing or `None` is always added. Nested fields use `.`, e.g. `address.city`.
+- With `add_csv`, an empty cell is `""`, not `None`, so empty cells are equal to each other. If the only key is `email`,
+  just the first row without an email is added; add another key (e.g. `name`) to keep the others. CSV values are strings,
+  so they never equal existing numbers (`"100"` and `100` differ).
 - `update_count`, `result` and serial numbers cover only the items that were added. If all are skipped, the query fails
   unless `must_affect_at_least_one` is `False`.
 - An empty list, or a list that contains the `serial_key`, makes the query fail.

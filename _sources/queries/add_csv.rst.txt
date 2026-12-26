@@ -124,6 +124,14 @@ Notes
 - :code:`serialKey`, :code:`resetSerial`, :code:`returnData`, :code:`mustAffectAtLeastOne` and
   :code:`cause` work in the same way as in :code:`add` and :code:`clearAdd`.
 - :code:`addCsv` can skip rows that already exist. See :ref:`Skipping duplicates <skip-duplicates>`.
+  Note the following two points:
+
+  - An empty cell is an empty string, not null, so empty cells are equal to each other.
+    For example, if the only key is :code:`email`, just the first row without an email is added.
+    Specify another key as well (e.g. :code:`name`) to keep the other rows.
+  - All values of a CSV are strings, so they are never equal to existing numbers
+    (:code:`"100"` and :code:`100` are different).
+
 - As with :code:`clearAdd`, the number of affected items (:code:`updateCount`) of :code:`clearAddCsv`
   is the number of cleared items plus the number of added items.
 - Both queries can be used in a transaction.
