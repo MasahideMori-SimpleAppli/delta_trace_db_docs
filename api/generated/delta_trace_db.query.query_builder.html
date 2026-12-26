@@ -138,7 +138,9 @@ an earlier item to add) are not added. An item in which a key is missing or None
 added. Nested fields can be specified with “.” (e.g. address.city). The serial key cannot
 be specified. This does not guarantee uniqueness, because other queries can still create
 duplicates. If permissions are used, the search or searchOne permission on the target is
-also required.</p></li>
+also required.
+An empty cell is an empty string, not None, so empty cells are equal to each other.
+All values are strings, so they are never equal to existing numbers.</p></li>
 </ul>
 </dd>
 </dl>
