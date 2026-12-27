@@ -68,7 +68,7 @@ On the other hand, it is **not suitable** for:
 
 .. note::
 
-   DeltaTraceDB is **single-threaded** and designed to run in **memory**.
+   DeltaTraceDB runs **one query at a time** and is designed to run in **memory**.
    It cannot handle datasets larger than the available system memory,
    and is therefore less suitable for high-scale or distributed environments.
 

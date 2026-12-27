@@ -51,8 +51,9 @@ read the file that matches the task before writing non-trivial code.
    `PortableDecimal` / `PortableRational` objects; `int`, `float` and `bool` values are treated as conversion failures.
 9. **Do not use the built-in `sum()` on DB values when results must match other systems** —
    use the `aggregate` query (Python 3.12+ `sum()` uses compensated summation).
-10. **The database is single-threaded and in memory.** Do not share one instance across threads or
-    processes; run one instance per server process, or load a per-user database on demand.
+10. **The database is in memory and runs one query at a time.** One instance can be shared by threads (queries and
+    transactions are protected by a lock; do not touch `collection(...).raw` directly in that case), but not by
+    processes: run one instance in a single server process, or load a per-user database on demand.
 
 ## Quick start
 

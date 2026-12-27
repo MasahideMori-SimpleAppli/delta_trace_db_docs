@@ -78,8 +78,11 @@ denied = server.execute_query_object(query_json, collection_permissions={"users"
 print(denied.is_success)  # False
 ```
 
-Run one database instance per server process (it is single-threaded and in memory; do not use
-multiple worker processes with one shared database), or load a per-user database from storage on demand.
+Run one database instance in a single server process (it is in memory, so multiple worker processes would each have
+their own database), or load a per-user database from storage on demand.
+Threads can share one instance: queries and transactions are protected by a lock and run one at a time, so a slow query
+makes the others wait. Another thread may run a query between two of your queries; use a transaction to apply several
+updates together. Listeners are called in the thread that executed the query, while the lock is held.
 
 ## Saving and loading
 

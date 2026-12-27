@@ -133,7 +133,18 @@ We recommend always saving queries to enable full traceability of all database o
 <h2>Precautions for Use<a class="headerlink" href="#precautions-for-use" title="Link to this heading">¶</a></h2>
 <p>When implementing server-side code for DeltaTraceDB, keep the following in mind:</p>
 <ul class="simple">
-<li><p>DeltaTraceDB is <strong>single-threaded</strong> and designed to run on <strong>a single server instance</strong>.</p></li>
+<li><p>DeltaTraceDB runs <strong>one query at a time</strong> and is designed to run on <strong>a single server instance</strong>.</p></li>
+<li><p>In Python, one database can be shared by multiple threads:</p>
+<ul>
+<li><p>Queries, transactions and methods such as <code class="code docutils literal notranslate"><span class="pre">to_dict</span></code> are protected by a lock and run one at a time,
+so a slow query makes the other threads wait.</p></li>
+<li><p>Another thread may run a query between two of your queries. To apply several updates together,
+use a transaction.</p></li>
+<li><p>Listeners are called in the thread that executed the query, while the lock is held. Keep them short.</p></li>
+<li><p>Do not access the contents directly (e.g. <code class="code docutils literal notranslate"><span class="pre">db.collection(&quot;users&quot;).raw</span></code>) while other threads use the database.</p></li>
+</ul>
+</li>
+<li><p>In Dart, isolates do not share memory, so a database cannot be shared by multiple isolates.</p></li>
 <li><p>It operates as an <strong>in-memory database</strong>, so if multiple instances are launched in parallel, each one will maintain its own isolated in-memory database.</p></li>
 </ul>
 <p>For cloud environments, the simplest and most reliable configuration is to run <strong>a single DeltaTraceDB instance</strong> and use it as the shared database.</p>
