@@ -230,7 +230,8 @@ print(bad.errorMessage); // CsvFormatError(columnCount, line 2)
 `UtilCsv.fromItems(items)` is the reverse: it converts items (e.g. the `result` of a `getAll` query) to CSV text
 for SQL databases or spreadsheets. The columns are the top-level keys in the order they first appear;
 null and missing keys are empty cells, bools are `true` / `false`, doubles are written without exponent,
-and nested maps and lists are JSON in one cell. Records end with CRLF, and no BOM is added.
+and nested maps and lists are JSON in one cell. `NaN` and `Infinity` in them are written as
+`{"$float":"NaN"}` etc. (0.10.1 or later; previously an error). Records end with CRLF, and no BOM is added.
 It throws `ArgumentError` for a value that cannot be converted (e.g. a `DateTime`).
 Requires DeltaTraceDB 0.7.0 or later.
 

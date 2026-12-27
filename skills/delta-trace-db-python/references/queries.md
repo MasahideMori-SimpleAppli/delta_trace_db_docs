@@ -183,7 +183,8 @@ print(bad.error_message)  # CsvFormatError(columnCount, line 2)
 `UtilCsv.from_items(items)` is the reverse: it converts items (e.g. the `result` of a `get_all` query) to CSV text
 for SQL databases or spreadsheets. The columns are the top-level keys in the order they first appear;
 `None` and missing keys are empty cells, bools are `true` / `false`, floats are written without exponent,
-and nested dicts and lists are JSON in one cell. Records end with CRLF, and no BOM is added.
+and nested dicts and lists are JSON in one cell. `NaN` and `Infinity` in them are written as
+`{"$float":"NaN"}` etc. (0.10.1 or later; previously an error). Records end with CRLF, and no BOM is added.
 It raises `ValueError` for a value that cannot be converted (e.g. a `datetime`).
 Requires DeltaTraceDB 0.7.0 or later.
 

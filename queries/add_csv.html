@@ -186,13 +186,15 @@ booleans as <code class="code docutils literal notranslate"><span class="pre">tr
 so that they can also be read with <code class="code docutils literal notranslate"><span class="pre">decimal_</span></code> and <code class="code docutils literal notranslate"><span class="pre">rational_</span></code>.
 Non-finite values are <code class="code docutils literal notranslate"><span class="pre">NaN</span></code>, <code class="code docutils literal notranslate"><span class="pre">Infinity</span></code> and <code class="code docutils literal notranslate"><span class="pre">-Infinity</span></code>.</p></li>
 <li><p><strong>Nested maps and lists are written as JSON without spaces in one cell</strong>, at any depth
-(e.g. <code class="code docutils literal notranslate"><span class="pre">{&quot;city&quot;:&quot;Tokyo&quot;}</span></code>). They can be loaded into a JSON column of a SQL database.</p></li>
+(e.g. <code class="code docutils literal notranslate"><span class="pre">{&quot;city&quot;:&quot;Tokyo&quot;}</span></code>). They can be loaded into a JSON column of a SQL database.
+Non-finite values in them are written in the same form as in the saved database, e.g. <code class="code docutils literal notranslate"><span class="pre">{&quot;$float&quot;:&quot;NaN&quot;}</span></code>
+(version 0.10.1 or later; previously this was an error).</p></li>
 <li><p>Records end with CRLF. Only values that contain a comma, a double quote or a line break
 are enclosed in double quotes. With only one column, an empty value is written as <code class="code docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
 <li><p>The output is the same in the Dart and Python versions, except for numbers inside JSON,
 which are written in the standard way of each language (e.g. <code class="code docutils literal notranslate"><span class="pre">1e+16</span></code> in Python).</p></li>
 <li><p>A BOM is not added. Add <code class="code docutils literal notranslate"><span class="pre">uFEFF</span></code> at the beginning if the application that opens the file needs it.</p></li>
-<li><p>A value that cannot be converted (e.g. a <code class="code docutils literal notranslate"><span class="pre">DateTime</span></code>, or <code class="code docutils literal notranslate"><span class="pre">NaN</span></code> inside a map or list)
+<li><p>A value that cannot be converted (e.g. a <code class="code docutils literal notranslate"><span class="pre">DateTime</span></code>)
 raises an error (Dart: <code class="code docutils literal notranslate"><span class="pre">ArgumentError</span></code>, Python: <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>).</p></li>
 </ul>
 <div class="sd-tab-set docutils">

@@ -158,12 +158,14 @@ or spreadsheets. It is a utility function, not a query.
   Non-finite values are :code:`NaN`, :code:`Infinity` and :code:`-Infinity`.
 - **Nested maps and lists are written as JSON without spaces in one cell**, at any depth
   (e.g. :code:`{"city":"Tokyo"}`). They can be loaded into a JSON column of a SQL database.
+  Non-finite values in them are written in the same form as in the saved database, e.g. :code:`{"$float":"NaN"}`
+  (version 0.10.1 or later; previously this was an error).
 - Records end with CRLF. Only values that contain a comma, a double quote or a line break
   are enclosed in double quotes. With only one column, an empty value is written as :code:`""`.
 - The output is the same in the Dart and Python versions, except for numbers inside JSON,
   which are written in the standard way of each language (e.g. :code:`1e+16` in Python).
 - A BOM is not added. Add :code:`\uFEFF` at the beginning if the application that opens the file needs it.
-- A value that cannot be converted (e.g. a :code:`DateTime`, or :code:`NaN` inside a map or list)
+- A value that cannot be converted (e.g. a :code:`DateTime`)
   raises an error (Dart: :code:`ArgumentError`, Python: :code:`ValueError`).
 
 .. tab-set::
