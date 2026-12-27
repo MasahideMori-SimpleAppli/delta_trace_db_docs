@@ -78,7 +78,7 @@ If None, “{type name}{field}” is used (e.g. “sum_price”),
 “{type name}{fields joined with <code class="docutils literal notranslate"><span class="pre">*</span></code>}” for <code class="docutils literal notranslate"><span class="pre">fields</span></code> (e.g. “sum_quantity*price”),
 or “<code class="docutils literal notranslate"><span class="pre">count_</span></code>” for <code class="docutils literal notranslate"><span class="pre">count_</span></code> without a field.</p></li>
 <li><p><strong>scale</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em>) – Used only for <code class="docutils literal notranslate"><span class="pre">mean_</span></code> with <code class="docutils literal notranslate"><span class="pre">decimal_</span></code>, and required for it.
-The number of digits after the decimal point of the result.</p></li>
+The number of digits after the decimal point of the result (0 to 1000).</p></li>
 <li><p><strong>rounding</strong> (<em>Optional</em><em>[</em><em>EnumRoundingMode</em><em>]</em>) – Used only for <code class="docutils literal notranslate"><span class="pre">mean_</span></code> with <code class="docutils literal notranslate"><span class="pre">decimal_</span></code>, and required for it.
 The rounding mode of the result.</p></li>
 <li><p><strong>fields</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em>) – Used instead of <code class="docutils literal notranslate"><span class="pre">field</span></code> to aggregate the product of the values of these fields

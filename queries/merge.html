@@ -262,7 +262,11 @@ Create a deep copy of the base object with specified fields removed.</p></li>
 <li><p><strong>popped.N[…]</strong>
 Create a deep copy of the N-th source collection (0-based) object with specified fields removed.</p></li>
 </ul>
-<p>If a source record is not found, all references to that source return <strong>null</strong>.</p>
+<p>If a source record is not found, all references to that source return <strong>null</strong>,
+including <code class="code docutils literal notranslate"><span class="pre">0</span></code> and <code class="code docutils literal notranslate"><span class="pre">popped.0[...]</span></code>.
+Fields whose names contain a comma cannot be referenced.</p>
+<p>Items are matched with the same rules as <code class="code docutils literal notranslate"><span class="pre">auto_</span></code> of the comparison nodes:
+lists and maps (dicts) match if their contents are equal, and <code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">1</span></code> do not match.</p>
 </section>
 <section id="permissions">
 <h2>Permissions<a class="headerlink" href="#permissions" title="Link to this heading">¶</a></h2>

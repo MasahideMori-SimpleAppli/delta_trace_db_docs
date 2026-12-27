@@ -76,7 +76,8 @@ True if the field’s value is <em>not</em> included in the given list.</p></li>
 </dd>
 <dt><strong>Pattern Matching</strong></dt><dd><ul class="simple">
 <li><p><strong>FieldMatchesRegex(field, pattern)</strong>
-True if the field’s value matches the regular expression.</p></li>
+True if the field’s value matches the regular expression
+(see <a class="reference internal" href="#regular-expressions"><span class="std std-ref">Regular expressions</span></a>).</p></li>
 <li><p><strong>FieldStartsWith(field, prefix)</strong>
 True if the field’s value starts with the specified prefix.</p></li>
 <li><p><strong>FieldEndsWith(field, suffix)</strong>
@@ -110,8 +111,9 @@ Numbers can be compared with numbers and strings with strings.
 For other combinations, greater / less comparisons are always <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">datetime_</span></code></p></td>
-<td><p>Parses the field value as an ISO 8601 string and compares it with the compare value,
-which must be a <code class="docutils literal notranslate"><span class="pre">DateTime</span></code> object (<code class="docutils literal notranslate"><span class="pre">datetime</span></code> in Python). A string compare value never matches.
+<td><p>Converts both values to date-times and compares them.
+The compare value can be a <code class="docutils literal notranslate"><span class="pre">DateTime</span></code> object (<code class="docutils literal notranslate"><span class="pre">datetime</span></code> in Python) or an ISO 8601 string.
+Before version 0.10.0, a string compare value never matched unless the query was restored from JSON.
 If a <code class="docutils literal notranslate"><span class="pre">DateTime</span></code> object is passed directly as the value, this type is set automatically.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int_</span></code></p></td>
@@ -129,7 +131,9 @@ if the absolute difference is less than <code class="docutils literal notranslat
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">string_</span></code></p></td>
 <td><p>Converts both values to strings and compares them.
-Booleans are converted to <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code>.</p></td>
+Booleans are converted to <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code>.
+Numbers, lists and maps (dicts) are converted as in Dart, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;1.5&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;[a,</span> <span class="pre">1]&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;{a:</span> <span class="pre">1}&quot;</span></code>.
+On the web (Dart compiled to JavaScript), <code class="docutils literal notranslate"><span class="pre">1.0</span></code> becomes <code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stringIgnoreCase_</span></code></p></td>
 <td><p>Converts both values to strings, lowercases them, and compares them
@@ -196,12 +200,59 @@ so the same query returns the same result in both.</p>
 numbers within 64 bits (<code class="docutils literal notranslate"><span class="pre">&quot;0x10&quot;</span></code> is 16). The floating-point types accept forms such as <code class="docutils literal notranslate"><span class="pre">&quot;1e3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;.5&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;Infinity&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;NaN&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;1_000&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;inf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;nan&quot;</span></code> and non-ASCII digits (e.g. full-width digits)
 are not converted, and bool values are not converted to numbers.</p></li>
+<li><p><strong>NaN and infinity</strong>: <code class="docutils literal notranslate"><span class="pre">Infinity</span></code> is equal to itself, but <code class="docutils literal notranslate"><span class="pre">NaN</span></code> is not equal to any number, including itself.
+To search for <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, use <code class="docutils literal notranslate"><span class="pre">string_</span></code> with <code class="docutils literal notranslate"><span class="pre">&quot;NaN&quot;</span></code>.</p></li>
+<li><p><strong>Order of strings</strong>: greater / less comparisons of strings that contain emoji or some kanji (characters outside the
+Unicode BMP) can give different results in the Dart and Python versions.</p></li>
+<li><p><strong>Large numbers</strong>: an integer above 2<sup>53</sup> compared with a floating-point number can give different results in the
+Dart and Python versions.</p></li>
 <li><p><strong>boolean_</strong> accepts only <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code> (case-insensitive) and bool values.</p></li>
 <li><p><strong>datetime_</strong> accepts only valid ISO 8601 date-times, e.g. <code class="docutils literal notranslate"><span class="pre">2025-01-01T09:00:00+09:00</span></code>,
 <code class="docutils literal notranslate"><span class="pre">2025-01-01T00:00:00Z</span></code>, <code class="docutils literal notranslate"><span class="pre">2025-01-01</span></code> or <code class="docutils literal notranslate"><span class="pre">20250101T000000Z</span></code>.
 Out-of-range values (month 13, February 30, hour 24, minute 60, etc.), a lowercase <code class="docutils literal notranslate"><span class="pre">z</span></code>,
 mixed basic / extended formats, week dates and ordinal dates are not converted.</p></li>
 </ul>
+</section>
+<section id="regular-expressions">
+<span id="id3"></span><h2>Regular expressions<a class="headerlink" href="#regular-expressions" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FieldMatchesRegex</span></code> uses the regular expressions of each language, so some patterns give different results in the
+Dart and Python versions. If the same query runs in both, note the following.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Pattern</p></th>
+<th class="head"><p>Difference</p></th>
+<th class="head"><p>Use instead</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\d</span></code>, <code class="docutils literal notranslate"><span class="pre">\w</span></code></p></td>
+<td><p>Python also matches full-width digits and letters such as Japanese; Dart matches only ASCII.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0-9]</span></code>, <code class="docutils literal notranslate"><span class="pre">[A-Za-z0-9_]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">$</span></code></p></td>
+<td><p>Python also matches before a line break at the end of the value.</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>An emoji and some kanji count as two characters in Dart.</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\A</span></code>, <code class="docutils literal notranslate"><span class="pre">(?i)</span></code>, <code class="docutils literal notranslate"><span class="pre">(?P&lt;name&gt;...)</span></code></p></td>
+<td><p>Not supported in Dart (no match or an error).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^</span></code>, <code class="docutils literal notranslate"><span class="pre">[Aa]</span></code>, <code class="docutils literal notranslate"><span class="pre">(...)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(?&lt;name&gt;...)</span></code></p></td>
+<td><p>Not supported in Python.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(...)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>For simple searches, use <code class="docutils literal notranslate"><span class="pre">FieldContains</span></code>, <code class="docutils literal notranslate"><span class="pre">FieldStartsWith</span></code> or <code class="docutils literal notranslate"><span class="pre">FieldEndsWith</span></code>.</p>
 </section>
 <section id="timezone-aware-and-naive-date-times">
 <h2>Timezone-aware and naive date-times<a class="headerlink" href="#timezone-aware-and-naive-date-times" title="Link to this heading">¶</a></h2>

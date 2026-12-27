@@ -176,6 +176,8 @@ Notes
   converted (including numbers such as int and double) are treated as null.
 - With any **vType** except ``auto_``, a value that cannot be converted is treated as null
   (it moves to the end in ascending order). The conversion rules are described in :ref:`conversion_rules`.
+  Unlike in conditions, ``int_`` also converts floating-point numbers (``1.9`` is sorted as 1), and ``boolean_`` also
+  converts numbers (0 is false, others are true) and the strings ``yes`` / ``no``, ``y`` / ``n`` and ``1`` / ``0``.
 - With ``auto_``, int and double (float) values cannot be sorted together, and the query fails without changing anything.
   Specify ``floatStrict_`` to sort them.
 - Items with equal values keep their original order (DeltaTraceDB 0.9.0 or later).

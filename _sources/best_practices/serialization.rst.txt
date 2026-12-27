@@ -105,6 +105,11 @@ Notes
 -----
 
 - The serialized DB data is a JSON object and does not include non-JSONizable objects such as callback functions.
+- JSON has no notation for :code:`NaN`, :code:`Infinity` and :code:`-Infinity`, so :code:`toDict()/to_dict()` converts them to
+  :code:`{"$float": "NaN"}`, :code:`{"$float": "Infinity"}` and :code:`{"$float": "-Infinity"}`,
+  and :code:`fromDict()/from_dict()` converts them back to numbers. Queries and results are converted in the same way.
+  Do not use maps of exactly this form as your own data, because they are restored as numbers.
+  Versions earlier than 0.10.0 do not convert them back.
 - Query logs may grow; old logs can be archived after new snapshots.
 
 API

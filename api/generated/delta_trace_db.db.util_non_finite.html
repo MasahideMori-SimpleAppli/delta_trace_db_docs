@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>delta_trace_db.db.util_non_finite &#8212; DeltaTraceDB Docs 0.0.37 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../../_static/documentation_options.js?v=aa2ad26f"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="delta_trace_db.db.util_paging" href="delta_trace_db.db.util_paging.html" />
+    <link rel="prev" title="delta_trace_db.db.util_mask" href="delta_trace_db.db.util_mask.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-delta_trace_db.db.util_non_finite">
+<span id="delta-trace-db-db-util-non-finite"></span><h1>delta_trace_db.db.util_non_finite<a class="headerlink" href="#module-delta_trace_db.db.util_non_finite" title="Link to this heading">¶</a></h1>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#delta_trace_db.db.util_non_finite.UtilNonFinite" title="delta_trace_db.db.util_non_finite.UtilNonFinite"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UtilNonFinite</span></code></a>()</p></td>
+<td><p>(en) Utilities for storing NaN, Infinity and -Infinity in JSON, which has no notation for them.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="delta_trace_db.db.util_non_finite.UtilNonFinite">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">delta_trace_db.db.util_non_finite.</span></span><span class="sig-name descname"><span class="pre">UtilNonFinite</span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>(en) Utilities for storing NaN, Infinity and -Infinity in JSON, which has
+no notation for them. They are converted to a dict such as
+<code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;NaN&quot;}</span></code> by to_dict and converted back to a float by from_dict.
+The results are identical to the Dart version.</p>
+<p>(ja) JSON に表記が無い NaN、Infinity、-Infinity を保存するためのユーティリティです。
+to_dict で <code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;NaN&quot;}</span></code> のような辞書に変換し、from_dict で小数に戻します。
+結果はDart版と同一になります。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.util_non_finite.UtilNonFinite.decode">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.decode" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns a copy of a value in which the dicts made by encode are
+converted back to non-finite numbers.</p>
+<p>(ja) encode で作られた辞書を、有限でない小数に戻したコピーを返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.util_non_finite.UtilNonFinite.decode_items">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">decode_items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.decode_items" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Applies decode_map to each item of a list.
+Other values are returned as they are.</p>
+<p>(ja) リストの各アイテムに decode_map を適用します。
+リスト以外の値はそのまま返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>items</strong> (<em>Any</em>) – The items.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.util_non_finite.UtilNonFinite.decode_map">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">decode_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.decode_map" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Applies decode to each value of a dict that is always a dict, such
+as an item. Other values are returned as they are.</p>
+<p>(ja) アイテムのように必ず辞書である値について、中の各値に decode を適用します。
+辞書以外の値はそのまま返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.util_non_finite.UtilNonFinite.encode">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.encode" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns a copy of a value in which non-finite numbers are converted
+to dicts that can be stored in JSON.</p>
+<p>(ja) 有限でない小数を、JSON に保存できる辞書に変換したコピーを返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p></li>
+<li><p><strong>strict</strong> (<em>bool</em>) – If true, raises ValueError on unsupported types and excessive depth,
+the same as UtilCopy.jsonable_deep_copy.
+If false, values of unsupported types are returned as they are.</p></li>
+<li><p><strong>depth</strong> (<em>int</em>) – This is an internal parameter to limit recursive calls.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">DeltaTraceDB Docs</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../queries.html">Query Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../db_listeners.html">DB Listeners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../server.html">Server-Side Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ai_prompt.html">Using with AI Assistants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../delta_trace_db.html">Python version API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../delta_trace_db.html#delta-trace-db-package">delta_trace_db package</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../notice.html">Notice</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../delta_trace_db.html">Python version API Reference</a><ul>
+  <li><a href="delta_trace_db.db.html">delta_trace_db.db</a><ul>
+      <li>Previous: <a href="delta_trace_db.db.util_mask.html" title="previous chapter">delta_trace_db.db.util_mask</a></li>
+      <li>Next: <a href="delta_trace_db.db.util_paging.html" title="next chapter">delta_trace_db.db.util_paging</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025-2026, Masahide Mori.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../../_sources/api/generated/delta_trace_db.db.util_non_finite.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

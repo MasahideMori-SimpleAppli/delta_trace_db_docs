@@ -15,7 +15,7 @@ All nodes take the field name first. Nested fields use dot notation (`"address.c
 | `FieldContains(field, value)` | field (string or list) contains value |
 | `FieldIn(field, values)` | field is one of values |
 | `FieldNotIn(field, values)` | field is none of values |
-| `FieldMatchesRegex(field, pattern)` | field matches the regular expression |
+| `FieldMatchesRegex(field, pattern)` | field matches the regular expression (reject it in queries from untrusted users; see metadata_and_server.md). Each language uses its own regular expressions: to get the same results in Dart and Python, use `[0-9]` and `[A-Za-z0-9_]` instead of `\d` and `\w`, and avoid `\A`, `(?i)` and named groups |
 | `FieldStartsWith(field, value)` | field starts with value |
 | `FieldEndsWith(field, value)` | field ends with value |
 
@@ -48,12 +48,12 @@ print(node.evaluate({"age": 30, "city": "Osaka", "banned": false})); // true
 | Value | Comparison |
 |---|---|
 | `auto_` (default) | Values as they are, without conversion. Lists and maps are equal if their contents are equal. `true` and `1` are different. Numbers can be compared with numbers and strings with strings; for other combinations, greater / less is always false. |
-| `datetime_` | The field value is parsed as ISO 8601 and compared with the compare value, which must be a `DateTime` (a string compare value never matches). Set automatically when the value is a `DateTime`. |
+| `datetime_` | Both converted to date-times. The compare value can be a `DateTime` or an ISO 8601 string (0.10.0 or later; earlier versions need a `DateTime`). Set automatically when the value is a `DateTime`. |
 | `int_` | Both converted to integers. |
 | `floatStrict_` | Both converted to doubles, compared exactly. |
 | `floatEpsilon12_` | Doubles; equal if the difference is below 1e-12. |
 | `boolean_` | Both compared as booleans (string form, case-insensitive). |
-| `string_` | Both converted to strings. Booleans become `"true"` / `"false"`. |
+| `string_` | Both converted to strings. Booleans become `"true"` / `"false"`, lists `"[a, 1]"`. `NaN` equals no number (not even itself); search for it with `string_` and `"NaN"`. |
 | `stringIgnoreCase_` | Strings, case-insensitive. |
 | `decimal_` | Exact decimal comparison by value (`"1.50"` equals `"1.5"`). Set automatically when the value is a `PortableDecimal`. |
 | `rational_` | Exact rational comparison; also accepts fractions such as `"1/3"`. Set automatically when the value is a `PortableRational`. |
@@ -163,7 +163,8 @@ print(jst.evaluate({"createdAt": "2025-06-01T00:00:00"})); // true
 - Items with equal values keep their original order.
 - With `auto_`, `int` and `double` values cannot be sorted together and the query fails without changing anything;
   use `floatStrict_`.
-- Strings that contain emoji may be ordered differently from the Python version.
+- `int_` and `boolean_` convert more values than in conditions (e.g. `1.9` is sorted as 1, `"yes"` as true).
+- Strings that contain emoji may be ordered differently (also in greater / less conditions) from the Python version.
 
 ```dart
 final db = DeltaTraceDatabase();

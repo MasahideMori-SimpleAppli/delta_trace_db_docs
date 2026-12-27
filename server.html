@@ -88,6 +88,29 @@ or implement a permission granting program.</p>
 as the classes sent from the front end may have been tampered with.</p>
 <p>For front-end convenience, if permissions are set to “None,” the DB will allow all operations.</p>
 </div>
+<div class="admonition warning" id="permission-read-access">
+<p class="admonition-title">Warning</p>
+<p>By design, the following permissions <strong>also allow reading</strong> the target collection,
+even if <strong>search</strong> is not granted:</p>
+<ul class="simple">
+<li><p><strong>update</strong>, <strong>updateOne</strong>, <strong>delete</strong>, <strong>deleteOne</strong>, <strong>renameField</strong> and <strong>mask</strong>:
+with <code class="code docutils literal notranslate"><span class="pre">returnData</span> <span class="pre">=</span> <span class="pre">true</span></code> / <code class="code docutils literal notranslate"><span class="pre">return_data=True</span></code>, the target items are returned.
+Even without it, contents can be discovered from the number of matched items of
+<strong>update</strong> and <strong>delete</strong> queries.</p></li>
+<li><p><strong>aggregate</strong>: see <a class="reference internal" href="queries/aggregate.html"><span class="doc">Aggregate</span></a>.</p></li>
+</ul>
+<p>Grant them only to users who are allowed to read the collection.</p>
+<p>Unlike databases that update a document specified by its path, these queries find their targets by a
+condition, so reading and writing are not separate permissions.
+To allow writing only, grant only <strong>add</strong>. It returns only the added items, and an <strong>add</strong> query with
+<code class="code docutils literal notranslate"><span class="pre">skipDuplicateKeys</span></code> / <code class="code docutils literal notranslate"><span class="pre">skip_duplicate_keys</span></code> fails without a read permission.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>FieldMatchesRegex</strong> runs the regular expression in the query as it is. A pattern such as <code class="code docutils literal notranslate"><span class="pre">(a+)+$</span></code> can
+block the server for a long time even with a single short value.
+Before executing queries from untrusted users, reject those that contain this node.</p>
+</div>
 <ol class="arabic simple" start="4">
 <li><p>It <strong>stores the query</strong>, handles any errors, and then returns the results to the front end.</p></li>
 </ol>

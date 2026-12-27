@@ -47,7 +47,8 @@ Below is a list of all available comparison nodes and their behaviors.
 
 **Pattern Matching**
    - **FieldMatchesRegex(field, pattern)**
-     True if the field’s value matches the regular expression.
+     True if the field’s value matches the regular expression
+     (see :ref:`Regular expressions <regular_expressions>`).
 
    - **FieldStartsWith(field, prefix)**
      True if the field’s value starts with the specified prefix.
@@ -78,8 +79,9 @@ Python versions for strings with ``auto_``, lists and booleans.
        Numbers can be compared with numbers and strings with strings.
        For other combinations, greater / less comparisons are always ``False``.
    * - ``datetime_``
-     - Parses the field value as an ISO 8601 string and compares it with the compare value,
-       which must be a ``DateTime`` object (``datetime`` in Python). A string compare value never matches.
+     - Converts both values to date-times and compares them.
+       The compare value can be a ``DateTime`` object (``datetime`` in Python) or an ISO 8601 string.
+       Before version 0.10.0, a string compare value never matched unless the query was restored from JSON.
        If a ``DateTime`` object is passed directly as the value, this type is set automatically.
    * - ``int_``
      - Converts both values to integers before comparing.
@@ -93,6 +95,8 @@ Python versions for strings with ``auto_``, lists and booleans.
    * - ``string_``
      - Converts both values to strings and compares them.
        Booleans are converted to ``"true"`` / ``"false"``.
+       Numbers, lists and maps (dicts) are converted as in Dart, e.g. ``"1.5"``, ``"[a, 1]"`` and ``"{a: 1}"``.
+       On the web (Dart compiled to JavaScript), ``1.0`` becomes ``"1"``.
    * - ``stringIgnoreCase_``
      - Converts both values to strings, lowercases them, and compares them
        (case-insensitive string comparison).
@@ -154,11 +158,50 @@ so the same query returns the same result in both.
   numbers within 64 bits (``"0x10"`` is 16). The floating-point types accept forms such as ``"1e3"``, ``".5"``,
   ``"Infinity"`` and ``"NaN"``. ``"1_000"``, ``"inf"``, ``"nan"`` and non-ASCII digits (e.g. full-width digits)
   are not converted, and bool values are not converted to numbers.
+- **NaN and infinity**: ``Infinity`` is equal to itself, but ``NaN`` is not equal to any number, including itself.
+  To search for ``NaN``, use ``string_`` with ``"NaN"``.
+- **Order of strings**: greater / less comparisons of strings that contain emoji or some kanji (characters outside the
+  Unicode BMP) can give different results in the Dart and Python versions.
+- **Large numbers**: an integer above 2\ :sup:`53` compared with a floating-point number can give different results in the
+  Dart and Python versions.
 - **boolean_** accepts only ``"true"`` / ``"false"`` (case-insensitive) and bool values.
 - **datetime_** accepts only valid ISO 8601 date-times, e.g. ``2025-01-01T09:00:00+09:00``,
   ``2025-01-01T00:00:00Z``, ``2025-01-01`` or ``20250101T000000Z``.
   Out-of-range values (month 13, February 30, hour 24, minute 60, etc.), a lowercase ``z``,
   mixed basic / extended formats, week dates and ordinal dates are not converted.
+
+.. _regular_expressions:
+
+Regular expressions
+------------------------------------
+
+``FieldMatchesRegex`` uses the regular expressions of each language, so some patterns give different results in the
+Dart and Python versions. If the same query runs in both, note the following.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 45 30
+
+   * - Pattern
+     - Difference
+     - Use instead
+   * - ``\d``, ``\w``
+     - Python also matches full-width digits and letters such as Japanese; Dart matches only ASCII.
+     - ``[0-9]``, ``[A-Za-z0-9_]``
+   * - ``$``
+     - Python also matches before a line break at the end of the value.
+     - \-
+   * - ``.``
+     - An emoji and some kanji count as two characters in Dart.
+     - \-
+   * - ``\A``, ``(?i)``, ``(?P<name>...)``
+     - Not supported in Dart (no match or an error).
+     - ``^``, ``[Aa]``, ``(...)``
+   * - ``(?<name>...)``
+     - Not supported in Python.
+     - ``(...)``
+
+For simple searches, use ``FieldContains``, ``FieldStartsWith`` or ``FieldEndsWith``.
 
 Timezone-aware and naive date-times
 ------------------------------------

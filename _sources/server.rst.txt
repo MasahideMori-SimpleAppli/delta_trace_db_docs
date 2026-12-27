@@ -64,6 +64,32 @@ Example:
 
    For front-end convenience, if permissions are set to "None," the DB will allow all operations.
 
+.. _permission-read-access:
+
+.. warning::
+
+   By design, the following permissions **also allow reading** the target collection,
+   even if **search** is not granted:
+
+   - **update**, **updateOne**, **delete**, **deleteOne**, **renameField** and **mask**:
+     with :code:`returnData = true` / :code:`return_data=True`, the target items are returned.
+     Even without it, contents can be discovered from the number of matched items of
+     **update** and **delete** queries.
+   - **aggregate**: see :doc:`queries/aggregate`.
+
+   Grant them only to users who are allowed to read the collection.
+
+   Unlike databases that update a document specified by its path, these queries find their targets by a
+   condition, so reading and writing are not separate permissions.
+   To allow writing only, grant only **add**. It returns only the added items, and an **add** query with
+   :code:`skipDuplicateKeys` / :code:`skip_duplicate_keys` fails without a read permission.
+
+.. warning::
+
+   **FieldMatchesRegex** runs the regular expression in the query as it is. A pattern such as :code:`(a+)+$` can
+   block the server for a long time even with a single short value.
+   Before executing queries from untrusted users, reject those that contain this node.
+
 4. It **stores the query**, handles any errors, and then returns the results to the front end.
 
 .. code-block:: python

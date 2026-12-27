@@ -489,7 +489,7 @@ compares the object values, and is slightly slower than specifying an
 offset, but it works fine even if new objects are added during the search.</p></li>
 <li><p><strong>end_before</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – If you pass in a serialized version of a search result
 object, the search will return results from the object before that one,
-and any offset or startAfter specified will be ignored.
+but it is ignored if offset or startAfter is specified.
 This does not work if there are multiple identical objects because it
 compares the object values, and is slightly slower than specifying an
 offset, but it works fine even if new objects are added during the search.</p></li>
@@ -710,7 +710,7 @@ compares the object values, and is slightly slower than specifying an
 offset, but it works fine even if new objects are added during the search.</p></li>
 <li><p><strong>end_before</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – If you pass in a serialized version of a search result
 object, the search will return results from the object before that one,
-and any offset or startAfter specified will be ignored.
+but it is ignored if offset or startAfter is specified.
 This does not work if there are multiple identical objects because it
 compares the object values, and is slightly slower than specifying an
 offset, but it works fine even if new objects are added during the search.</p></li>
@@ -763,7 +763,7 @@ to record the reason or initiator of a query.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>new_end_before</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – If you pass in a serialized version of a search result
 object, the search will return results from the object before that one,
-and any offset or startAfter specified will be ignored.
+but it is ignored if offset or startAfter is specified.
 This does not work if there are multiple identical objects because it
 compares the object values, and is slightly slower than specifying an
 offset, but it works fine even if new objects are added during the search.</p>

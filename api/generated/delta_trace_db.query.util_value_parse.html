@@ -206,9 +206,9 @@ bool と float の値は変換しません。</p>
 <dt class="sig sig-object py" id="delta_trace_db.query.util_value_parse.UtilValueParse.to_str">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">to_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#delta_trace_db.query.util_value_parse.UtilValueParse.to_str" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Converts a value to a string, the same as value.toString() in the Dart version
-for bool (“true” / “false”) and None (“null”).</p>
-<p>(ja) 値を文字列に変換します。bool（”true” / “false”）と None（”null”）は、
-Dart版の value.toString() と同じ表記になります。</p>
+(on the Dart VM), e.g. “true”, “null”, “NaN”, “0.00001”, “[a, 1.0]” and “{a: 1}”.</p>
+<p>(ja) 値を文字列に変換します。Dart版（Dart VM）の value.toString() と同じ表記になります。
+例：”true”、”null”、”NaN”、”0.00001”、”[a, 1.0]”、”{a: 1}”。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p>

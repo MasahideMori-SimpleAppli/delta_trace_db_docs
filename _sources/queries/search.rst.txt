@@ -405,6 +405,16 @@ Notes
   - :code:`endBefore`
     Returns results before a specific object.
 
+  If more than one is specified, only one is used, with the priority **offset** > **startAfter** > **endBefore**.
+
+  :code:`startAfter` and :code:`endBefore` look for an item with exactly the same contents as the specified object.
+  If it was updated or deleted in the meantime, the position is determined by its values of the **sortObj** fields.
+  Without **sortObj**, the query fails with **isSuccess = false** in that case; read again from the first page.
+  (Before version 0.10.0, the parameter was ignored and the first or last page was returned.)
+
+  Include a field with unique values, such as an ID, in **sortObj**. Otherwise, other items with the same sort values
+  as the updated or deleted item may be skipped.
+
 - **limit** restricts the number of returned results.
 - **searchOne** stops when the first matching item is found — useful for exact lookups.
 - **cause** can be specified for auditing or for tracking the initiator of a query.

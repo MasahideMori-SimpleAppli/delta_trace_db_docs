@@ -138,6 +138,11 @@ Therefore, by saving these queries in chronological order, it becomes possible t
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>The serialized DB data is a JSON object and does not include non-JSONizable objects such as callback functions.</p></li>
+<li><p>JSON has no notation for <code class="code docutils literal notranslate"><span class="pre">NaN</span></code>, <code class="code docutils literal notranslate"><span class="pre">Infinity</span></code> and <code class="code docutils literal notranslate"><span class="pre">-Infinity</span></code>, so <code class="code docutils literal notranslate"><span class="pre">toDict()/to_dict()</span></code> converts them to
+<code class="code docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;NaN&quot;}</span></code>, <code class="code docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;Infinity&quot;}</span></code> and <code class="code docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;-Infinity&quot;}</span></code>,
+and <code class="code docutils literal notranslate"><span class="pre">fromDict()/from_dict()</span></code> converts them back to numbers. Queries and results are converted in the same way.
+Do not use maps of exactly this form as your own data, because they are restored as numbers.
+Versions earlier than 0.10.0 do not convert them back.</p></li>
 <li><p>Query logs may grow; old logs can be archived after new snapshots.</p></li>
 </ul>
 </section>

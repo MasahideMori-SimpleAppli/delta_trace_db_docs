@@ -181,6 +181,8 @@ Notes
 ----------------------------
 
 - If the collection does not exist, it is not created, and the query works as on an empty collection.
+- On the server side, the permission for this query also allows reading the collection
+  (see :ref:`Server-Side Coding <permission-read-access>`).
 - If the optional argument **mustAffectAtLeastOne / must_affect_at_least_one** is true and there are no target, **QueryResult.isSuccess / QueryResult.is_success** will be False.
 - For detailed search specifications, check the :ref:`nodes<nodes>` section.
 - For the sorting specifications of optional parameters, please check the :ref:`sort<sort>` section.

@@ -25,6 +25,8 @@ CSV format:
   Inside quotes, :code:`""` is a quote, and line breaks may be included.
 - Lines end with LF, CRLF or CR. A leading BOM and trailing empty lines are ignored.
   A line of only :code:`""` is not an empty line, but a row with an empty value.
+- A column whose name contains a dot (e.g. :code:`No.`) is imported, but cannot be used in conditions, sorting and so on,
+  because the dot is always read as nesting. Rename it with :doc:`rename_field` after the import.
 
 If the CSV is invalid, the query fails and **nothing is changed**
 (a new collection is not created either). The :code:`errorMessage` of the result is one of:

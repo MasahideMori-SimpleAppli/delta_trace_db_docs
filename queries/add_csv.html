@@ -57,6 +57,8 @@ the imported data as it was given.</p>
 Inside quotes, <code class="code docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> is a quote, and line breaks may be included.</p></li>
 <li><p>Lines end with LF, CRLF or CR. A leading BOM and trailing empty lines are ignored.
 A line of only <code class="code docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> is not an empty line, but a row with an empty value.</p></li>
+<li><p>A column whose name contains a dot (e.g. <code class="code docutils literal notranslate"><span class="pre">No.</span></code>) is imported, but cannot be used in conditions, sorting and so on,
+because the dot is always read as nesting. Rename it with <a class="reference internal" href="rename_field.html"><span class="doc">RenameField</span></a> after the import.</p></li>
 </ul>
 <p>If the CSV is invalid, the query fails and <strong>nothing is changed</strong>
 (a new collection is not created either). The <code class="code docutils literal notranslate"><span class="pre">errorMessage</span></code> of the result is one of:</p>

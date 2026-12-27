@@ -145,6 +145,8 @@ Notes
 - The **mustAffectAtLeastOne / must_affect_at_least_one** flag, if true,
   will cause the operation to fail when no matching items are found.
 - If **returnData / return_data** is true, the deleted objects will be included in the result.
+- On the server side, the permission for this query also allows reading the collection
+  (see :ref:`Server-Side Coding <permission-read-access>`).
 - Sorting options can be specified using **sortObj** (see :ref:`sort<sort>` for details).
 - You can attach optional metadata such as **Cause** for auditing or trace logging.
 - Nested fields in objects can be accessed using **dot notation**. For example, to access {"a": {"b": "c"}}, use :code:`"a.b"` as the field name.

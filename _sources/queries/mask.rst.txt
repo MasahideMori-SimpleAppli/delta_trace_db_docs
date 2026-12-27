@@ -137,7 +137,8 @@ The following table shows how :code:`address.city` is masked, depending on the v
 - A key that itself contains a dot (e.g. a CSV column named :code:`address.city`) cannot be masked,
   because the dot is always read as nesting. If all items have the key, rename it with :doc:`rename_field` first.
 - With :code:`returnData = true`, the result contains the changed items including their unmasked fields,
-  even if the user has no search permission. Reject it on the server if this is a problem.
+  even if the user has no search permission. Grant the **mask** permission only to users who are allowed to
+  read the collection (see :ref:`Server-Side Coding <permission-read-access>`).
 - If a specified field does not exist in **any** item, the query fails without changing anything,
   so a typo does not leave data unmasked. Use :doc:`get_keys` to find the fields of a collection.
 - Requires DeltaTraceDB 0.8.0 or later.

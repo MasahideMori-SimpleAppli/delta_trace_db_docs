@@ -35,6 +35,11 @@ print(q.to_dict()["cause"]["what"])  # Update profile
 It is a whitelist: a query runs only if its type is listed for its target collection
 (`aggregate`, `merge`, `copyCollection`, `mask` and `getKeys` need their own entries).
 Passing `None` allows everything — fine in a local script, never on a server.
+By design, `update`, `updateOne`, `delete`, `deleteOne`, `renameField` and `mask` also allow reading the collection
+(`return_data=True` returns the target items without the search permission), so grant them only to users who may read it.
+To allow writing only, grant only `add`, which returns only the added items.
+A pattern of `FieldMatchesRegex` such as `(a+)+$` can block the server for a long time even with a single short value,
+so reject queries containing it if they come from untrusted users.
 Grant `aggregate` only together with read access: counts and min / max values can reveal the
 contents of a collection even though no items are returned.
 
@@ -96,6 +101,10 @@ print(isinstance(again, Query))  # True
 
 `db.collection_to_dict(name)` / `db.collection_from_dict(name, src)` save and restore one collection.
 `QueryResult.from_dict(src)` restores a result.
+
+`NaN`, `Infinity` and `-Infinity` can be stored. `to_dict` converts them to dicts such as `{"$float": "NaN"}`
+because JSON has no notation for them, and `from_dict` converts them back to floats (0.10.0 or later).
+Do not use dicts of exactly this form as your own data.
 
 ## Listeners
 

@@ -280,9 +280,9 @@ Returns it if it exists, otherwise returns None.</p>
 <dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase.from_dict">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase" title="delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase"><span class="pre">DeltaTraceDatabase</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase.from_dict" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Restore this object from the dictionary.
-Note that src is used as is, not copied.</p>
+src is copied, so later changes to the database do not affect it.</p>
 <p>(ja) このオブジェクトを辞書から復元します。
-srcはコピーされずにそのまま利用されることに注意してください。</p>
+srcはコピーされるため、復元後にデータベースを変更してもsrcは変わりません。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>src</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – A dictionary made with toDict of this class.</p>

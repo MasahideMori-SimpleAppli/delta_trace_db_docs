@@ -297,7 +297,8 @@ before executing this operation.</p>
 <li><p>Fields missing from the template are deleted.</p></li>
 <li><p>New fields in the template are added with their template values.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">mustAffectAtLeastOne</span></code> can enforce that at least one item must be affected.
-If set to true and no data is changed, the operation will fail.</p></li>
+If set to true and the collection is empty, the operation will fail.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">updateCount</span></code> is the number of all items, including those that already had the structure of the template.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">cause</span></code> can be used to log or audit the reason for schema change.</p></li>
 </ul>
 </section>

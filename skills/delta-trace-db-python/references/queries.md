@@ -94,10 +94,12 @@ print(len(all_items.result))  # 3
 
 Use one of these together with `limit`:
 
-- `offset`: skip that many items.
+- `offset`: skip that many items. It has priority over the others.
 - `start_after`: pass the last item of the previous page; returns the items after it.
-  Stable even if items are added meanwhile (it compares item values, so items must be distinguishable).
-- `end_before`: returns up to `limit` items before the given item.
+  It compares whole items, so items must be distinguishable. Stable even if items are added meanwhile.
+  If the passed item was updated or deleted, the position is determined by its `sort_obj` values (0.10.0 or later), so sort
+  by a unique field such as an ID. Without `sort_obj`, the query fails (`is_success` is false): read again from the first page.
+- `end_before`: returns up to `limit` items before the given item. The same rules apply.
 
 Builders also have `set_offset`, `set_start_after`, `set_end_before` and `set_limit` to change these before `build()`.
 
@@ -160,6 +162,8 @@ The first record is the header, and each following row becomes an item of `{colu
 Quoted values (`"a, b"`, `""` for a quote, line breaks inside quotes), LF / CRLF / CR line ends, a leading BOM
 and trailing empty lines are supported. An invalid CSV fails the query without changing anything
 (no collection is created), and `error_message` shows the kind and line, e.g. `CsvFormatError(columnCount, line 3)`.
+A column whose name contains a dot (e.g. `No.`) cannot be used in conditions or sorting, because the dot means nesting:
+rename it with `rename_field` after the import.
 `UtilCsv.to_items(text)` checks and converts a CSV with the same rules and raises `CsvFormatError`
 (`kind`: `EnumCsvErrorKind.header` / `columnCount` / `format`, and `line`). Requires DeltaTraceDB 0.4.0 or later.
 
@@ -195,6 +199,7 @@ print(csv.replace("\r\n", "|"))  # id,user,score,tags|1,"{""name"":""Ann""}",100
 
 Changes the shape of every item: fields missing from `template` are deleted, and fields only in
 `template` are added with the template value. Existing values of kept fields are not changed.
+`update_count` is the number of all items.
 Back up the database first; this cannot be undone.
 
 ```python
@@ -204,7 +209,8 @@ db.execute_query(RawQueryBuilder.conform_to_template(
 
 ## rename_field
 
-Renames a **top-level** field in every item that has it (nested fields cannot be renamed).
+Renames a **top-level** field in all items (nested fields cannot be renamed). If any item lacks the field or already has
+the new name, the query fails without changing anything.
 
 ```python
 db.execute_query(RawQueryBuilder.rename_field(target="users", rename_before="email", rename_after="mail").build())
@@ -299,7 +305,7 @@ not modified. Intended for maintenance; not allowed in transactions.
 | `0.field`, `1.field` | Field of the matched item of `source[0]`, `source[1]` (None if no match). |
 | `int(1)`, `float(1.5)`, `bool(true)`, `str(text)` | Literal values (`bool(true)` is lowercase in the DSL). |
 | `[0.email]` | Wrap one expression in a one-element list (only a single expression). |
-| `popped.base[a,b]`, `popped.0[a]` | Copy of the item with the listed fields removed. |
+| `popped.base[a,b]`, `popped.0[a]` | Copy of the item with the listed fields removed (None if no match). |
 
 `serial_base` inherits the serial counter of a collection; `serial_key` assigns new serial numbers in the output.
 Permissions: search or searchOne on base / source / serial_base, and merge on output.

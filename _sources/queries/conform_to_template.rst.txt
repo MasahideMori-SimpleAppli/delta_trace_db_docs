@@ -266,7 +266,8 @@ Notes
 - Fields missing from the template are deleted.
 - New fields in the template are added with their template values.
 - :code:`mustAffectAtLeastOne` can enforce that at least one item must be affected.
-  If set to true and no data is changed, the operation will fail.
+  If set to true and the collection is empty, the operation will fail.
+- :code:`updateCount` is the number of all items, including those that already had the structure of the template.
 - :code:`cause` can be used to log or audit the reason for schema change.
 
 API

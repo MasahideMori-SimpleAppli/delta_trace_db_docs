@@ -35,6 +35,11 @@ print(q.toDict()["cause"]["what"]); // Update profile
 It is a whitelist: a query runs only if its type is listed for its target collection
 (`aggregate`, `merge`, `copyCollection`, `mask` and `getKeys` need their own entries). Passing `null` allows everything —
 fine in a front-end app, never on a server.
+By design, `update`, `updateOne`, `delete`, `deleteOne`, `renameField` and `mask` also allow reading the collection
+(`returnData: true` returns the target items without the search permission), so grant them only to users who may read it.
+To allow writing only, grant only `add`, which returns only the added items.
+A pattern of `FieldMatchesRegex` such as `(a+)+$` can block the server for a long time even with a single short value,
+so reject queries containing it if they come from untrusted users.
 Grant `aggregate` only together with read access: counts and min / max values can reveal the
 contents of a collection even though no items are returned.
 
@@ -80,6 +85,10 @@ print(again is Query); // true
 
 `collectionToDict(name)` / `collectionFromDict(name, src)` save and restore one collection.
 `QueryResult.fromDict` restores a result.
+
+`NaN`, `Infinity` and `-Infinity` can be stored. `toDict` converts them to maps such as `{"$float": "NaN"}`
+because JSON has no notation for them, and `fromDict` converts them back to doubles (0.10.0 or later).
+Do not use maps of exactly this form as your own data.
 
 ## Listeners (UI updates, Flutter state management)
 

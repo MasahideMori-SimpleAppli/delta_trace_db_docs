@@ -174,7 +174,8 @@ To hide everything, or if the format of the data is not uniform, specify the who
 <li><p>A key that itself contains a dot (e.g. a CSV column named <code class="code docutils literal notranslate"><span class="pre">address.city</span></code>) cannot be masked,
 because the dot is always read as nesting. If all items have the key, rename it with <a class="reference internal" href="rename_field.html"><span class="doc">RenameField</span></a> first.</p></li>
 <li><p>With <code class="code docutils literal notranslate"><span class="pre">returnData</span> <span class="pre">=</span> <span class="pre">true</span></code>, the result contains the changed items including their unmasked fields,
-even if the user has no search permission. Reject it on the server if this is a problem.</p></li>
+even if the user has no search permission. Grant the <strong>mask</strong> permission only to users who are allowed to
+read the collection (see <a class="reference internal" href="../server.html#permission-read-access"><span class="std std-ref">Server-Side Coding</span></a>).</p></li>
 <li><p>If a specified field does not exist in <strong>any</strong> item, the query fails without changing anything,
 so a typo does not leave data unmasked. Use <a class="reference internal" href="get_keys.html"><span class="doc">GetKeys</span></a> to find the fields of a collection.</p></li>
 <li><p>Requires DeltaTraceDB 0.8.0 or later.</p></li>

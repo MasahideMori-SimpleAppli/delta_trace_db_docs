@@ -15,3 +15,5 @@
    util_copy
    util_duplicate
    util_mask
+   util_non_finite
+   util_paging

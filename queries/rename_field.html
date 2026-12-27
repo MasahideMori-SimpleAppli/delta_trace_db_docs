@@ -44,7 +44,8 @@
 <ul class="simple">
 <li><p>The field named <strong>renameBefore</strong> will be <strong>renamed</strong> to <strong>renameAfter</strong>.</p></li>
 <li><p>The <strong>values stored under the original field</strong> will be preserved and moved to the new field name.</p></li>
-<li><p>If a item does <strong>not</strong> contain the original field, that item is left unchanged.</p></li>
+<li><p>If any item does <strong>not</strong> contain the original field, or already contains the new field name,
+the operation <strong>fails</strong> and nothing is changed.</p></li>
 </ul>
 <p>This is useful when refactoring data models, standardizing field names,
 or correcting naming inconsistencies that occurred during development.</p>
@@ -136,14 +137,16 @@ result: [
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>This operation <strong>modifies all matching data</strong> in the collection.
+<p>This operation <strong>modifies all items</strong> in the collection.
 It cannot be undone unless you have a backup.</p>
 </div>
 <ul>
-<li><p>Only items containing <code class="code docutils literal notranslate"><span class="pre">renameBefore</span></code> are affected.</p></li>
-<li><p>If <code class="code docutils literal notranslate"><span class="pre">mustAffectAtLeastOne</span> <span class="pre">=</span> <span class="pre">true</span></code> and no item contains the field,
-the operation will <strong>fail</strong>.</p></li>
+<li><p>All items must contain <code class="code docutils literal notranslate"><span class="pre">renameBefore</span></code>, and none may contain <code class="code docutils literal notranslate"><span class="pre">renameAfter</span></code>.
+Otherwise, the operation <strong>fails</strong> without changing anything.</p></li>
+<li><p>If <code class="code docutils literal notranslate"><span class="pre">mustAffectAtLeastOne</span> <span class="pre">=</span> <span class="pre">true</span></code> and the collection is empty, the operation will <strong>fail</strong>.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">returnData</span> <span class="pre">=</span> <span class="pre">true</span></code> returns the updated items, which may be useful for UI refreshing.</p></li>
+<li><p>On the server side, the permission for this query also allows reading the collection
+(see <a class="reference internal" href="../server.html#permission-read-access"><span class="std std-ref">Server-Side Coding</span></a>).</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">cause</span></code> can be used for logging or auditing in secure environments.</p></li>
 <li><p>This query only operates on <strong>top-level fields</strong> of the object. Nested fields cannot be renamed.</p>
 <div class="admonition note">
