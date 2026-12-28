@@ -172,6 +172,7 @@ This does not replace permissions, because the sender of the query chooses the f
 Include the fields of sort_obj if you use a returned item as start_after or end_before.</p></li>
 <li><p><strong>max_result_bytes</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em>) – If set, QueryResult.result ends before the item with which it would exceed this size
 (as JSON without spaces, in UTF-8), and QueryResult.is_truncated becomes true.
+Floats are counted as the Dart version writes them (e.g. 1e-7, not 1e-07).
 The other parts of QueryResult are not counted. Not valid for getKeys.
 Items left out of the result of a delete query cannot be obtained later.</p></li>
 <li><p><strong>updates</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><a class="reference internal" href="delta_trace_db.query.field_update.html#delta_trace_db.query.field_update.FieldUpdate" title="delta_trace_db.query.field_update.FieldUpdate"><em>FieldUpdate</em></a><em>]</em><em>]</em>) – Use patch and patchOne types only. The changes of the fields, applied in order.</p></li>

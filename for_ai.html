@@ -149,7 +149,8 @@ The field &quot;titel&quot; does not exist. Did you mean &quot;title&quot;?
 <li><p><strong>resultFields</strong>: only these fields of the items are returned. Nested fields can be specified with a dot.
 This does not replace permissions, because the sender of the query chooses the fields.</p></li>
 <li><p><strong>maxResultBytes</strong>: the maximum size of <strong>result</strong> as JSON. If items were left out, <code class="code docutils literal notranslate"><span class="pre">isTruncated</span></code> is true,
-and <code class="code docutils literal notranslate"><span class="pre">nextOffset</span></code> is set if the rest can be obtained with <strong>offset</strong>.</p></li>
+and <code class="code docutils literal notranslate"><span class="pre">nextOffset</span></code> is set if the rest can be obtained with <strong>offset</strong>. In both versions, floating point numbers
+are counted as the Dart version writes them.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">QueryResult.toShortDict</span></code> / <code class="code docutils literal notranslate"><span class="pre">to_short_dict</span></code> leaves out the parts that have no meaning, e.g. to show the
 result to an AI. It cannot be converted back to a <strong>QueryResult</strong>.</p></li>
 </ul>

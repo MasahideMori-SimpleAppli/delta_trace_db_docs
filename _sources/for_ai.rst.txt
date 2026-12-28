@@ -119,7 +119,8 @@ Smaller Results
 - **resultFields**: only these fields of the items are returned. Nested fields can be specified with a dot.
   This does not replace permissions, because the sender of the query chooses the fields.
 - **maxResultBytes**: the maximum size of **result** as JSON. If items were left out, :code:`isTruncated` is true,
-  and :code:`nextOffset` is set if the rest can be obtained with **offset**.
+  and :code:`nextOffset` is set if the rest can be obtained with **offset**. In both versions, floating point numbers
+  are counted as the Dart version writes them.
 - :code:`QueryResult.toShortDict` / :code:`to_short_dict` leaves out the parts that have no meaning, e.g. to show the
   result to an AI. It cannot be converted back to a **QueryResult**.
 
