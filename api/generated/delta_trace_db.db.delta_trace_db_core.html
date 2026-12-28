@@ -184,6 +184,28 @@ If you specify a collection that does not exist, null is returned.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase.execute_dry_run">
+<span class="sig-name descname"><span class="pre">execute_dry_run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.dry_run_query.html#delta_trace_db.query.dry_run_query.DryRunQuery" title="delta_trace_db.query.dry_run_query.DryRunQuery"><span class="pre">DryRunQuery</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection_permissions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="delta_trace_db.query.cause.permission.html#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><span class="pre">Permission</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.dry_run_result.html#delta_trace_db.query.dry_run_result.DryRunResult" title="delta_trace_db.query.dry_run_result.DryRunResult"><span class="pre">DryRunResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase.execute_dry_run" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns what the query would change, without changing the database.
+The query is executed on a copy, so the result is the same as that of the real
+execution. Listeners are not called and serial numbers are not consumed.
+The same permissions as for the real execution are required.
+The changed items are returned only if the user can search the collection.</p>
+<p>(ja) データベースを変えずに、クエリで何が変わるかを返します。
+写しに対して実行するため、結果は本当に実行した場合と同じです。
+リスナーは呼ばれず、連番も進みません。必要な権限は、本当に実行する場合と同じです。
+変わる要素は、利用者がコレクションを検索できる場合だけ返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.dry_run_query.html#delta_trace_db.query.dry_run_query.DryRunQuery" title="delta_trace_db.query.dry_run_query.DryRunQuery"><em>DryRunQuery</em></a>) – The query to check.</p></li>
+<li><p><strong>collection_permissions</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="delta_trace_db.query.cause.permission.html#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><em>Permission</em></a><em>]</em><em>]</em>) – The permissions of the user, the same as for execute_query.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase.execute_query">
 <span class="sig-name descname"><span class="pre">execute_query</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection_permissions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="delta_trace_db.query.cause.permission.html#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><span class="pre">Permission</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_core.DeltaTraceDatabase.execute_query" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Execute the query.
@@ -221,7 +243,7 @@ before making this call.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>query</strong> (<em>Any</em>) – Query, TransactionQuery, or Dict.</p></li>
+<li><p><strong>query</strong> (<em>Any</em>) – Query, TransactionQuery, DryRunQuery, or Dict.</p></li>
 <li><p><strong>collection_permissions</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="delta_trace_db.query.cause.permission.html#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><em>Permission</em></a><em>]</em><em>]</em>) – Collection level operation permissions for the executing user. This is an optional argument for the server,
 the key is the target collection name. Use null on the frontend, if this is null then everything is allowed.</p></li>
 </ul>
@@ -395,6 +417,7 @@ to_dictを連鎖的に呼び出すようにしてください。</p>
 <li class="toctree-l1"><a class="reference internal" href="../../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../delta_trace_db.html">Python version API Reference</a><ul class="current">

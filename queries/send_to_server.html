@@ -17,7 +17,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Appendix: Nodes for Search" href="nodes.html" />
-    <link rel="prev" title="Transaction Queries" href="transaction.html" />
+    <link rel="prev" title="DryRunQuery" href="dry_run.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
   
@@ -277,7 +277,8 @@ Dart (TransactionQuery)</label><div class="sd-tab-content docutils">
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The return type will be <strong>QueryResult</strong> if the query passed is a Query, and <strong>TransactionQueryResult</strong> if the query passed is a TransactionQuery.</p></li>
+<li><p>The return type will be <strong>QueryResult</strong> if the query passed is a Query, and <strong>TransactionQueryResult</strong> if the query passed is a TransactionQuery.
+For a <a class="reference internal" href="dry_run.html"><span class="doc">DryRunQuery</span></a>, it will be <strong>DryRunResult</strong>.</p></li>
 </ul>
 </section>
 <section id="api">
@@ -323,13 +324,17 @@ Dart (TransactionQuery)</label><div class="sd-tab-content docutils">
 <li class="toctree-l2"><a class="reference internal" href="cloneable_file.html">CloneableFile or Raw Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="add.html">Add items</a></li>
 <li class="toctree-l2"><a class="reference internal" href="update.html">Update or UpdateOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="patch.html">Patch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upsert.html">Upsert</a></li>
 <li class="toctree-l2"><a class="reference internal" href="delete.html">Delete or DeleteOne</a></li>
 <li class="toctree-l2"><a class="reference internal" href="search.html">Search or SearchOne</a></li>
 <li class="toctree-l2"><a class="reference internal" href="get_all.html">GetAll</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search_text.html">SearchText</a></li>
 <li class="toctree-l2"><a class="reference internal" href="conform_to_template.html">ConformToTemplate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rename_field.html">RenameField</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mask.html">Mask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="get_keys.html">GetKeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_schema.html">GetSchema</a></li>
 <li class="toctree-l2"><a class="reference internal" href="count.html">Count</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate.html">Aggregate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate_join_group.html">Aggregate: Joins &amp; Groups</a></li>
@@ -339,6 +344,7 @@ Dart (TransactionQuery)</label><div class="sd-tab-content docutils">
 <li class="toctree-l2"><a class="reference internal" href="remove_collection.html">Remove Collection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="merge.html">Merge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="transaction.html">Transaction Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dry_run.html">DryRunQuery</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Appendix: Send to server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="nodes.html">Appendix: Nodes for Search</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sort.html">Appendix: Sort</a></li>
@@ -348,6 +354,7 @@ Dart (TransactionQuery)</label><div class="sd-tab-content docutils">
 <li class="toctree-l1"><a class="reference internal" href="../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/delta_trace_db.html">Python version API Reference</a></li>
@@ -359,7 +366,7 @@ Dart (TransactionQuery)</label><div class="sd-tab-content docutils">
 <ul>
   <li><a href="../index.html">Documentation overview</a><ul>
   <li><a href="../queries.html">Query Operations</a><ul>
-      <li>Previous: <a href="transaction.html" title="previous chapter">Transaction Queries</a></li>
+      <li>Previous: <a href="dry_run.html" title="previous chapter">DryRunQuery</a></li>
       <li>Next: <a href="nodes.html" title="next chapter">Appendix: Nodes for Search</a></li>
   </ul></li>
   </ul></li>

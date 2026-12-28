@@ -248,6 +248,10 @@ Notes
   - :code:`endBefore`
     Returns results before a specific object.
 
+  If the specified object was updated or deleted in the meantime, the position is determined by its values of the
+  **sortObj** fields. Include a field with unique values, such as an ID, at the end of **sortObj**.
+  Otherwise, other items with the same sort values may be skipped. See :doc:`search` for details.
+
 - For sorting behavior, refer to the :ref:`sort<sort>` section.
 - For auditing or reasoning metadata, you can optionally use the :code:`cause` parameter.
 

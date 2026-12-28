@@ -52,7 +52,7 @@ Example:
    **collection_permissions** property within it to manage access rights more cleanly.
 
    Note that execute_query_object is a method that automatically determines whether it is a **QueryObject**,
-   **TransactionQueryObject**, or **Dict** and processes it appropriately.
+   **TransactionQueryObject**, **DryRunQueryObject**, or **Dict** and processes it appropriately.
 
 .. warning::
 
@@ -64,6 +64,11 @@ Example:
 
    For front-end convenience, if permissions are set to "None," the DB will allow all operations.
 
+.. note::
+
+   Each query type needs its own permission. For example, **patch**, **upsert** and **searchText** are not allowed by
+   the **update**, **add** and **search** permissions.
+
 .. _permission-read-access:
 
 .. warning::
@@ -71,10 +76,11 @@ Example:
    By design, the following permissions **also allow reading** the target collection,
    even if **search** is not granted:
 
-   - **update**, **updateOne**, **delete**, **deleteOne**, **renameField** and **mask**:
+   - **update**, **updateOne**, **patch**, **patchOne**, **upsert**, **delete**, **deleteOne**,
+     **renameField** and **mask**:
      with :code:`returnData = true` / :code:`return_data=True`, the target items are returned.
      Even without it, contents can be discovered from the number of matched items of
-     **update** and **delete** queries.
+     **update**, **patch** and **delete** queries.
    - **aggregate**: see :doc:`queries/aggregate`.
 
    Grant them only to users who are allowed to read the collection.
@@ -96,6 +102,10 @@ Example:
 
     # After the preservation process etc.
     return result.to_dict()
+
+A :doc:`DryRunQuery <queries/dry_run>` does not change the database, so it does not have to be stored.
+If **convert_from_json** raises an exception, its message says what is wrong with the query.
+Return it to the front end, especially if the queries are written by an AI (see :doc:`for_ai`).
 
 DeltaTraceDB uses **JSON** for its query structure, making it easy to store queries persistently.
 By saving the query data to disk, you can **resume operations from any state**, even after a crash.

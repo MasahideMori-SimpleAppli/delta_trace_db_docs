@@ -1,0 +1,107 @@
+======================================
+SearchText
+======================================
+
+Search by words, and get the closest items first.
+
+Overview
+----------------------------
+
+The **searchText** operation looks for words in the texts of the items. Unlike **FieldContains**, it also finds
+texts that are written a little differently, and sorts the items by how close they are.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+               ],
+             ).build(),
+           );
+
+           final r = db.executeQuery(
+             RawQueryBuilder.searchText(
+               target: "tasks",
+               text: "cancel|undo BUTTON",
+               textFields: ["title"],
+               limit: 10,
+             ).build(),
+           );
+           for (var i = 0; i < r.result.length; i++) {
+             print("${r.scores![i]}: ${r.result[i]["title"]}");
+           }
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="tasks",
+             raw_add_data=[
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+             ],
+         ).build())
+
+         r = db.execute_query(RawQueryBuilder.search_text(
+             target="tasks",
+             text="cancel|undo BUTTON",
+             text_fields=["title"],
+             limit=10,
+         ).build())
+         for score, item in zip(r.scores, r.result):
+             print(f"{score}: {item['title']}")
+
+Result
+----------------------------
+
+Example output:
+
+.. code-block:: text
+
+    1.0: Add an undo button
+
+Notes
+----------------------------
+
+- **text** can be some words or a sentence. Words with the same meaning can be joined with :code:`|`,
+  such as :code:`undo|cancel`.
+- Not all of the words have to be found. Rare words count more.
+- Upper and lower case, full and half width, and hiragana and katakana are not distinguished.
+- :code:`QueryResult.scores` has a value of up to 1.0 for each item of **result**, in the same order.
+- **textFields** are the fields to look in. If omitted, all strings in the items are used, including nested ones.
+- With **queryNode**, only the items that match the condition are searched.
+- **sortObj** is the order of the items with the same score. If omitted, items with shorter texts come first.
+- **hitCount** is the number of items found, before **offset** and **limit** are applied.
+- It compares characters, not meanings. For example, 京都 (Kyoto) also finds 東京都 (Tokyo).
+- All items are scanned, so it is slower than :doc:`search` for large collections.
+- The **searchText** permission is required.
+- Requires DeltaTraceDB 0.11.0 or later.
+
+API
+----------------------------
+
+- Dart: `[QueryBuilder.searchText] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.searchText.html>`__
+- Dart(RawData): `[RawQueryBuilder.searchText] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.searchText.html>`__
+- Python: :py:meth:`[QueryBuilder.search_text] <delta_trace_db.query.query_builder.QueryBuilder.search_text>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.search_text] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.search_text>`

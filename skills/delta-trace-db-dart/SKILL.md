@@ -16,10 +16,11 @@ read the file that matches the task before writing non-trivial code.
 
 | Task | Read |
 |---|---|
-| Any query type (add, update, delete, search, getAll, count, clear, clearAdd, addCsv, clearAddCsv, conformToTemplate, renameField, mask, getKeys, copyCollection, removeCollection, merge), paging, transactions | `references/queries.md` |
+| Any query type (add, update, delete, search, getAll, count, clear, clearAdd, addCsv, clearAddCsv, conformToTemplate, renameField, mask, getKeys, getSchema, patch, patchOne, upsert, searchText, copyCollection, removeCollection, merge), paging, transactions | `references/queries.md` |
 | Search conditions, `EnumValueType` (incl. exact `decimal_` / `rational_`), sorting | `references/conditions_and_sort.md` |
 | count / sum / min / max / mean, joins across collections, grouping by key or period (`aggregate` query) | `references/aggregate.md` |
 | Cause / Actor / Permission, server-side execution, saving and loading, listeners | `references/metadata_and_server.md` |
+| JSON queries written by an AI, `QueryFormatError`, warnings, result size limits, `DryRunQuery`, `UtilLlm` | `references/ai.md` |
 
 ## Core rules
 
@@ -34,7 +35,7 @@ read the file that matches the task before writing non-trivial code.
    (`mustAffectAtLeastOne` is `true` by default).
 4. **Use the right execute method.** `executeQuery` accepts only a `Query`.
    A `TransactionQuery` goes to `executeTransactionQuery`.
-   `executeQueryObject` accepts a `Query`, a `TransactionQuery` or a JSON map,
+   `executeQueryObject` accepts a `Query`, a `TransactionQuery`, a `DryRunQuery` or a JSON map,
    which is what a server should use for incoming requests.
 5. **Nested fields use dot notation** (`"address.city"`) in nodes, sorts and aggregations.
    `renameField` only works on top-level fields.
@@ -108,6 +109,7 @@ Without model classes, use `RawQueryBuilder` and plain maps instead.
 - `updateCount`: number of items added, changed or deleted.
 - `hitCount`: number of matched items (before paging for search).
 - `errorMessage`: reason for failure, or null.
+- `warnings`, `isTruncated`, `nextOffset`: see `references/ai.md`. `scores`: only for `searchText`.
 - `convert(fromDict)`: converts `result` to model objects.
 
 A transaction returns `TransactionQueryResult` with `isSuccess`, `results` (one `QueryResult` per query)
@@ -119,6 +121,7 @@ and `errorMessage`.
 - `QueryBuilder.add(addData: [user.toDict()])` — `QueryBuilder` needs model objects; use `RawQueryBuilder` for maps.
 - `db.executeQuery(TransactionQuery(...))` — use `executeTransactionQuery` or `executeQueryObject`.
 - `FieldEquals("price", 10.5, vType: EnumValueType.decimal_)` — numbers are not converted by `decimal_`; pass `"10.5"`.
+- `FieldUpdate(EnumFieldUpdateType.append_, "tags", value: "new")` — list changes take `values`, always a list.
 - Expecting `count` to accept a condition — `count` returns the collection size;
   count matching items with `aggregate` + `EnumAggregateType.count_`.
 - Putting `removeCollection`, `merge` or `copyCollection` in a transaction — they are not allowed there.

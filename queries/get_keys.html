@@ -16,7 +16,7 @@
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Count" href="count.html" />
+    <link rel="next" title="GetSchema" href="get_schema.html" />
     <link rel="prev" title="Mask" href="mask.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
@@ -112,6 +112,7 @@ as they are in the <code class="code docutils literal notranslate"><span class="
 <li><p>Only the names are returned, not the values. The <strong>getKeys</strong> permission is required on the server side.</p></li>
 <li><p>If the keys themselves are data (e.g. a map whose keys are user names), they are returned as well.
 Grant the permission only to users who may see them.</p></li>
+<li><p>To also get the types and example values of the fields, use <a class="reference internal" href="get_schema.html"><span class="doc">GetSchema</span></a>.</p></li>
 <li><p>Requires DeltaTraceDB 0.8.0 or later.</p></li>
 </ul>
 </section>
@@ -160,13 +161,17 @@ Grant the permission only to users who may see them.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="cloneable_file.html">CloneableFile or Raw Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="add.html">Add items</a></li>
 <li class="toctree-l2"><a class="reference internal" href="update.html">Update or UpdateOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="patch.html">Patch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upsert.html">Upsert</a></li>
 <li class="toctree-l2"><a class="reference internal" href="delete.html">Delete or DeleteOne</a></li>
 <li class="toctree-l2"><a class="reference internal" href="search.html">Search or SearchOne</a></li>
 <li class="toctree-l2"><a class="reference internal" href="get_all.html">GetAll</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search_text.html">SearchText</a></li>
 <li class="toctree-l2"><a class="reference internal" href="conform_to_template.html">ConformToTemplate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rename_field.html">RenameField</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mask.html">Mask</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">GetKeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_schema.html">GetSchema</a></li>
 <li class="toctree-l2"><a class="reference internal" href="count.html">Count</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate.html">Aggregate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate_join_group.html">Aggregate: Joins &amp; Groups</a></li>
@@ -176,6 +181,7 @@ Grant the permission only to users who may see them.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="remove_collection.html">Remove Collection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="merge.html">Merge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="transaction.html">Transaction Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dry_run.html">DryRunQuery</a></li>
 <li class="toctree-l2"><a class="reference internal" href="send_to_server.html">Appendix: Send to server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="nodes.html">Appendix: Nodes for Search</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sort.html">Appendix: Sort</a></li>
@@ -185,6 +191,7 @@ Grant the permission only to users who may see them.</p></li>
 <li class="toctree-l1"><a class="reference internal" href="../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/delta_trace_db.html">Python version API Reference</a></li>
@@ -197,7 +204,7 @@ Grant the permission only to users who may see them.</p></li>
   <li><a href="../index.html">Documentation overview</a><ul>
   <li><a href="../queries.html">Query Operations</a><ul>
       <li>Previous: <a href="mask.html" title="previous chapter">Mask</a></li>
-      <li>Next: <a href="count.html" title="next chapter">Count</a></li>
+      <li>Next: <a href="get_schema.html" title="next chapter">GetSchema</a></li>
   </ul></li>
   </ul></li>
 </ul>

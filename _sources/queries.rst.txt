@@ -20,13 +20,17 @@ You can use these queries on both the client and the server side.
 
    queries/add
    queries/update
+   queries/patch
+   queries/upsert
    queries/delete
    queries/search
    queries/get_all
+   queries/search_text
    queries/conform_to_template
    queries/rename_field
    queries/mask
    queries/get_keys
+   queries/get_schema
    queries/count
    queries/aggregate
    queries/aggregate_join_group
@@ -36,6 +40,7 @@ You can use these queries on both the client and the server side.
    queries/remove_collection
    queries/merge
    queries/transaction
+   queries/dry_run
 
 
 .. toctree::

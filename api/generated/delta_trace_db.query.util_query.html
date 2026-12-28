@@ -52,6 +52,13 @@
 <p>(en) Utilities for query processing.</p>
 <p>(ja) クエリ処理用のユーティリティです。</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.query.util_query.UtilQuery.can_read">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">can_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">perms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="delta_trace_db.query.cause.permission.html#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><span class="pre">Permission</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#delta_trace_db.query.util_query.UtilQuery.can_read" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns whether the search or searchOne permission on the collection is given.
+(ja) コレクションの search または searchOne の権限があるかどうかを返します。</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.query.util_query.UtilQuery.check_permissions">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">check_permissions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection_permissions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="delta_trace_db.query.cause.permission.html#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><span class="pre">Permission</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#delta_trace_db.query.util_query.UtilQuery.check_permissions" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Checks the collection operation permissions for the target query and
@@ -81,15 +88,41 @@ Use null on the frontend, if this is null then everything is allowed.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.query.util_query.UtilQuery.convert_from_json">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">convert_from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="delta_trace_db.query.transaction_query.html#delta_trace_db.query.transaction_query.TransactionQuery" title="delta_trace_db.query.transaction_query.TransactionQuery"><span class="pre">TransactionQuery</span></a></span></span><a class="headerlink" href="#delta_trace_db.query.util_query.UtilQuery.convert_from_json" title="Link to this definition">¶</a></dt>
-<dd><p>(en) Restores a Query or TransactionQuery class from a JSON dict.</p>
-<p>(ja) JSONのdictから、QueryまたはTransactionQueryクラスを復元します。</p>
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">convert_from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="delta_trace_db.query.transaction_query.html#delta_trace_db.query.transaction_query.TransactionQuery" title="delta_trace_db.query.transaction_query.TransactionQuery"><span class="pre">TransactionQuery</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="delta_trace_db.query.dry_run_query.html#delta_trace_db.query.dry_run_query.DryRunQuery" title="delta_trace_db.query.dry_run_query.DryRunQuery"><span class="pre">DryRunQuery</span></a></span></span><a class="headerlink" href="#delta_trace_db.query.util_query.UtilQuery.convert_from_json" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Restores a Query, TransactionQuery or DryRunQuery class from a JSON dict.</p>
+<p>(ja) JSONのdictから、Query、TransactionQuery、またはDryRunQueryクラスを復元します。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>src</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – The dict of Query or TransactionQuery class.</p>
+<dd class="field-odd"><p><strong>src</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – The dict of Query, TransactionQuery or DryRunQuery class.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> – Throws on ValueError if you pass an incorrect class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.query.util_query.UtilQuery.missing_parameter">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">missing_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#delta_trace_db.query.util_query.UtilQuery.missing_parameter" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns a message if a parameter required by the query type is missing.
+(ja) クエリの種類に必須のパラメータが無い場合に、メッセージを返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.query.util_query.UtilQuery.wrong_kind">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">wrong_kind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#delta_trace_db.query.util_query.UtilQuery.wrong_kind" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns a message if the kind of a parameter is wrong, such as a string in limit.
+Call this if the query failed.</p>
+<p>(ja) limit に文字列が入っているなど、パラメータの種類が違う場合に、メッセージを返します。
+クエリが失敗した場合に呼び出してください。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -132,6 +165,7 @@ Use null on the frontend, if this is null then everything is allowed.</p></li>
 <li class="toctree-l1"><a class="reference internal" href="../../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../delta_trace_db.html">Python version API Reference</a><ul class="current">

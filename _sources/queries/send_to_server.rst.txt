@@ -245,6 +245,7 @@ Example output (TransactionQuery):
 Notes
 ----------------------------
 - The return type will be **QueryResult** if the query passed is a Query, and **TransactionQueryResult** if the query passed is a TransactionQuery.
+  For a :doc:`DryRunQuery <dry_run>`, it will be **DryRunResult**.
 
 API
 ----------------------------

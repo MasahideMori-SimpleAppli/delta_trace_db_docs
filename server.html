@@ -78,7 +78,7 @@ Permissions are <strong>whitelisted by collection</strong>, so grant only the pe
 You can create an <strong>Actor</strong> instance for each user and use the
 <strong>collection_permissions</strong> property within it to manage access rights more cleanly.</p>
 <p>Note that execute_query_object is a method that automatically determines whether it is a <strong>QueryObject</strong>,
-<strong>TransactionQueryObject</strong>, or <strong>Dict</strong> and processes it appropriately.</p>
+<strong>TransactionQueryObject</strong>, <strong>DryRunQueryObject</strong>, or <strong>Dict</strong> and processes it appropriately.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -88,15 +88,21 @@ or implement a permission granting program.</p>
 as the classes sent from the front end may have been tampered with.</p>
 <p>For front-end convenience, if permissions are set to “None,” the DB will allow all operations.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each query type needs its own permission. For example, <strong>patch</strong>, <strong>upsert</strong> and <strong>searchText</strong> are not allowed by
+the <strong>update</strong>, <strong>add</strong> and <strong>search</strong> permissions.</p>
+</div>
 <div class="admonition warning" id="permission-read-access">
 <p class="admonition-title">Warning</p>
 <p>By design, the following permissions <strong>also allow reading</strong> the target collection,
 even if <strong>search</strong> is not granted:</p>
 <ul class="simple">
-<li><p><strong>update</strong>, <strong>updateOne</strong>, <strong>delete</strong>, <strong>deleteOne</strong>, <strong>renameField</strong> and <strong>mask</strong>:
+<li><p><strong>update</strong>, <strong>updateOne</strong>, <strong>patch</strong>, <strong>patchOne</strong>, <strong>upsert</strong>, <strong>delete</strong>, <strong>deleteOne</strong>,
+<strong>renameField</strong> and <strong>mask</strong>:
 with <code class="code docutils literal notranslate"><span class="pre">returnData</span> <span class="pre">=</span> <span class="pre">true</span></code> / <code class="code docutils literal notranslate"><span class="pre">return_data=True</span></code>, the target items are returned.
 Even without it, contents can be discovered from the number of matched items of
-<strong>update</strong> and <strong>delete</strong> queries.</p></li>
+<strong>update</strong>, <strong>patch</strong> and <strong>delete</strong> queries.</p></li>
 <li><p><strong>aggregate</strong>: see <a class="reference internal" href="queries/aggregate.html"><span class="doc">Aggregate</span></a>.</p></li>
 </ul>
 <p>Grant them only to users who are allowed to read the collection.</p>
@@ -118,6 +124,9 @@ Before executing queries from untrusted users, reject those that contain this no
 <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
 </pre></div>
 </div>
+<p>A <a class="reference internal" href="queries/dry_run.html"><span class="doc">DryRunQuery</span></a> does not change the database, so it does not have to be stored.
+If <strong>convert_from_json</strong> raises an exception, its message says what is wrong with the query.
+Return it to the front end, especially if the queries are written by an AI (see <a class="reference internal" href="for_ai.html"><span class="doc">Queries Written by AI</span></a>).</p>
 <p>DeltaTraceDB uses <strong>JSON</strong> for its query structure, making it easy to store queries persistently.
 By saving the query data to disk, you can <strong>resume operations from any state</strong>, even after a crash.
 We recommend always saving queries to enable full traceability of all database operations.</p>
@@ -205,6 +214,7 @@ Alternatively, it is also cost-effective and useful to manage a user-specific da
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/delta_trace_db.html">Python version API Reference</a></li>

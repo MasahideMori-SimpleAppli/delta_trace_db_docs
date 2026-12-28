@@ -33,9 +33,9 @@ print(q.to_dict()["cause"]["what"])  # Update profile
 
 `collection_permissions` maps a collection name to `Permission([...EnumQueryType])`.
 It is a whitelist: a query runs only if its type is listed for its target collection
-(`aggregate`, `merge`, `copyCollection`, `mask` and `getKeys` need their own entries).
+(each type needs its own entry; e.g. `patch`, `upsert` and `searchText` are not covered by `update`, `add` or `search`).
 Passing `None` allows everything — fine in a local script, never on a server.
-By design, `update`, `updateOne`, `delete`, `deleteOne`, `renameField` and `mask` also allow reading the collection
+By design, `update`, `updateOne`, `delete`, `deleteOne`, `renameField`, `mask`, `patch`, `patchOne` and `upsert` also allow reading the collection
 (`return_data=True` returns the target items without the search permission), so grant them only to users who may read it.
 To allow writing only, grant only `add`, which returns only the added items.
 A pattern of `FieldMatchesRegex` such as `(a+)+$` can block the server for a long time even with a single short value,
@@ -63,7 +63,7 @@ async def run_query(request: Request):
     user_permissions = {  # look these up for the authenticated user
         "users": Permission([EnumQueryType.search, EnumQueryType.add]),
     }
-    query = UtilQuery.convert_from_json(await request.json())  # Query or TransactionQuery
+    query = UtilQuery.convert_from_json(await request.json())  # Query, TransactionQuery or DryRunQuery
     result = db.execute_query_object(query, collection_permissions=user_permissions)
     return result.to_dict()
 ```

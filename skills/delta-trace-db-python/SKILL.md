@@ -16,10 +16,11 @@ read the file that matches the task before writing non-trivial code.
 
 | Task | Read |
 |---|---|
-| Any query type (add, update, delete, search, get_all, count, clear, clear_add, add_csv, clear_add_csv, conform_to_template, rename_field, mask, get_keys, copy_collection, remove_collection, merge), paging, transactions | `references/queries.md` |
+| Any query type (add, update, delete, search, get_all, count, clear, clear_add, add_csv, clear_add_csv, conform_to_template, rename_field, mask, get_keys, get_schema, patch, patch_one, upsert, search_text, copy_collection, remove_collection, merge), paging, transactions | `references/queries.md` |
 | Search conditions, `EnumValueType` (incl. exact `decimal_` / `rational_`), sorting | `references/conditions_and_sort.md` |
 | count / sum / min / max / mean, joins across collections, grouping by key or period (`aggregate` query) | `references/aggregate.md` |
 | Cause / Actor / Permission, server-side execution (FastAPI), saving and loading, listeners | `references/metadata_and_server.md` |
+| JSON queries written by an AI, `QueryFormatError`, warnings, result size limits, `DryRunQuery`, `UtilLlm` | `references/ai.md` |
 | Argument names that are not plain snake_case, enum member names, JSON keys | `references/naming.md` |
 
 ## Core rules
@@ -36,7 +37,7 @@ read the file that matches the task before writing non-trivial code.
    (`must_affect_at_least_one=True` by default).
 4. **Use the right execute method.** `execute_query` accepts only a `Query`.
    A `TransactionQuery` goes to `execute_transaction_query`.
-   `execute_query_object` accepts a `Query`, a `TransactionQuery` or a JSON dict,
+   `execute_query_object` accepts a `Query`, a `TransactionQuery`, a `DryRunQuery` or a JSON dict,
    which is what a server should use for incoming requests.
 5. **Names are snake_case with a few exceptions**: `type_`, `from_`, `reversed_`, `actor_type`, `actor_id`,
    and enum members keep their camelCase names (`EnumQueryType.updateOne`, `EnumValueType.floatStrict_`).
@@ -117,6 +118,7 @@ Without model classes, use `RawQueryBuilder` and plain dicts instead.
 - `update_count`: number of items added, changed or deleted.
 - `hit_count`: number of matched items (before paging for search).
 - `error_message`: reason for failure, or `None`.
+- `warnings`, `is_truncated`, `next_offset`: see `references/ai.md`. `scores`: only for `search_text`.
 - `type`: the `EnumQueryType` of the query.
 - `convert(from_dict)`: converts `result` to model objects.
 - `to_dict()`: JSON-compatible dict (keys are camelCase, e.g. `"isSuccess"`).
@@ -132,6 +134,7 @@ and `error_message`.
 - `SingleSort(field="age", reversed=True)` / `Cause(..., from="web")` — use `reversed_` / `from_`.
 - `EnumQueryType.update_one` — enum members are not snake_case; it is `EnumQueryType.updateOne`.
 - `FieldEquals("price", 10.5, v_type=EnumValueType.decimal_)` — numbers are not converted by `decimal_`; pass `"10.5"`.
+- `FieldUpdate(EnumFieldUpdateType.append_, "tags", value="new")` — list changes take `values`, always a list.
 - Expecting `count` to accept a condition — `count` returns the collection size;
   count matching items with `aggregate` + `EnumAggregateType.count_`.
 - Putting `remove_collection`, `merge` or `copy_collection` in a transaction — they are not allowed there.

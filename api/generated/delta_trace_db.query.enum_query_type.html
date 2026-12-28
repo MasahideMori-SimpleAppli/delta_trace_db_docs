@@ -16,8 +16,8 @@
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="delta_trace_db.query.merge_query_params" href="delta_trace_db.query.merge_query_params.html" />
-    <link rel="prev" title="delta_trace_db.query.cause.temporal_trace.timestamp_node" href="delta_trace_db.query.cause.temporal_trace.timestamp_node.html" />
+    <link rel="next" title="delta_trace_db.query.field_update" href="delta_trace_db.query.field_update.html" />
+    <link rel="prev" title="delta_trace_db.query.dry_run_result" href="delta_trace_db.query.dry_run_result.html" />
    
   <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
   
@@ -117,6 +117,11 @@
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.getSchema">
+<span class="sig-name descname"><span class="pre">getSchema</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'getSchema'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.getSchema" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.mask">
 <span class="sig-name descname"><span class="pre">mask</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mask'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.mask" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
@@ -124,6 +129,16 @@
 <dl class="py attribute">
 <dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.merge">
 <span class="sig-name descname"><span class="pre">merge</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'merge'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.merge" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.patch">
+<span class="sig-name descname"><span class="pre">patch</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'patch'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.patch" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.patchOne">
+<span class="sig-name descname"><span class="pre">patchOne</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'patchOne'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.patchOne" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -147,6 +162,11 @@
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.searchText">
+<span class="sig-name descname"><span class="pre">searchText</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'searchText'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.searchText" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.update">
 <span class="sig-name descname"><span class="pre">update</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'update'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.update" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
@@ -154,6 +174,11 @@
 <dl class="py attribute">
 <dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.updateOne">
 <span class="sig-name descname"><span class="pre">updateOne</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'updateOne'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.updateOne" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="delta_trace_db.query.enum_query_type.EnumQueryType.upsert">
+<span class="sig-name descname"><span class="pre">upsert</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'upsert'</span></em><a class="headerlink" href="#delta_trace_db.query.enum_query_type.EnumQueryType.upsert" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -194,6 +219,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../delta_trace_db.html">Python version API Reference</a><ul class="current">
@@ -209,8 +235,8 @@
   <li><a href="../../index.html">Documentation overview</a><ul>
   <li><a href="../delta_trace_db.html">Python version API Reference</a><ul>
   <li><a href="delta_trace_db.query.html">delta_trace_db.query</a><ul>
-      <li>Previous: <a href="delta_trace_db.query.cause.temporal_trace.timestamp_node.html" title="previous chapter">delta_trace_db.query.cause.temporal_trace.timestamp_node</a></li>
-      <li>Next: <a href="delta_trace_db.query.merge_query_params.html" title="next chapter">delta_trace_db.query.merge_query_params</a></li>
+      <li>Previous: <a href="delta_trace_db.query.dry_run_result.html" title="previous chapter">delta_trace_db.query.dry_run_result</a></li>
+      <li>Next: <a href="delta_trace_db.query.field_update.html" title="next chapter">delta_trace_db.query.field_update</a></li>
   </ul></li>
   </ul></li>
   </ul></li>

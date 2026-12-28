@@ -12,12 +12,16 @@
 
    aggregate
    cause
+   dry_run_query
+   dry_run_result
    enum_query_type
+   field_update
    merge_query_params
    nodes
    query
    query_builder
    query_execution_result
+   query_format_error
    query_result
    raw_query_builder
    sort
@@ -26,6 +30,9 @@
    util_compare
    util_csv
    util_field
+   util_llm
+   util_name
    util_portable_numeric
    util_query
    util_value_parse
+   util_warning

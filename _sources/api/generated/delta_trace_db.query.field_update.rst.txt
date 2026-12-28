@@ -1,0 +1,13 @@
+delta\_trace\_db.query.field\_update
+====================================
+
+.. automodule:: delta_trace_db.query.field_update
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      EnumFieldUpdateType
+      FieldUpdate
+   

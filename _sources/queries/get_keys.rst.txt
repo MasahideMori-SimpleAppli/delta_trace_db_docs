@@ -80,6 +80,7 @@ Notes
 - Only the names are returned, not the values. The **getKeys** permission is required on the server side.
 - If the keys themselves are data (e.g. a map whose keys are user names), they are returned as well.
   Grant the permission only to users who may see them.
+- To also get the types and example values of the fields, use :doc:`get_schema`.
 - Requires DeltaTraceDB 0.8.0 or later.
 
 API

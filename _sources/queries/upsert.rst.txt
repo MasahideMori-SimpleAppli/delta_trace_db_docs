@@ -1,0 +1,121 @@
+======================================
+Upsert
+======================================
+
+Overwrite the items that have the same keys, and add the others.
+
+Overview
+----------------------------
+
+For each given item, the **upsert** operation looks for an existing item whose values of all **matchKeys** are equal.
+
+- If there is one, its fields are overwritten with those of the given item. Fields that the given item does not have are kept.
+- Otherwise, the item is added.
+
+This is useful for importing the same data repeatedly.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+               ],
+             ).build(),
+           );
+
+           final r = db.executeQuery(
+             RawQueryBuilder.upsert(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 2, "state": "open"},
+                 {"id": 3, "title": "Dark mode", "state": "open"},
+               ],
+               matchKeys: ["id"],
+               returnData: true,
+             ).build(),
+           );
+           r.result.forEach(print);
+           print("written: ${r.updateCount}, existing: ${r.hitCount}");
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="tasks",
+             raw_add_data=[
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+             ],
+         ).build())
+
+         r = db.execute_query(RawQueryBuilder.upsert(
+             target="tasks",
+             raw_add_data=[
+                 {"id": 2, "state": "open"},
+                 {"id": 3, "title": "Dark mode", "state": "open"},
+             ],
+             match_keys=["id"],
+             return_data=True,
+         ).build())
+         for item in r.result:
+             print(item)
+         print(f"written: {r.update_count}, existing: {r.hit_count}")
+
+Result
+----------------------------
+
+Example output:
+
+.. code-block:: text
+
+    {id: 2, title: Fix the login page, state: open, votes: 5}
+    {id: 3, title: Dark mode, state: open}
+    written: 2, existing: 1
+
+Notes
+----------------------------
+
+- **hitCount** is the number of existing items that match the **matchKeys**. All of them are overwritten.
+  **updateCount** is the number of written items, so :code:`updateCount - hitCount` items were added.
+- A map in a field is replaced as a whole. To change only a part of it, use :doc:`patch`.
+- Nested fields can be specified in **matchKeys** with a dot (e.g. :code:`place.city`).
+- If **serialKey** is specified, a serial number is assigned to the added items. That of an overwritten item is kept.
+- The query fails and changes nothing if:
+
+  - a match key is missing in a given item, or its value is :code:`null` or :code:`NaN`.
+  - two or more existing items have the same keys.
+
+- The **upsert** permission is required. The **add** and **update** permissions are not enough.
+  With :code:`returnData = true`, the overwritten items are returned including their other fields, even without the
+  **search** permission (see :ref:`Server-Side Coding <permission-read-access>`).
+- To leave the existing items unchanged, use **skipDuplicateKeys** of :doc:`add`.
+- Requires DeltaTraceDB 0.11.0 or later.
+
+API
+----------------------------
+
+- Dart: `[QueryBuilder.upsert] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.upsert.html>`__
+- Dart(RawData): `[RawQueryBuilder.upsert] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.upsert.html>`__
+- Python: :py:meth:`[QueryBuilder.upsert] <delta_trace_db.query.query_builder.QueryBuilder.upsert>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.upsert] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.upsert>`

@@ -1,0 +1,114 @@
+======================================
+GetSchema
+======================================
+
+Get the names, types and example values of the fields of a collection.
+
+Overview
+----------------------------
+
+The **getSchema** operation returns an overview of one collection, or of all collections.
+It is useful when the structure of the data is not known, for example for an AI that is going to write a query.
+If only the names are needed, use :doc:`get_keys`.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+               ],
+             ).build(),
+           );
+
+           final r = db.executeQuery(RawQueryBuilder.getSchema(target: "tasks").build());
+           for (final f in r.result.first["fields"]) {
+             print("${f["name"]}: ${f["types"]}, ${f["examples"]}");
+           }
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="tasks",
+             raw_add_data=[
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+             ],
+         ).build())
+
+         r = db.execute_query(RawQueryBuilder.get_schema(target="tasks").build())
+         for f in r.result[0]["fields"]:
+             print(f"{f['name']}: {f['types']}, {f.get('examples')}")
+
+Result
+----------------------------
+
+Example output:
+
+.. code-block:: text
+
+    id: {int: 2}, [1, 2]
+    title: {string: 2}, [Add an undo button, Fix the login page]
+    state: {string: 2}, [open, done]
+    votes: {int: 2}, [2, 5]
+    tags: {list: 1}, [ui]
+    place: {map: 1}, null
+    place.city: {string: 1}, [Tokyo]
+    place.floor: {int: 1}, [1]
+
+Notes
+----------------------------
+
+:code:`result` contains one map for each collection:
+
+- :code:`collection`: the name of the collection.
+- :code:`length`: the number of items.
+- :code:`scanned`: the number of items that were examined.
+- :code:`fields`: one map for each field, with :code:`name`, :code:`count` (the number of items that have the field),
+  :code:`types` (the number of values for each type), :code:`examples` (up to 5 different values) and
+  :code:`isAllValues` (true if there are no other values).
+- :code:`isFieldsTruncated`: true if there are more than 200 fields.
+
+**Parameters**
+
+- If **target** is omitted, or is :code:`"*"`, all collections are returned.
+- **limit** is the maximum number of items to examine in each collection, not of items to return.
+  They are taken evenly from the whole collection. To see the first items themselves, use **limit** of :doc:`get_all`.
+
+**Permissions**
+
+- The **getSchema** permission is required. With :code:`"*"`, only the collections with this permission are returned.
+- The examples can contain personal information. They are returned only if the user also has the **search** or
+  **searchOne** permission. To leave them out, e.g. before sending the result to an external AI service,
+  execute the query with only the **getSchema** permission.
+
+Requires DeltaTraceDB 0.11.0 or later.
+
+API
+----------------------------
+
+- Dart: `[QueryBuilder.getSchema] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.getSchema.html>`__
+- Dart(RawData): `[RawQueryBuilder.getSchema] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.getSchema.html>`__
+- Python: :py:meth:`[QueryBuilder.get_schema] <delta_trace_db.query.query_builder.QueryBuilder.get_schema>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.get_schema] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.get_schema>`

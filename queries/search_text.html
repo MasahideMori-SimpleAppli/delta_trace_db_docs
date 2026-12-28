@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SearchText &#8212; DeltaTraceDB Docs 0.0.37 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../_static/documentation_options.js?v=aa2ad26f"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ConformToTemplate" href="conform_to_template.html" />
+    <link rel="prev" title="GetAll" href="get_all.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="searchtext">
+<h1>SearchText<a class="headerlink" href="#searchtext" title="Link to this heading">¶</a></h1>
+<p>Search by words, and get the closest items first.</p>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The <strong>searchText</strong> operation looks for words in the texts of the items. Unlike <strong>FieldContains</strong>, it also finds
+texts that are written a little differently, and sorts the items by how close they are.</p>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Dart</label><div class="sd-tab-content docutils">
+<div class="highlight-dart notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="s1">&#39;package:delta_trace_db/delta_trace_db.dart&#39;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DeltaTraceDatabase</span><span class="p">();</span>
+<span class="w">  </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span>
+<span class="w">    </span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">add</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">target:</span><span class="w"> </span><span class="s2">&quot;tasks&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">rawAddData:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;title&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Add an undo button&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;state&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;open&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;votes&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">         </span><span class="s2">&quot;tags&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ui&quot;</span><span class="p">],</span><span class="w"> </span><span class="s2">&quot;place&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;city&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Tokyo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;floor&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">1</span><span class="p">}},</span>
+<span class="w">        </span><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;title&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Fix the login page&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;state&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;done&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;votes&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">5</span><span class="p">},</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">    </span><span class="p">).</span><span class="n">build</span><span class="p">(),</span>
+<span class="w">  </span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span>
+<span class="w">    </span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">searchText</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">target:</span><span class="w"> </span><span class="s2">&quot;tasks&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">text:</span><span class="w"> </span><span class="s2">&quot;cancel|undo BUTTON&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">textFields:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">],</span>
+<span class="w">      </span><span class="nl">limit:</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="p">).</span><span class="n">build</span><span class="p">(),</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">result</span><span class="p">.</span><span class="n">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="n">scores</span><span class="o">!</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="n">result</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">&quot;title&quot;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Python</label><div class="sd-tab-content docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">delta_trace_db</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeltaTraceDatabase</span><span class="p">,</span> <span class="n">RawQueryBuilder</span>
+
+<span class="n">db</span> <span class="o">=</span> <span class="n">DeltaTraceDatabase</span><span class="p">()</span>
+<span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;tasks&quot;</span><span class="p">,</span>
+    <span class="n">raw_add_data</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Add an undo button&quot;</span><span class="p">,</span> <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;open&quot;</span><span class="p">,</span> <span class="s2">&quot;votes&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+         <span class="s2">&quot;tags&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ui&quot;</span><span class="p">],</span> <span class="s2">&quot;place&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="s2">&quot;Tokyo&quot;</span><span class="p">,</span> <span class="s2">&quot;floor&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}},</span>
+        <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Fix the login page&quot;</span><span class="p">,</span> <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;done&quot;</span><span class="p">,</span> <span class="s2">&quot;votes&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">search_text</span><span class="p">(</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;tasks&quot;</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="s2">&quot;cancel|undo BUTTON&quot;</span><span class="p">,</span>
+    <span class="n">text_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;title&quot;</span><span class="p">],</span>
+    <span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="k">for</span> <span class="n">score</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">scores</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">result</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">score</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="result">
+<h2>Result<a class="headerlink" href="#result" title="Link to this heading">¶</a></h2>
+<p>Example output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1.0: Add an undo button
+</pre></div>
+</div>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>text</strong> can be some words or a sentence. Words with the same meaning can be joined with <code class="code docutils literal notranslate"><span class="pre">|</span></code>,
+such as <code class="code docutils literal notranslate"><span class="pre">undo|cancel</span></code>.</p></li>
+<li><p>Not all of the words have to be found. Rare words count more.</p></li>
+<li><p>Upper and lower case, full and half width, and hiragana and katakana are not distinguished.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">QueryResult.scores</span></code> has a value of up to 1.0 for each item of <strong>result</strong>, in the same order.</p></li>
+<li><p><strong>textFields</strong> are the fields to look in. If omitted, all strings in the items are used, including nested ones.</p></li>
+<li><p>With <strong>queryNode</strong>, only the items that match the condition are searched.</p></li>
+<li><p><strong>sortObj</strong> is the order of the items with the same score. If omitted, items with shorter texts come first.</p></li>
+<li><p><strong>hitCount</strong> is the number of items found, before <strong>offset</strong> and <strong>limit</strong> are applied.</p></li>
+<li><p>It compares characters, not meanings. For example, 京都 (Kyoto) also finds 東京都 (Tokyo).</p></li>
+<li><p>All items are scanned, so it is slower than <a class="reference internal" href="search.html"><span class="doc">Search or SearchOne</span></a> for large collections.</p></li>
+<li><p>The <strong>searchText</strong> permission is required.</p></li>
+<li><p>Requires DeltaTraceDB 0.11.0 or later.</p></li>
+</ul>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Dart: <a class="reference external" href="https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.searchText.html">[QueryBuilder.searchText]</a></p></li>
+<li><p>Dart(RawData): <a class="reference external" href="https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.searchText.html">[RawQueryBuilder.searchText]</a></p></li>
+<li><p>Python: <a class="reference internal" href="../api/generated/delta_trace_db.query.query_builder.html#delta_trace_db.query.query_builder.QueryBuilder.search_text" title="delta_trace_db.query.query_builder.QueryBuilder.search_text"><code class="xref py py-meth docutils literal notranslate"><span class="pre">[QueryBuilder.search_text]</span></code></a></p></li>
+<li><p>Python(RawData): <a class="reference internal" href="../api/generated/delta_trace_db.query.raw_query_builder.html#delta_trace_db.query.raw_query_builder.RawQueryBuilder.search_text" title="delta_trace_db.query.raw_query_builder.RawQueryBuilder.search_text"><code class="xref py py-meth docutils literal notranslate"><span class="pre">[RawQueryBuilder.search_text]</span></code></a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">DeltaTraceDB Docs</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../queries.html">Query Operations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cloneable_file.html">CloneableFile or Raw Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add.html">Add items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update.html">Update or UpdateOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="patch.html">Patch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upsert.html">Upsert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="delete.html">Delete or DeleteOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search.html">Search or SearchOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_all.html">GetAll</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">SearchText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conform_to_template.html">ConformToTemplate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rename_field.html">RenameField</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mask.html">Mask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_keys.html">GetKeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_schema.html">GetSchema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="count.html">Count</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aggregate.html">Aggregate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aggregate_join_group.html">Aggregate: Joins &amp; Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clear.html">Clear &amp; ClearAdd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add_csv.html">AddCsv &amp; ClearAddCsv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="copy_collection.html">CopyCollection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remove_collection.html">Remove Collection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="merge.html">Merge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transaction.html">Transaction Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dry_run.html">DryRunQuery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="send_to_server.html">Appendix: Send to server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nodes.html">Appendix: Nodes for Search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sort.html">Appendix: Sort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta_data.html">Appendix: Query Metadata</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../db_listeners.html">DB Listeners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server.html">Server-Side Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_ai.html">Queries Written by AI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_prompt.html">Using with AI Assistants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/delta_trace_db.html">Python version API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notice.html">Notice</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../queries.html">Query Operations</a><ul>
+      <li>Previous: <a href="get_all.html" title="previous chapter">GetAll</a></li>
+      <li>Next: <a href="conform_to_template.html" title="next chapter">ConformToTemplate</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025-2026, Masahide Mori.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/queries/search_text.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

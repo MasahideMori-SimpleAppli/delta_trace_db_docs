@@ -17,7 +17,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="delta_trace_db.query.raw_query_builder" href="delta_trace_db.query.raw_query_builder.html" />
-    <link rel="prev" title="delta_trace_db.query.query_execution_result" href="delta_trace_db.query.query_execution_result.html" />
+    <link rel="prev" title="delta_trace_db.query.query_format_error" href="delta_trace_db.query.query_format_error.html" />
    
   <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
   
@@ -47,7 +47,7 @@
 </table>
 <dl class="py class">
 <dt class="sig sig-object py" id="delta_trace_db.query.query_result.QueryResult">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">delta_trace_db.query.query_result.</span></span><span class="sig-name descname"><span class="pre">QueryResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_success</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.enum_query_type.html#delta_trace_db.query.enum_query_type.EnumQueryType" title="delta_trace_db.query.enum_query_type.EnumQueryType"><span class="pre">EnumQueryType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hit_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#delta_trace_db.query.query_result.QueryResult" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">delta_trace_db.query.query_result.</span></span><span class="sig-name descname"><span class="pre">QueryResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_success</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.enum_query_type.html#delta_trace_db.query.enum_query_type.EnumQueryType" title="delta_trace_db.query.enum_query_type.EnumQueryType"><span class="pre">EnumQueryType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hit_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_truncated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scores</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#delta_trace_db.query.query_result.QueryResult" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="delta_trace_db.query.query_execution_result.html#delta_trace_db.query.query_execution_result.QueryExecutionResult" title="delta_trace_db.query.query_execution_result.QueryExecutionResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">QueryExecutionResult</span></code></a></p>
 <p>(en) This class stores the query results and additional information from
 the database.</p>
@@ -80,8 +80,13 @@ Its meaning depends on [type]:</p>
 <li><p>For “delete”: The list contains deleted objects.</p></li>
 <li><p>For “mask”: The list contains masked objects.</p></li>
 <li><p>For “getKeys”: The list contains one dict, {“keys”: [field names]}.</p></li>
+<li><p>For “getSchema”: The list contains one dict for each collection.
+See QueryBuilder.get_schema.</p></li>
+<li><p>For “patch” and “patchOne”: The list contains updated objects.</p></li>
+<li><p>For “upsert”: The list contains overwritten and added objects.</p></li>
+<li><p>For “searchText”: The list contains matched objects, the closest one first.</p></li>
 </ul>
-<p>Note: For add/update/delete/mask, the list is only populated if the
+<p>Note: For add/update/delete/mask/patch/upsert, the list is only populated if the
 query option [return_data] is set to true.</p>
 </p></li>
 <li><p><strong>db_length</strong> (<em>int</em>) – DB side item length.
@@ -92,9 +97,17 @@ plus the number of added items.
 When issuing a removeCollection query,
 if the target collection already exists, the result will be 1.
 if a non-existent collection is specified the result will be 0.
-When issuing a copyCollection query, the result will be 1 if copied.</p></li>
-<li><p><strong>hit_count</strong> (<em>int</em>) – The total number of items searched.</p></li>
+When issuing a copyCollection query, the result will be 1 if copied.
+For upsert, this is the number of overwritten and added items.</p></li>
+<li><p><strong>hit_count</strong> (<em>int</em>) – The total number of items searched.
+For upsert, this is the number of overwritten items.</p></li>
 <li><p><strong>error_message</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – A message that is added only if an error occurs.</p></li>
+<li><p><strong>warnings</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em><em>]</em>) – The probable mistakes in the query, or None if there is none.
+Only added if with_warnings of the query is true, except for “resultTooLarge”.</p></li>
+<li><p><strong>is_truncated</strong> (<em>bool</em>) – If true, some items were left out because of max_result_bytes of the query.</p></li>
+<li><p><strong>next_offset</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em>) – The offset to get the items that follow, or None if there is none.
+Only added if max_result_bytes of a search, getAll or searchText query is set.</p></li>
+<li><p><strong>scores</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>float</em><em>]</em><em>]</em>) – How close each item of result is, only for searchText. 1.0 if everything was found.</p></li>
 </ul>
 </dd>
 </dl>
@@ -157,9 +170,18 @@ the target class should inherit from this class and chain calls to_dict.</p>
 to_dictを連鎖的に呼び出すようにしてください。</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.query.query_result.QueryResult.to_short_dict">
+<span class="sig-name descname"><span class="pre">to_short_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#delta_trace_db.query.query_result.QueryResult.to_short_dict" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns only the parts that have a meaning, e.g. to show the result to an AI
+whose context is small. It cannot be restored with from_dict.</p>
+<p>(ja) 意味のある部分だけを返します。読める量が少ないAIに結果を渡す場合などに使えます。
+from_dict では復元できません。</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="delta_trace_db.query.query_result.QueryResult.version">
-<span class="sig-name descname"><span class="pre">version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'6'</span></em><a class="headerlink" href="#delta_trace_db.query.query_result.QueryResult.version" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'7'</span></em><a class="headerlink" href="#delta_trace_db.query.query_result.QueryResult.version" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -200,6 +222,7 @@ to_dictを連鎖的に呼び出すようにしてください。</p>
 <li class="toctree-l1"><a class="reference internal" href="../../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../delta_trace_db.html">Python version API Reference</a><ul class="current">
@@ -215,7 +238,7 @@ to_dictを連鎖的に呼び出すようにしてください。</p>
   <li><a href="../../index.html">Documentation overview</a><ul>
   <li><a href="../delta_trace_db.html">Python version API Reference</a><ul>
   <li><a href="delta_trace_db.query.html">delta_trace_db.query</a><ul>
-      <li>Previous: <a href="delta_trace_db.query.query_execution_result.html" title="previous chapter">delta_trace_db.query.query_execution_result</a></li>
+      <li>Previous: <a href="delta_trace_db.query.query_format_error.html" title="previous chapter">delta_trace_db.query.query_format_error</a></li>
       <li>Next: <a href="delta_trace_db.query.raw_query_builder.html" title="next chapter">delta_trace_db.query.raw_query_builder</a></li>
   </ul></li>
   </ul></li>

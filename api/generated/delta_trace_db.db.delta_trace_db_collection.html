@@ -336,6 +336,23 @@ does not exist in any item.</p>
 <p>(ja) 登録済みのコールバックを実行します。</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.patch">
+<span class="sig-name descname"><span class="pre">patch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_single_target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.patch" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Changes parts of the objects that match the query, by FieldUpdate.
+If one of the updates cannot be applied, the operation fails and nothing is changed.</p>
+<p>(ja) クエリーにマッチするオブジェクトの一部を、FieldUpdate で変更します。
+変更できないものがあれば失敗し、何も変わりません。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p></li>
+<li><p><strong>is_single_target</strong> (<em>bool</em>) – If true, the target is single object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.raw">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">raw</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.raw" title="Link to this definition">¶</a></dt>
@@ -377,6 +394,22 @@ The operation will fail if the target key does not exist or if you try to change
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.restore">
+<span class="sig-name descname"><span class="pre">restore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">backup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#delta_trace_db.db.delta_trace_db_collection.Collection" title="delta_trace_db.db.delta_trace_db_collection.Collection"><span class="pre">Collection</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.restore" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Restores the contents to those of a copy made with clone. The listeners are kept.
+This is intended to be called only from DeltaTraceDB, to roll back a transaction.
+Do not normally use this.</p>
+<p>(ja) cloneで作った写しの内容に戻します。リスナーは維持されます。
+これはトランザクションの巻き戻しのために、DeltaTraceDBからのみ呼び出されることを想定しています。
+通常は使用しないでください。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>backup</strong> (<a class="reference internal" href="#delta_trace_db.db.delta_trace_db_collection.Collection" title="delta_trace_db.db.delta_trace_db_collection.Collection"><em>Collection</em></a>) – The copy. Its contents are moved to this object, so do not use it after this call.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.search">
 <span class="sig-name descname"><span class="pre">search</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.search" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Finds and returns objects that match a query.</p>
@@ -397,6 +430,18 @@ because the search stops once a hit is found.</p>
 <p>(ja) クエリーにマッチするオブジェクトを検索し、返します。
 1件のヒットがあった時点で探索を打ち切るため、
 単一のアイテムを検索する場合はsearchよりも高速に動作します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.search_text">
+<span class="sig-name descname"><span class="pre">search_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.search_text" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Finds objects by words, and returns the closest ones first.</p>
+<p>(ja) 言葉でオブジェクトを探し、近い順に返します。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>
@@ -445,6 +490,18 @@ the result will be {“a”: 0, “b”: {“d”: 2}}.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.upsert">
+<span class="sig-name descname"><span class="pre">upsert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><span class="pre">Query</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="delta_trace_db.query.query_result.html#delta_trace_db.query.query_result.QueryResult" title="delta_trace_db.query.query_result.QueryResult"><span class="pre">QueryResult</span></a></span></span><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.upsert" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Overwrites the objects whose values of the matchKeys are equal, and adds the others.</p>
+<p>(ja) matchKeys の値が等しいオブジェクトを上書きし、無いものは追加します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>q</strong> (<a class="reference internal" href="delta_trace_db.query.query.html#delta_trace_db.query.query.Query" title="delta_trace_db.query.query.Query"><em>Query</em></a>) – The query.</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="delta_trace_db.db.delta_trace_db_collection.Collection.version">
 <span class="sig-name descname"><span class="pre">version</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'17'</span></em><a class="headerlink" href="#delta_trace_db.db.delta_trace_db_collection.Collection.version" title="Link to this definition">¶</a></dt>
@@ -488,6 +545,7 @@ the result will be {“a”: 0, “b”: {“d”: 2}}.</p>
 <li class="toctree-l1"><a class="reference internal" href="../../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../delta_trace_db.html">Python version API Reference</a><ul class="current">

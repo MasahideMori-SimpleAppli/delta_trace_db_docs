@@ -1,0 +1,117 @@
+======================================
+DryRunQuery
+======================================
+
+Check what a query would change, without changing the database.
+
+Overview
+----------------------------
+
+**DryRunQuery** wraps a **Query** or a **TransactionQuery**. It executes the query on a copy, so the result is
+the same as that of the real execution, but the database, the serial numbers and the listeners are not affected.
+
+This is useful to confirm an **update** or **delete** query, especially one written by an AI.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+               ],
+             ).build(),
+           );
+
+           final query = RawQueryBuilder.delete(
+             target: "tasks",
+             queryNode: FieldEquals("state", "done"),
+           ).build();
+
+           final r = db.executeQueryObject(DryRunQuery(query)) as DryRunResult;
+           print(r.isSuccess);
+           print(r.changes.first["deleted"]);
+           print(r.changes.first["examples"]);
+
+           // Nothing has been deleted.
+           print(db.collection("tasks").length);
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, DryRunQuery, FieldEquals, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="tasks",
+             raw_add_data=[
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+             ],
+         ).build())
+
+         query = RawQueryBuilder.delete(
+             target="tasks",
+             query_node=FieldEquals("state", "done"),
+         ).build()
+
+         r = db.execute_query_object(DryRunQuery(query))
+         print(r.is_success)
+         print(r.changes[0]["deleted"])
+         print(r.changes[0]["examples"])
+
+         # Nothing has been deleted.
+         print(db.collection("tasks").length)
+
+Result
+----------------------------
+
+Example output:
+
+.. code-block:: text
+
+    true
+    1
+    [{before: {id: 2, title: Fix the login page, state: done, votes: 5}, after: null}]
+    2
+
+Notes
+----------------------------
+
+- The result is a **DryRunResult**:
+
+  - :code:`result`: the result that the query would return.
+  - :code:`changes`: one map for each collection that would change, with :code:`collection`, :code:`added`,
+    :code:`changed` and :code:`deleted` (numbers of items), :code:`isCreated`, :code:`isRemoved` and
+    :code:`examples` (the items before and after the change).
+
+- **exampleLimit** is the maximum number of examples for each collection (3 by default). If 0, only the numbers are returned.
+- The same permissions as for the real execution are required. The examples are returned only if the user can
+  search the collection.
+- In JSON, it has the form :code:`{"className": "DryRunQuery", "query": {...}, "exampleLimit": 3}`.
+- The database can be changed by other queries between the check and the real execution.
+- Both the server and the app need DeltaTraceDB 0.11.0 or later. Earlier versions reject the query without executing it.
+
+API
+----------------------------
+
+- Dart: `[DryRunQuery] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/DryRunQuery-class.html>`__
+- Python: :py:class:`[DryRunQuery] <delta_trace_db.query.dry_run_query.DryRunQuery>`
+- Dart: `[DryRunResult] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/DryRunResult-class.html>`__
+- Python: :py:class:`[DryRunResult] <delta_trace_db.query.dry_run_result.DryRunResult>`

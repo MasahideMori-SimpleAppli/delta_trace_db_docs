@@ -1,0 +1,12 @@
+delta\_trace\_db.query.dry\_run\_result
+=======================================
+
+.. automodule:: delta_trace_db.query.dry_run_result
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      DryRunResult
+   

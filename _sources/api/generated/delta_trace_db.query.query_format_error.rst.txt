@@ -1,0 +1,12 @@
+delta\_trace\_db.query.query\_format\_error
+===========================================
+
+.. automodule:: delta_trace_db.query.query_format_error
+
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      QueryFormatError
+   

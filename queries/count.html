@@ -17,7 +17,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Aggregate" href="aggregate.html" />
-    <link rel="prev" title="GetKeys" href="get_keys.html" />
+    <link rel="prev" title="GetSchema" href="get_schema.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
   
@@ -189,13 +189,17 @@ use the <a class="reference internal" href="aggregate.html"><span class="doc">ag
 <li class="toctree-l2"><a class="reference internal" href="cloneable_file.html">CloneableFile or Raw Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="add.html">Add items</a></li>
 <li class="toctree-l2"><a class="reference internal" href="update.html">Update or UpdateOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="patch.html">Patch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upsert.html">Upsert</a></li>
 <li class="toctree-l2"><a class="reference internal" href="delete.html">Delete or DeleteOne</a></li>
 <li class="toctree-l2"><a class="reference internal" href="search.html">Search or SearchOne</a></li>
 <li class="toctree-l2"><a class="reference internal" href="get_all.html">GetAll</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search_text.html">SearchText</a></li>
 <li class="toctree-l2"><a class="reference internal" href="conform_to_template.html">ConformToTemplate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rename_field.html">RenameField</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mask.html">Mask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="get_keys.html">GetKeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_schema.html">GetSchema</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Count</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate.html">Aggregate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate_join_group.html">Aggregate: Joins &amp; Groups</a></li>
@@ -205,6 +209,7 @@ use the <a class="reference internal" href="aggregate.html"><span class="doc">ag
 <li class="toctree-l2"><a class="reference internal" href="remove_collection.html">Remove Collection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="merge.html">Merge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="transaction.html">Transaction Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dry_run.html">DryRunQuery</a></li>
 <li class="toctree-l2"><a class="reference internal" href="send_to_server.html">Appendix: Send to server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="nodes.html">Appendix: Nodes for Search</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sort.html">Appendix: Sort</a></li>
@@ -214,6 +219,7 @@ use the <a class="reference internal" href="aggregate.html"><span class="doc">ag
 <li class="toctree-l1"><a class="reference internal" href="../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/delta_trace_db.html">Python version API Reference</a></li>
@@ -225,7 +231,7 @@ use the <a class="reference internal" href="aggregate.html"><span class="doc">ag
 <ul>
   <li><a href="../index.html">Documentation overview</a><ul>
   <li><a href="../queries.html">Query Operations</a><ul>
-      <li>Previous: <a href="get_keys.html" title="previous chapter">GetKeys</a></li>
+      <li>Previous: <a href="get_schema.html" title="previous chapter">GetSchema</a></li>
       <li>Next: <a href="aggregate.html" title="next chapter">Aggregate</a></li>
   </ul></li>
   </ul></li>

@@ -8,7 +8,7 @@ The examples use `RawQueryBuilder`; `QueryBuilder` is identical except that it t
 Contents: [Common arguments](#common-arguments) · [add](#add) · [search / searchOne / getAll](#search--searchone--getall) ·
 [Paging](#paging) · [update / updateOne](#update--updateone) · [delete / deleteOne](#delete--deleteone) ·
 [count](#count) · [clear / clearAdd](#clear--clearadd) · [addCsv / clearAddCsv](#addcsv--clearaddcsv) · [conformToTemplate](#conformtotemplate) ·
-[renameField](#renamefield) · [getKeys](#getkeys) · [copyCollection](#copycollection) · [mask](#mask) · [removeCollection](#removecollection) · [Transactions](#transactions) · [merge](#merge)
+[renameField](#renamefield) · [getKeys](#getkeys) · [patch / patchOne](#patch--patchone) · [upsert](#upsert) · [searchText](#searchtext) · [getSchema](#getschema) · [copyCollection](#copycollection) · [mask](#mask) · [removeCollection](#removecollection) · [Transactions](#transactions) · [merge](#merge)
 
 ## Common arguments
 
@@ -109,8 +109,9 @@ Use one of these together with `limit`:
 - `offset`: skip that many items. It has priority over the others.
 - `startAfter`: pass the last item of the previous page; returns the items after it.
   It compares whole items, so items must be distinguishable. Stable even if items are added meanwhile.
-  If the passed item was updated or deleted, the position is determined by its `sortObj` values (0.10.0 or later), so sort
-  by a unique field such as an ID. Without `sortObj`, the query fails (`isSuccess` is false): read again from the first page.
+  If the passed item was updated or deleted, the position is determined by its `sortObj` values (0.10.0 or later), and other
+  items with the same values can be skipped. To sort by a field with duplicates, use `MultiSort` with an ID at the
+  end. Without `sortObj`, the query fails (`isSuccess` is false): read again from the first page.
 - `endBefore`: returns up to `limit` items before the given item. The same rules apply.
 
 Builders also have `setOffset`, `setStartAfter`, `setEndBefore` and `setLimit` to change these before `build()`.
@@ -290,6 +291,104 @@ db.executeQuery(
 );
 final keys = db.executeQuery(RawQueryBuilder.getKeys(target: "patients").build());
 print(keys.result.first["keys"]); // [name, disease, address, address.city, address.zip]
+```
+
+## patch / patchOne
+
+Changes only parts of items. `patch` changes every match, `patchOne` only the first. `updates` is a list of
+`FieldUpdate(type, field, ...)`, applied in order; nested fields use `.`. Requires DeltaTraceDB 0.11.0 or later.
+
+| `EnumFieldUpdateType` | Argument | Change |
+|---|---|---|
+| `set_` | `value` | writes the value |
+| `remove_` | none | removes the field |
+| `increment_` | `value` (a number) | adds to the number (missing = 0) |
+| `append_` / `appendUnique_` | `values` (always a list) | adds to the end of the list / adds only new values |
+| `removeValues_` | `values` (always a list) | removes all equal values from the list |
+
+If a change cannot be applied to one of the items (e.g. `append_` to a number), the query fails and nothing is changed.
+The `patch` / `patchOne` permission is needed; `update` is not enough, because fields can be removed.
+
+```dart
+db.executeQuery(
+  RawQueryBuilder.add(
+    target: "tasks",
+    rawAddData: [
+      {"id": 1, "title": "Undo button", "votes": 2, "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+      {"id": 2, "title": "Login page", "votes": 5},
+    ],
+  ).build(),
+);
+final p = db.executeQuery(
+  RawQueryBuilder.patch(
+    target: "tasks",
+    queryNode: FieldEquals("id", 1),
+    updates: [
+      FieldUpdate(EnumFieldUpdateType.increment_, "votes", value: 1),
+      FieldUpdate(EnumFieldUpdateType.append_, "tags", values: ["new"]),
+      FieldUpdate(EnumFieldUpdateType.set_, "place.city", value: "Osaka"),
+      FieldUpdate(EnumFieldUpdateType.remove_, "place.floor"),
+    ],
+    returnData: true,
+  ).build(),
+);
+print(p.result.first); // {id: 1, title: Undo button, votes: 3, tags: [ui, new], place: {city: Osaka}}
+```
+
+## upsert
+
+Overwrites the items whose values of all `matchKeys` are equal, and adds the others. Fields that the given item does
+not have are kept, but a map in a field is replaced as a whole (use `patch` to change a part of it).
+`hitCount` is the number of existing items that matched, `updateCount` that of the written items.
+Fails without changing anything if a match key is missing, null or `NaN`, or if two or more existing items have the same keys.
+`serialKey` numbers only the added items. Needs the `upsert` permission. Requires DeltaTraceDB 0.11.0 or later.
+
+```dart
+final up = db.executeQuery(
+  RawQueryBuilder.upsert(
+    target: "tasks",
+    rawAddData: [
+      {"id": 2, "votes": 6},
+      {"id": 3, "title": "Dark mode"},
+    ],
+    matchKeys: ["id"],
+  ).build(),
+);
+print([up.updateCount, up.hitCount]); // [2, 1]
+```
+
+## searchText
+
+Finds items by words and returns the closest first; `scores` of the result has a value of up to 1.0 for each item.
+Case, full / half width and hiragana / katakana are not distinguished, and not all words have to be found.
+Join words with the same meaning with `|`. Without `textFields`, all strings in the items are used.
+`queryNode` limits the items, `sortObj` orders items with the same score; `offset` and `limit` work,
+`startAfter` does not. It compares characters, not meanings. Requires DeltaTraceDB 0.11.0 or later.
+
+```dart
+final st = db.executeQuery(
+  RawQueryBuilder.searchText(
+    target: "tasks",
+    text: "cancel|undo BUTTON",
+    textFields: ["title"],
+    limit: 10,
+  ).build(),
+);
+print(st.result.map((e) => e["title"]).toList()); // [Undo button]
+print(st.scores); // [1.0]
+```
+
+## getSchema
+
+Returns the structure of a collection (or of all collections if `target` is omitted or `"*"`): names, types, counts and up to 5
+example values of the fields. `limit` is the number of items to **examine**, not to return.
+With permissions, the examples (which can contain personal information) are left out unless the user also has `search` or
+`searchOne`. Requires DeltaTraceDB 0.11.0 or later.
+
+```dart
+final schema = db.executeQuery(RawQueryBuilder.getSchema(target: "tasks").build()).result;
+print(schema.first["length"]); // 3
+print(schema.first["fields"][0]); // {name: id, count: 3, types: {int: 3}, examples: [1, 2, 3], isAllValues: true}
 ```
 
 ## copyCollection

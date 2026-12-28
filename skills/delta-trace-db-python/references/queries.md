@@ -8,7 +8,7 @@ The examples use `RawQueryBuilder`; `QueryBuilder` is identical except that it t
 Contents: [Common arguments](#common-arguments) · [add](#add) · [search / search_one / get_all](#search--search_one--get_all) ·
 [Paging](#paging) · [update / update_one](#update--update_one) · [delete / delete_one](#delete--delete_one) ·
 [count](#count) · [clear / clear_add](#clear--clear_add) · [add_csv / clear_add_csv](#add_csv--clear_add_csv) · [conform_to_template](#conform_to_template) ·
-[rename_field](#rename_field) · [get_keys](#get_keys) · [copy_collection](#copy_collection) · [mask](#mask) · [remove_collection](#remove_collection) · [Transactions](#transactions) · [merge](#merge)
+[rename_field](#rename_field) · [get_keys](#get_keys) · [patch / patch_one](#patch--patch_one) · [upsert](#upsert) · [search_text](#search_text) · [get_schema](#get_schema) · [copy_collection](#copy_collection) · [mask](#mask) · [remove_collection](#remove_collection) · [Transactions](#transactions) · [merge](#merge)
 
 ## Common arguments
 
@@ -97,8 +97,9 @@ Use one of these together with `limit`:
 - `offset`: skip that many items. It has priority over the others.
 - `start_after`: pass the last item of the previous page; returns the items after it.
   It compares whole items, so items must be distinguishable. Stable even if items are added meanwhile.
-  If the passed item was updated or deleted, the position is determined by its `sort_obj` values (0.10.0 or later), so sort
-  by a unique field such as an ID. Without `sort_obj`, the query fails (`is_success` is false): read again from the first page.
+  If the passed item was updated or deleted, the position is determined by its `sort_obj` values (0.10.0 or later), and other
+  items with the same values can be skipped. To sort by a field with duplicates, use `MultiSort` with an ID at the
+  end. Without `sort_obj`, the query fails (`is_success` is false): read again from the first page.
 - `end_before`: returns up to `limit` items before the given item. The same rules apply.
 
 Builders also have `set_offset`, `set_start_after`, `set_end_before` and `set_limit` to change these before `build()`.
@@ -232,6 +233,78 @@ db.execute_query(RawQueryBuilder.add(target="patients", raw_add_data=[
 ]).build())
 keys = db.execute_query(RawQueryBuilder.get_keys(target="patients").build())
 print(keys.result[0]["keys"])  # ['name', 'disease', 'address', 'address.city', 'address.zip']
+```
+
+## patch / patch_one
+
+Changes only parts of items. `patch` changes every match, `patch_one` only the first. `updates` is a list of
+`FieldUpdate(type, field, ...)`, applied in order; nested fields use `.`. Requires DeltaTraceDB 0.11.0 or later.
+
+| `EnumFieldUpdateType` | Argument | Change |
+|---|---|---|
+| `set_` | `value` | writes the value |
+| `remove_` | none | removes the field |
+| `increment_` | `value` (a number) | adds to the number (missing = 0) |
+| `append_` / `appendUnique_` | `values` (always a list) | adds to the end of the list / adds only new values |
+| `removeValues_` | `values` (always a list) | removes all equal values from the list |
+
+If a change cannot be applied to one of the items (e.g. `append_` to a number), the query fails and nothing is changed.
+The `patch` / `patchOne` permission is needed; `update` is not enough, because fields can be removed.
+
+```python
+db.execute_query(RawQueryBuilder.add(target="tasks", raw_add_data=[
+    {"id": 1, "title": "Undo button", "votes": 2, "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+    {"id": 2, "title": "Login page", "votes": 5},
+]).build())
+p = db.execute_query(RawQueryBuilder.patch(target="tasks", query_node=FieldEquals("id", 1), updates=[
+    FieldUpdate(EnumFieldUpdateType.increment_, "votes", value=1),
+    FieldUpdate(EnumFieldUpdateType.append_, "tags", values=["new"]),
+    FieldUpdate(EnumFieldUpdateType.set_, "place.city", value="Osaka"),
+    FieldUpdate(EnumFieldUpdateType.remove_, "place.floor"),
+], return_data=True).build())
+print(p.result[0])  # {'id': 1, 'title': 'Undo button', 'votes': 3, 'tags': ['ui', 'new'], 'place': {'city': 'Osaka'}}
+```
+
+## upsert
+
+Overwrites the items whose values of all `match_keys` are equal, and adds the others. Fields that the given item does
+not have are kept, but a dict in a field is replaced as a whole (use `patch` to change a part of it).
+`hit_count` is the number of existing items that matched, `update_count` that of the written items.
+Fails without changing anything if a match key is missing, `None` or `NaN`, or if two or more existing items have the same keys.
+`serial_key` numbers only the added items. Needs the `upsert` permission. Requires DeltaTraceDB 0.11.0 or later.
+
+```python
+up = db.execute_query(RawQueryBuilder.upsert(
+    target="tasks", raw_add_data=[{"id": 2, "votes": 6}, {"id": 3, "title": "Dark mode"}], match_keys=["id"]).build())
+print(up.update_count, up.hit_count)  # 2 1
+```
+
+## search_text
+
+Finds items by words and returns the closest first; `scores` of the result has a value of up to 1.0 for each item.
+Case, full / half width and hiragana / katakana are not distinguished, and not all words have to be found.
+Join words with the same meaning with `|`. Without `text_fields`, all strings in the items are used.
+`query_node` limits the items, `sort_obj` orders items with the same score; `offset` and `limit` work,
+`start_after` does not. It compares characters, not meanings. Requires DeltaTraceDB 0.11.0 or later.
+
+```python
+st = db.execute_query(RawQueryBuilder.search_text(
+    target="tasks", text="cancel|undo BUTTON", text_fields=["title"], limit=10).build())
+print([e["title"] for e in st.result])  # ['Undo button']
+print(st.scores)  # [1.0]
+```
+
+## get_schema
+
+Returns the structure of a collection (or of all collections if `target` is omitted or `"*"`): names, types, counts and up to 5
+example values of the fields. `limit` is the number of items to **examine**, not to return.
+With permissions, the examples (which can contain personal information) are left out unless the user also has `search` or
+`searchOne`. Requires DeltaTraceDB 0.11.0 or later.
+
+```python
+schema = db.execute_query(RawQueryBuilder.get_schema(target="tasks").build()).result
+print(schema[0]["length"])  # 3
+print(schema[0]["fields"][0])  # {'name': 'id', 'count': 3, 'types': {'int': 3}, 'examples': [1, 2, 3], 'isAllValues': True}
 ```
 
 ## copy_collection

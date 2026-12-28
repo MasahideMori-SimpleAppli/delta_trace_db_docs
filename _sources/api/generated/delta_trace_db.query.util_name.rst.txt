@@ -1,0 +1,12 @@
+delta\_trace\_db.query.util\_name
+=================================
+
+.. automodule:: delta_trace_db.query.util_name
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      UtilName
+   

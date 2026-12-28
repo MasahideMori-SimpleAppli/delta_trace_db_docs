@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GetSchema &#8212; DeltaTraceDB Docs 0.0.37 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../_static/documentation_options.js?v=aa2ad26f"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Count" href="count.html" />
+    <link rel="prev" title="GetKeys" href="get_keys.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="getschema">
+<h1>GetSchema<a class="headerlink" href="#getschema" title="Link to this heading">¶</a></h1>
+<p>Get the names, types and example values of the fields of a collection.</p>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The <strong>getSchema</strong> operation returns an overview of one collection, or of all collections.
+It is useful when the structure of the data is not known, for example for an AI that is going to write a query.
+If only the names are needed, use <a class="reference internal" href="get_keys.html"><span class="doc">GetKeys</span></a>.</p>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Dart</label><div class="sd-tab-content docutils">
+<div class="highlight-dart notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="s1">&#39;package:delta_trace_db/delta_trace_db.dart&#39;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DeltaTraceDatabase</span><span class="p">();</span>
+<span class="w">  </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span>
+<span class="w">    </span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">add</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">target:</span><span class="w"> </span><span class="s2">&quot;tasks&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">rawAddData:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;title&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Add an undo button&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;state&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;open&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;votes&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">         </span><span class="s2">&quot;tags&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ui&quot;</span><span class="p">],</span><span class="w"> </span><span class="s2">&quot;place&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="s2">&quot;city&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Tokyo&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;floor&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">1</span><span class="p">}},</span>
+<span class="w">        </span><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;title&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Fix the login page&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;state&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;done&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;votes&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">5</span><span class="p">},</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">    </span><span class="p">).</span><span class="n">build</span><span class="p">(),</span>
+<span class="w">  </span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="n">executeQuery</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="p">.</span><span class="n">getSchema</span><span class="p">(</span><span class="nl">target:</span><span class="w"> </span><span class="s2">&quot;tasks&quot;</span><span class="p">).</span><span class="n">build</span><span class="p">());</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">result</span><span class="p">.</span><span class="n">first</span><span class="p">[</span><span class="s2">&quot;fields&quot;</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">${</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">${</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">${</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;examples&quot;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Python</label><div class="sd-tab-content docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">delta_trace_db</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeltaTraceDatabase</span><span class="p">,</span> <span class="n">RawQueryBuilder</span>
+
+<span class="n">db</span> <span class="o">=</span> <span class="n">DeltaTraceDatabase</span><span class="p">()</span>
+<span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;tasks&quot;</span><span class="p">,</span>
+    <span class="n">raw_add_data</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Add an undo button&quot;</span><span class="p">,</span> <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;open&quot;</span><span class="p">,</span> <span class="s2">&quot;votes&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+         <span class="s2">&quot;tags&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ui&quot;</span><span class="p">],</span> <span class="s2">&quot;place&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="s2">&quot;Tokyo&quot;</span><span class="p">,</span> <span class="s2">&quot;floor&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}},</span>
+        <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Fix the login page&quot;</span><span class="p">,</span> <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;done&quot;</span><span class="p">,</span> <span class="s2">&quot;votes&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute_query</span><span class="p">(</span><span class="n">RawQueryBuilder</span><span class="o">.</span><span class="n">get_schema</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="s2">&quot;tasks&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;fields&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">f</span><span class="p">[</span><span class="s1">&#39;types&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;examples&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="result">
+<h2>Result<a class="headerlink" href="#result" title="Link to this heading">¶</a></h2>
+<p>Example output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>id: {int: 2}, [1, 2]
+title: {string: 2}, [Add an undo button, Fix the login page]
+state: {string: 2}, [open, done]
+votes: {int: 2}, [2, 5]
+tags: {list: 1}, [ui]
+place: {map: 1}, null
+place.city: {string: 1}, [Tokyo]
+place.floor: {int: 1}, [1]
+</pre></div>
+</div>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<p><code class="code docutils literal notranslate"><span class="pre">result</span></code> contains one map for each collection:</p>
+<ul class="simple">
+<li><p><code class="code docutils literal notranslate"><span class="pre">collection</span></code>: the name of the collection.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">length</span></code>: the number of items.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">scanned</span></code>: the number of items that were examined.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">fields</span></code>: one map for each field, with <code class="code docutils literal notranslate"><span class="pre">name</span></code>, <code class="code docutils literal notranslate"><span class="pre">count</span></code> (the number of items that have the field),
+<code class="code docutils literal notranslate"><span class="pre">types</span></code> (the number of values for each type), <code class="code docutils literal notranslate"><span class="pre">examples</span></code> (up to 5 different values) and
+<code class="code docutils literal notranslate"><span class="pre">isAllValues</span></code> (true if there are no other values).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">isFieldsTruncated</span></code>: true if there are more than 200 fields.</p></li>
+</ul>
+<p><strong>Parameters</strong></p>
+<ul class="simple">
+<li><p>If <strong>target</strong> is omitted, or is <code class="code docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code>, all collections are returned.</p></li>
+<li><p><strong>limit</strong> is the maximum number of items to examine in each collection, not of items to return.
+They are taken evenly from the whole collection. To see the first items themselves, use <strong>limit</strong> of <a class="reference internal" href="get_all.html"><span class="doc">GetAll</span></a>.</p></li>
+</ul>
+<p><strong>Permissions</strong></p>
+<ul class="simple">
+<li><p>The <strong>getSchema</strong> permission is required. With <code class="code docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code>, only the collections with this permission are returned.</p></li>
+<li><p>The examples can contain personal information. They are returned only if the user also has the <strong>search</strong> or
+<strong>searchOne</strong> permission. To leave them out, e.g. before sending the result to an external AI service,
+execute the query with only the <strong>getSchema</strong> permission.</p></li>
+</ul>
+<p>Requires DeltaTraceDB 0.11.0 or later.</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Dart: <a class="reference external" href="https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.getSchema.html">[QueryBuilder.getSchema]</a></p></li>
+<li><p>Dart(RawData): <a class="reference external" href="https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.getSchema.html">[RawQueryBuilder.getSchema]</a></p></li>
+<li><p>Python: <a class="reference internal" href="../api/generated/delta_trace_db.query.query_builder.html#delta_trace_db.query.query_builder.QueryBuilder.get_schema" title="delta_trace_db.query.query_builder.QueryBuilder.get_schema"><code class="xref py py-meth docutils literal notranslate"><span class="pre">[QueryBuilder.get_schema]</span></code></a></p></li>
+<li><p>Python(RawData): <a class="reference internal" href="../api/generated/delta_trace_db.query.raw_query_builder.html#delta_trace_db.query.raw_query_builder.RawQueryBuilder.get_schema" title="delta_trace_db.query.raw_query_builder.RawQueryBuilder.get_schema"><code class="xref py py-meth docutils literal notranslate"><span class="pre">[RawQueryBuilder.get_schema]</span></code></a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">DeltaTraceDB Docs</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../queries.html">Query Operations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cloneable_file.html">CloneableFile or Raw Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add.html">Add items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update.html">Update or UpdateOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="patch.html">Patch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upsert.html">Upsert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="delete.html">Delete or DeleteOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search.html">Search or SearchOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_all.html">GetAll</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search_text.html">SearchText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conform_to_template.html">ConformToTemplate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rename_field.html">RenameField</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mask.html">Mask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_keys.html">GetKeys</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">GetSchema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="count.html">Count</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aggregate.html">Aggregate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aggregate_join_group.html">Aggregate: Joins &amp; Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clear.html">Clear &amp; ClearAdd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add_csv.html">AddCsv &amp; ClearAddCsv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="copy_collection.html">CopyCollection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remove_collection.html">Remove Collection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="merge.html">Merge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transaction.html">Transaction Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dry_run.html">DryRunQuery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="send_to_server.html">Appendix: Send to server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nodes.html">Appendix: Nodes for Search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sort.html">Appendix: Sort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meta_data.html">Appendix: Query Metadata</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../db_listeners.html">DB Listeners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server.html">Server-Side Coding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_ai.html">Queries Written by AI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_prompt.html">Using with AI Assistants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/delta_trace_db.html">Python version API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notice.html">Notice</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="../queries.html">Query Operations</a><ul>
+      <li>Previous: <a href="get_keys.html" title="previous chapter">GetKeys</a></li>
+      <li>Next: <a href="count.html" title="next chapter">Count</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025-2026, Masahide Mori.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/queries/get_schema.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

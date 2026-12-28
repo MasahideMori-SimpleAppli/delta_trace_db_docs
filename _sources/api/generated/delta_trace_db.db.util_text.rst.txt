@@ -1,0 +1,23 @@
+delta\_trace\_db.db.util\_text
+==============================
+
+.. automodule:: delta_trace_db.db.util_text
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      collect_text
+      normalize
+      normalize_all
+      words
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Group
+      TextSearch
+      Word
+   

@@ -17,7 +17,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Glossary" href="glossary.html" />
-    <link rel="prev" title="Query Logging Strategy" href="best_practices/logging.html" />
+    <link rel="prev" title="Queries Written by AI" href="for_ai.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -39,7 +39,8 @@
 <h1>Using with AI Assistants<a class="headerlink" href="#using-with-ai-assistants" title="Link to this heading">¶</a></h1>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>DeltaTraceDB provides <strong>Agent Skills</strong> for AI coding assistants.</p>
+<p>DeltaTraceDB provides <strong>Agent Skills</strong> for AI coding assistants.
+If you want an AI to write queries directly instead of code, see <a class="reference internal" href="for_ai.html"><span class="doc">Queries Written by AI</span></a>.</p>
 <p>A skill is a folder containing a <code class="code docutils literal notranslate"><span class="pre">SKILL.md</span></code> file and reference documents.
 AI assistants that support skills (such as Claude Code) load it automatically when you work with
 DeltaTraceDB, so they can generate correct code without you explaining the API each time.
@@ -79,19 +80,20 @@ If your assistant does not support skills, you can paste the contents of <code c
 <li><p><strong>Core rules</strong>: building and executing queries, choosing between QueryBuilder and RawQueryBuilder,
 checking results, and common mistakes</p></li>
 <li><p><strong>All query operations</strong>: add, update, delete, search, getAll, count, aggregate, clear, clearAdd,
-addCsv, clearAddCsv, conformToTemplate, renameField, mask, getKeys, copyCollection,
-removeCollection, merge, and transactions</p></li>
+addCsv, clearAddCsv, conformToTemplate, renameField, mask, getKeys, getSchema, patch, upsert,
+searchText, copyCollection, removeCollection, merge, and transactions</p></li>
 <li><p><strong>Search nodes and sorting</strong>: comparison nodes, logical nodes, value types including exact
 <code class="docutils literal notranslate"><span class="pre">decimal_</span></code> / <code class="docutils literal notranslate"><span class="pre">rational_</span></code>, SingleSort and MultiSort</p></li>
 <li><p><strong>Aggregation</strong>: count, sum, min, max and mean, joins across collections, and grouping by key or period</p></li>
 <li><p><strong>Metadata and server-side use</strong>: Cause, Actor, Permission, TemporalTrace, and server-side execution</p></li>
+<li><p><strong>Queries written by AI</strong>: errors and warnings, smaller results, DryRunQuery, and UtilLlm for local LLMs</p></li>
 <li><p><strong>Persistence and listeners</strong>: saving and restoring the database and queries, and UI listeners</p></li>
 <li><p><strong>Python naming</strong>: trailing underscores (<strong>type_</strong>, <strong>from_</strong>, <strong>reversed_</strong>), Actor arguments,
 enum member names, and JSON keys (Python skill only)</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Every code example in the skills has been executed and checked against DeltaTraceDB 0.10.1.
+<p>Every code example in the skills has been executed and checked against DeltaTraceDB 0.11.0.
 The skills are updated together with the library when the API changes.</p>
 </div>
 </section>
@@ -131,6 +133,7 @@ The skills are updated together with the library when the API changes.</p>
 <li class="toctree-l1"><a class="reference internal" href="db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Using with AI Assistants</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#skills">Skills</a></li>
@@ -147,7 +150,7 @@ The skills are updated together with the library when the API changes.</p>
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
-      <li>Previous: <a href="best_practices/logging.html" title="previous chapter">Query Logging Strategy</a></li>
+      <li>Previous: <a href="for_ai.html" title="previous chapter">Queries Written by AI</a></li>
       <li>Next: <a href="glossary.html" title="next chapter">Glossary</a></li>
   </ul></li>
 </ul>

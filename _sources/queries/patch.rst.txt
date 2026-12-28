@@ -1,0 +1,146 @@
+======================================
+Patch
+======================================
+
+Change only parts of items, such as one nested field, a number or a list.
+
+Overview
+----------------------------
+
+- **patch** changes all items that match the condition.
+- **patchOne** changes only the first item that matches.
+
+Each change is a **FieldUpdate**. Everything else in the items stays as it is.
+
+Usage
+----------------------------
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+               ],
+             ).build(),
+           );
+
+           final r = db.executeQuery(
+             RawQueryBuilder.patch(
+               target: "tasks",
+               queryNode: FieldEquals("id", 1),
+               updates: [
+                 FieldUpdate(EnumFieldUpdateType.increment_, "votes", value: 1),
+                 FieldUpdate(EnumFieldUpdateType.append_, "tags", values: ["new"]),
+                 FieldUpdate(EnumFieldUpdateType.set_, "place.city", value: "Osaka"),
+                 FieldUpdate(EnumFieldUpdateType.remove_, "place.floor"),
+               ],
+               returnData: true,
+             ).build(),
+           );
+           print(r.result.first);
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import (DeltaTraceDatabase, EnumFieldUpdateType, FieldEquals,
+                                     FieldUpdate, RawQueryBuilder)
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="tasks",
+             raw_add_data=[
+                 {"id": 1, "title": "Add an undo button", "state": "open", "votes": 2,
+                  "tags": ["ui"], "place": {"city": "Tokyo", "floor": 1}},
+                 {"id": 2, "title": "Fix the login page", "state": "done", "votes": 5},
+             ],
+         ).build())
+
+         r = db.execute_query(RawQueryBuilder.patch(
+             target="tasks",
+             query_node=FieldEquals("id", 1),
+             updates=[
+                 FieldUpdate(EnumFieldUpdateType.increment_, "votes", value=1),
+                 FieldUpdate(EnumFieldUpdateType.append_, "tags", values=["new"]),
+                 FieldUpdate(EnumFieldUpdateType.set_, "place.city", value="Osaka"),
+                 FieldUpdate(EnumFieldUpdateType.remove_, "place.floor"),
+             ],
+             return_data=True,
+         ).build())
+         print(r.result[0])
+
+Result
+----------------------------
+
+Example output:
+
+.. code-block:: text
+
+    {id: 1, title: Add an undo button, state: open, votes: 3, tags: [ui, new], place: {city: Osaka}}
+
+Notes
+----------------------------
+
+**Types of FieldUpdate**
+
+.. list-table::
+   :header-rows: 1
+
+   * - Type
+     - Argument
+     - Change
+   * - :code:`set_`
+     - :code:`value`
+     - Writes the value.
+   * - :code:`remove_`
+     - none
+     - Removes the field.
+   * - :code:`increment_`
+     - :code:`value` (a number)
+     - Adds to the number. A missing field is treated as 0.
+   * - :code:`append_`
+     - :code:`values` (a list)
+     - Adds the values to the end of the list.
+   * - :code:`appendUnique_`
+     - :code:`values` (a list)
+     - Adds only the values that the list does not have.
+   * - :code:`removeValues_`
+     - :code:`values` (a list)
+     - Removes all equal values from the list.
+
+- The changes are applied in order. Nested fields can be specified with a dot (e.g. :code:`place.city`).
+- **values** is always a list, even for one value.
+- If a change cannot be applied to one of the items (e.g. :code:`append_` to a number), the query fails and
+  **nothing is changed**.
+- **Permissions**: **patch** and **patchOne** need their own permissions. The **update** permission is not enough,
+  because these queries can also remove fields. With :code:`returnData = true`, the changed items are returned even
+  without the **search** permission (see :ref:`Server-Side Coding <permission-read-access>`).
+- To overwrite top-level fields only, :doc:`update` is sufficient.
+- Requires DeltaTraceDB 0.11.0 or later.
+
+API
+----------------------------
+
+- Dart: `[QueryBuilder.patch] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.patch.html>`__
+- Dart: `[QueryBuilder.patchOne] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryBuilder/QueryBuilder.patchOne.html>`__
+- Dart(RawData): `[RawQueryBuilder.patch] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.patch.html>`__
+- Dart(RawData): `[RawQueryBuilder.patchOne] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/RawQueryBuilder/RawQueryBuilder.patchOne.html>`__
+- Python: :py:meth:`[QueryBuilder.patch] <delta_trace_db.query.query_builder.QueryBuilder.patch>`
+- Python: :py:meth:`[QueryBuilder.patch_one] <delta_trace_db.query.query_builder.QueryBuilder.patch_one>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.patch] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.patch>`
+- Python(RawData): :py:meth:`[RawQueryBuilder.patch_one] <delta_trace_db.query.raw_query_builder.RawQueryBuilder.patch_one>`
+- Dart: `[FieldUpdate] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/FieldUpdate-class.html>`__
+- Python: :py:class:`[FieldUpdate] <delta_trace_db.query.field_update.FieldUpdate>`

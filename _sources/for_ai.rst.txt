@@ -1,0 +1,234 @@
+======================================
+Queries Written by AI
+======================================
+
+Overview
+----------------------------
+
+Queries are plain JSON, so an AI agent or a local LLM can write a query, and **executeQueryObject** /
+**execute_query_object** executes it as it is. This page describes the features that help an AI to use the
+database directly. For AI assistants that write **code** for you, see :doc:`ai_prompt`.
+
+.. code-block:: json
+
+   {"className": "Query", "type": "search", "target": "tasks",
+    "queryNode": {"type": "equals_", "field": "state", "value": "open"}}
+
+A typical flow is:
+
+1. Get the structure of the data with :doc:`queries/get_schema`, and give it to the AI.
+2. Execute the query that the AI wrote. If it fails, return the message to the AI so that it can correct the query.
+3. For a query that changes data, use :doc:`queries/dry_run` first, and confirm the changes.
+
+.. warning::
+
+   Always specify **collectionPermissions** / **collection_permissions** to limit what the AI can do.
+   See :ref:`Server-Side Coding <server-side-coding>`.
+
+The features on this page require DeltaTraceDB 0.11.0 or later.
+
+Shorter Queries
+----------------------------
+
+Values that are the same as the defaults, such as :code:`vType`, :code:`returnData` and
+:code:`mustAffectAtLeastOne`, can be omitted.
+
+Errors and Warnings
+----------------------------
+
+If a query in JSON has a wrong or missing value, **QueryFormatError** says where it is and what can be used instead.
+It is a subclass of **ArgumentError** in Dart and of **ValueError** in Python.
+
+With :code:`"withWarnings": true`, probable mistakes in a valid query, such as a field name that does not exist, are
+returned in :code:`QueryResult.warnings`. The query is executed even if there are warnings.
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 1, "title": "Add an undo button"},
+               ],
+             ).build(),
+           );
+
+           try {
+             db.executeQueryObject({
+               "className": "Query", "type": "serch", "target": "tasks",
+             });
+           } on QueryFormatError catch (e) {
+             print(e.message);
+           }
+
+           final r = db.executeQueryObject({
+             "className": "Query", "type": "search", "target": "tasks",
+             "queryNode": {"type": "equals_", "field": "titel", "value": "a"},
+             "withWarnings": true,
+           }) as QueryResult;
+           print(r.warnings!.first["message"]);
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, QueryFormatError, RawQueryBuilder
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="tasks", raw_add_data=[{"id": 1, "title": "Add an undo button"}]).build())
+
+         try:
+             db.execute_query_object({
+                 "className": "Query", "type": "serch", "target": "tasks",
+             })
+         except QueryFormatError as e:
+             print(e)
+
+         r = db.execute_query_object({
+             "className": "Query", "type": "search", "target": "tasks",
+             "queryNode": {"type": "equals_", "field": "titel", "value": "a"},
+             "withWarnings": True,
+         })
+         print(r.warnings[0]["message"])
+
+Example output:
+
+.. code-block:: text
+
+    Query.type: "serch" cannot be used. Did you mean "search"?
+    The field "titel" does not exist. Did you mean "title"?
+
+- Keys that do not exist (e.g. :code:`limt`) are reported only if the JSON itself is passed to **executeQueryObject** /
+  **execute_query_object**, not if it was converted to a **Query** before. In a transaction or a
+  **DryRunQuery**, they are not reported.
+- Field names are checked only if the user has a permission to read them.
+
+Smaller Results
+----------------------------
+
+- **resultFields**: only these fields of the items are returned. Nested fields can be specified with a dot.
+  This does not replace permissions, because the sender of the query chooses the fields.
+- **maxResultBytes**: the maximum size of **result** as JSON. If items were left out, :code:`isTruncated` is true,
+  and :code:`nextOffset` is set if the rest can be obtained with **offset**.
+- :code:`QueryResult.toShortDict` / :code:`to_short_dict` leaves out the parts that have no meaning, e.g. to show the
+  result to an AI. It cannot be converted back to a **QueryResult**.
+
+Local LLMs
+----------------------------
+
+**UtilLlm** makes the input for an LLM from the result of :doc:`queries/get_schema`:
+
+- **schemaText** / **schema_text** makes a short text for a prompt.
+- **querySchema** / **query_schema** makes a JSON Schema of the queries. An LLM that can limit its output to
+  a JSON Schema cannot write collection or field names that do not exist. The query is in **"query"** of the output.
+
+.. tab-set::
+
+   .. tab-item:: Dart
+
+      .. code-block:: dart
+
+         import 'package:delta_trace_db/delta_trace_db.dart';
+
+         void main() {
+           final db = DeltaTraceDatabase();
+           db.executeQuery(
+             RawQueryBuilder.add(
+               target: "tasks",
+               rawAddData: [
+                 {"id": 1, "title": "Add an undo button", "state": "open"},
+                 {"id": 2, "title": "Fix the login page", "state": "done"},
+               ],
+             ).build(),
+           );
+
+           final schema = db.executeQuery(RawQueryBuilder.getSchema().build()).result;
+           print(UtilLlm.schemaText(schema));
+
+           final jsonSchema = UtilLlm.querySchema(schema, types: [EnumQueryType.search]);
+           // Pass jsonSchema to the LLM. This is an example of its output.
+           final output = {
+             "query": {
+               "className": "Query", "target": "tasks", "type": "search", "withWarnings": true,
+               "queryNode": {"type": "equals_", "field": "state", "value": "open"},
+               "limit": 10,
+             },
+           };
+           final r = db.executeQueryObject(output["query"]!) as QueryResult;
+           print(r.toShortDict());
+           print(jsonSchema["required"]);
+         }
+
+   .. tab-item:: Python
+
+      .. code-block:: python
+
+         from delta_trace_db import DeltaTraceDatabase, EnumQueryType, RawQueryBuilder, UtilLlm
+
+         db = DeltaTraceDatabase()
+         db.execute_query(RawQueryBuilder.add(
+             target="tasks",
+             raw_add_data=[
+                 {"id": 1, "title": "Add an undo button", "state": "open"},
+                 {"id": 2, "title": "Fix the login page", "state": "done"},
+             ],
+         ).build())
+
+         schema = db.execute_query(RawQueryBuilder.get_schema().build()).result
+         print(UtilLlm.schema_text(schema))
+
+         json_schema = UtilLlm.query_schema(schema, types=[EnumQueryType.search])
+         # Pass json_schema to the LLM. This is an example of its output.
+         output = {
+             "query": {
+                 "className": "Query", "target": "tasks", "type": "search", "withWarnings": True,
+                 "queryNode": {"type": "equals_", "field": "state", "value": "open"},
+                 "limit": 10,
+             },
+         }
+         r = db.execute_query_object(output["query"])
+         print(r.to_short_dict())
+         print(json_schema["required"])
+
+Example output:
+
+.. code-block:: text
+
+    tasks (2 items)
+    - id: int (only 1, 2)
+    - title: string (only "Add an undo button", "Fix the login page")
+    - state: string (only "open", "done")
+    {isSuccess: true, hitCount: 1, result: [{id: 1, title: Add an undo button, state: open}]}
+    [query]
+
+- The supported types are **search**, **aggregate**, **update** and **delete**. By default, only **search** and
+  **aggregate** are allowed.
+- To keep the JSON Schema small, some conditions, such as nested ones, are not allowed. It grows with the number of
+  collections and fields, so pass only the collections that are needed.
+
+Other Queries for AI
+----------------------------
+
+- :doc:`queries/search_text`: finds items by words, even if the way of writing is a little different.
+- :doc:`queries/patch`: changes only parts of items, so the AI does not have to write the whole item.
+- :doc:`queries/upsert`: adds or overwrites items without checking first whether they exist.
+
+API
+----------------------------
+
+- Dart: `[QueryFormatError] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryFormatError-class.html>`__
+- Python: :py:class:`[QueryFormatError] <delta_trace_db.query.query_format_error.QueryFormatError>`
+- Dart: `[UtilLlm] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/UtilLlm-class.html>`__
+- Python: :py:class:`[UtilLlm] <delta_trace_db.query.util_llm.UtilLlm>`
+- Dart: `[QueryResult] <https://pub.dev/documentation/delta_trace_db/latest/delta_trace_db/QueryResult-class.html>`__
+- Python: :py:class:`[QueryResult] <delta_trace_db.query.query_result.QueryResult>`

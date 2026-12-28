@@ -16,7 +16,7 @@
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="ConformToTemplate" href="conform_to_template.html" />
+    <link rel="next" title="SearchText" href="search_text.html" />
     <link rel="prev" title="Search or SearchOne" href="search.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
@@ -263,10 +263,10 @@ result: [
 </section>
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
-<ul class="simple">
+<ul>
 <li><p>If the collection does not exist, it is not created, and the query works as on an empty collection.</p></li>
 <li><p>Paging can be controlled using <strong>offset</strong>, <strong>startAfter</strong>, or <strong>endBefore</strong>:</p>
-<ul>
+<ul class="simple">
 <li><p><code class="code docutils literal notranslate"><span class="pre">offset</span></code>
 Starts returning results from the specified numeric position.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">startAfter</span></code>
@@ -275,6 +275,9 @@ This is stable even if new items are added during the search.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">endBefore</span></code>
 Returns results before a specific object.</p></li>
 </ul>
+<p>If the specified object was updated or deleted in the meantime, the position is determined by its values of the
+<strong>sortObj</strong> fields. Include a field with unique values, such as an ID, at the end of <strong>sortObj</strong>.
+Otherwise, other items with the same sort values may be skipped. See <a class="reference internal" href="search.html"><span class="doc">Search or SearchOne</span></a> for details.</p>
 </li>
 <li><p>For sorting behavior, refer to the <a class="reference internal" href="sort.html#sort"><span class="std std-ref">sort</span></a> section.</p></li>
 <li><p>For auditing or reasoning metadata, you can optionally use the <code class="code docutils literal notranslate"><span class="pre">cause</span></code> parameter.</p></li>
@@ -325,13 +328,17 @@ Returns results before a specific object.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="cloneable_file.html">CloneableFile or Raw Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="add.html">Add items</a></li>
 <li class="toctree-l2"><a class="reference internal" href="update.html">Update or UpdateOne</a></li>
+<li class="toctree-l2"><a class="reference internal" href="patch.html">Patch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upsert.html">Upsert</a></li>
 <li class="toctree-l2"><a class="reference internal" href="delete.html">Delete or DeleteOne</a></li>
 <li class="toctree-l2"><a class="reference internal" href="search.html">Search or SearchOne</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">GetAll</a></li>
+<li class="toctree-l2"><a class="reference internal" href="search_text.html">SearchText</a></li>
 <li class="toctree-l2"><a class="reference internal" href="conform_to_template.html">ConformToTemplate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rename_field.html">RenameField</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mask.html">Mask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="get_keys.html">GetKeys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_schema.html">GetSchema</a></li>
 <li class="toctree-l2"><a class="reference internal" href="count.html">Count</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate.html">Aggregate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aggregate_join_group.html">Aggregate: Joins &amp; Groups</a></li>
@@ -341,6 +348,7 @@ Returns results before a specific object.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="remove_collection.html">Remove Collection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="merge.html">Merge</a></li>
 <li class="toctree-l2"><a class="reference internal" href="transaction.html">Transaction Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dry_run.html">DryRunQuery</a></li>
 <li class="toctree-l2"><a class="reference internal" href="send_to_server.html">Appendix: Send to server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="nodes.html">Appendix: Nodes for Search</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sort.html">Appendix: Sort</a></li>
@@ -350,6 +358,7 @@ Returns results before a specific object.</p></li>
 <li class="toctree-l1"><a class="reference internal" href="../db_listeners.html">DB Listeners</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../server.html">Server-Side Coding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../best_practice.html">Best Practices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_ai.html">Queries Written by AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ai_prompt.html">Using with AI Assistants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api/delta_trace_db.html">Python version API Reference</a></li>
@@ -362,7 +371,7 @@ Returns results before a specific object.</p></li>
   <li><a href="../index.html">Documentation overview</a><ul>
   <li><a href="../queries.html">Query Operations</a><ul>
       <li>Previous: <a href="search.html" title="previous chapter">Search or SearchOne</a></li>
-      <li>Next: <a href="conform_to_template.html" title="next chapter">ConformToTemplate</a></li>
+      <li>Next: <a href="search_text.html" title="next chapter">SearchText</a></li>
   </ul></li>
   </ul></li>
 </ul>
