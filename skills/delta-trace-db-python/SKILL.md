@@ -1,6 +1,6 @@
 ---
 name: delta-trace-db-python
-description: Write correct Python code for DeltaTraceDB (delta-trace-db on PyPI, imported as delta_trace_db), an in-memory NoSQL database whose queries are serializable classes. Use this skill whenever Python code imports or mentions delta_trace_db, DeltaTraceDatabase, QueryBuilder, RawQueryBuilder, TransactionQuery or its query nodes, or when the user wants to store, search, sort, page, aggregate or audit data with DeltaTraceDB in Python, or run it on a server (e.g. FastAPI) with per-collection permissions, even if they only describe the task without naming every class.
+description: Write correct Python code for DeltaTraceDB (delta-trace-db on PyPI, imported as delta_trace_db), an in-memory NoSQL database whose queries are serializable classes, and for its disk-based version delta-trace-db-disk (delta_trace_db_disk). Use this skill whenever Python code imports or mentions delta_trace_db, delta_trace_db_disk, DeltaTraceDatabase, DeltaTraceDiskDatabase, QueryBuilder, RawQueryBuilder, TransactionQuery or its query nodes, or when the user wants to store, search, sort, page, aggregate, persist, undo or audit data with DeltaTraceDB in Python, or run it on a server (e.g. FastAPI) with per-collection permissions, even if they only describe the task without naming every class.
 ---
 
 # DeltaTraceDB for Python
@@ -21,6 +21,7 @@ read the file that matches the task before writing non-trivial code.
 | count / sum / min / max / mean, joins across collections, grouping by key or period (`aggregate` query) | `references/aggregate.md` |
 | Cause / Actor / Permission, server-side execution (FastAPI), saving and loading, listeners | `references/metadata_and_server.md` |
 | JSON queries written by an AI, `QueryFormatError`, warnings, result size limits, `DryRunQuery`, `UtilLlm` | `references/ai.md` |
+| Saving to disk without a server or another database, history of changes, undo, restore to a past point (`delta-trace-db-disk`) | `references/disk.md` |
 | Argument names that are not plain snake_case, enum member names, JSON keys | `references/naming.md` |
 
 ## Core rules
@@ -55,6 +56,7 @@ read the file that matches the task before writing non-trivial code.
 10. **The database is in memory and runs one query at a time.** One instance can be shared by threads (queries and
     transactions are protected by a lock; do not touch `collection(...).raw` directly in that case), but not by
     processes: run one instance in a single server process, or load a per-user database on demand.
+    To keep the data on disk instead, see `references/disk.md`.
 
 ## Quick start
 

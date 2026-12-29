@@ -55,10 +55,12 @@ What the Skills Cover
 - **Metadata and server-side use**: Cause, Actor, Permission, TemporalTrace, and server-side execution
 - **Queries written by AI**: errors and warnings, smaller results, DryRunQuery, and UtilLlm for local LLMs
 - **Persistence and listeners**: saving and restoring the database and queries, and UI listeners
+- **Disk-based version**: saving to disk, history, undo and restore with ``delta-trace-db-disk`` (Python) / ``delta_trace_db_disk`` (Dart)
 - **Python naming**: trailing underscores (**type_**, **from_**, **reversed_**), Actor arguments,
   enum member names, and JSON keys (Python skill only)
 
 .. note::
 
-   Every code example in the skills has been executed and checked against DeltaTraceDB 0.11.3.
+   Every code example in the skills has been executed and checked against DeltaTraceDB 0.11.3
+   and its disk-based version 0.11.3.
    The skills are updated together with the library when the API changes.

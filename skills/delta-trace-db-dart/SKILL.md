@@ -1,6 +1,6 @@
 ---
 name: delta-trace-db-dart
-description: Write correct Dart / Flutter code for DeltaTraceDB (the delta_trace_db package on pub.dev), an in-memory NoSQL database whose queries are serializable classes. Use this skill whenever Dart or Flutter code imports or mentions delta_trace_db, DeltaTraceDatabase, QueryBuilder, RawQueryBuilder, TransactionQuery or its query nodes, or when the user wants to store, search, sort, page, aggregate or audit data with DeltaTraceDB in Dart, or use it for Flutter state management, even if they only describe the task without naming every class.
+description: Write correct Dart / Flutter code for DeltaTraceDB (the delta_trace_db package on pub.dev), an in-memory NoSQL database whose queries are serializable classes, and for its disk-based version delta_trace_db_disk. Use this skill whenever Dart or Flutter code imports or mentions delta_trace_db, delta_trace_db_disk, DeltaTraceDatabase, DeltaTraceDiskDatabase, QueryBuilder, RawQueryBuilder, TransactionQuery or its query nodes, or when the user wants to store, search, sort, page, aggregate, persist, undo or audit data with DeltaTraceDB in Dart, or use it for Flutter state management, even if they only describe the task without naming every class.
 ---
 
 # DeltaTraceDB for Dart
@@ -21,6 +21,7 @@ read the file that matches the task before writing non-trivial code.
 | count / sum / min / max / mean, joins across collections, grouping by key or period (`aggregate` query) | `references/aggregate.md` |
 | Cause / Actor / Permission, server-side execution, saving and loading, listeners | `references/metadata_and_server.md` |
 | JSON queries written by an AI, `QueryFormatError`, warnings, result size limits, `DryRunQuery`, `UtilLlm` | `references/ai.md` |
+| Saving to disk without a server or another database, history of changes, undo, restore to a past point (`delta_trace_db_disk`) | `references/disk.md` |
 
 ## Core rules
 
@@ -47,6 +48,7 @@ read the file that matches the task before writing non-trivial code.
    `PortableDecimal` / `PortableRational` objects; `int` and `double` values are treated as conversion failures.
 8. **The database is single-threaded and in memory.** Do not share one instance across isolates;
    run one instance per server, or load a per-user database on demand.
+   To keep the data on disk instead, see `references/disk.md`.
 
 ## Quick start
 
