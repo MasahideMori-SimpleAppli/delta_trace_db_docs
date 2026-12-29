@@ -119,6 +119,7 @@ Python</label><div class="sd-tab-content docutils">
 <ul class="simple">
 <li><p><strong>text</strong> can be some words or a sentence. Words with the same meaning can be joined with <code class="code docutils literal notranslate"><span class="pre">|</span></code>,
 such as <code class="code docutils literal notranslate"><span class="pre">undo|cancel</span></code>.</p></li>
+<li><p><strong>text</strong> can have up to 1000 characters. The query fails if it is longer (0.11.3 or later).</p></li>
 <li><p>Not all of the words have to be found. Rare words count more.</p></li>
 <li><p>Upper and lower case, full and half width, and hiragana and katakana are not distinguished.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">QueryResult.scores</span></code> has a value of up to 1.0 for each item of <strong>result</strong>, in the same order.</p></li>

@@ -849,7 +849,7 @@ All items are scanned. It compares characters, not meanings, so “京都” als
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> (<em>str</em>) – The collection name in DB.</p></li>
-<li><p><strong>text</strong> (<em>str</em>) – The words to look for. A sentence can also be used.
+<li><p><strong>text</strong> (<em>str</em>) – The words to look for, up to 1000 characters. A sentence can also be used.
 Words with the same meaning can be joined with “|”, such as “undo|cancel”.</p></li>
 <li><p><strong>text_fields</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em>) – The fields to look in. If None, all strings in the items are used, including nested ones.</p></li>
 <li><p><strong>query_node</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="delta_trace_db.query.nodes.query_node.html#delta_trace_db.query.nodes.query_node.QueryNode" title="delta_trace_db.query.nodes.query_node.QueryNode"><em>QueryNode</em></a><em>]</em>) – Only the items that match this condition are searched.</p></li>

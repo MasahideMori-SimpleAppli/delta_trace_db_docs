@@ -588,8 +588,12 @@ toDictを連鎖的に呼び出すようにしてください。</p>
 <dt class="sig sig-object py" id="delta_trace_db.query.nodes.comparison_node.FieldMatchesRegex">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">delta_trace_db.query.nodes.comparison_node.</span></span><span class="sig-name descname"><span class="pre">FieldMatchesRegex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#delta_trace_db.query.nodes.comparison_node.FieldMatchesRegex" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="delta_trace_db.query.nodes.query_node.html#delta_trace_db.query.nodes.query_node.QueryNode" title="delta_trace_db.query.nodes.query_node.QueryNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">QueryNode</span></code></a></p>
-<p>(en) Query node for “RegExp(pattern).hasMatch(field)” operation.</p>
-<p>(ja) “RegExp(pattern).hasMatch(field)” 演算のためのクエリノード。</p>
+<p>(en) Query node for “RegExp(pattern).hasMatch(field)” operation.
+A pattern such as “(a+)+$” can block the process for a long time.
+Do not use patterns from untrusted users.</p>
+<p>(ja) “RegExp(pattern).hasMatch(field)” 演算のためのクエリノード。
+“(a+)+$” のようなパターンは、処理を長時間止めることがあります。
+信頼できない利用者からのパターンは使わないでください。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

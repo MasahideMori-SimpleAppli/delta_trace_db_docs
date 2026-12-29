@@ -86,6 +86,7 @@ Notes
 
 - **text** can be some words or a sentence. Words with the same meaning can be joined with :code:`|`,
   such as :code:`undo|cancel`.
+- **text** can have up to 1000 characters. The query fails if it is longer (0.11.3 or later).
 - Not all of the words have to be found. Rare words count more.
 - Upper and lower case, full and half width, and hiragana and katakana are not distinguished.
 - :code:`QueryResult.scores` has a value of up to 1.0 for each item of **result**, in the same order.

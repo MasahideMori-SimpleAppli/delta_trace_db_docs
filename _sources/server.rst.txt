@@ -95,6 +95,8 @@ Example:
    **FieldMatchesRegex** runs the regular expression in the query as it is. A pattern such as :code:`(a+)+$` can
    block the server for a long time even with a single short value.
    Before executing queries from untrusted users, reject those that contain this node.
+   With DeltaTraceDB 0.11.3 or later, set :code:`denyRegex: true` / :code:`deny_regex=True` in the **Permission**
+   of each collection. Queries that contain this node are then not permitted.
 
 4. It **stores the query**, handles any errors, and then returns the results to the front end.
 

@@ -286,6 +286,7 @@ Case, full / half width and hiragana / katakana are not distinguished, and not a
 Join words with the same meaning with `|`. Without `text_fields`, all strings in the items are used.
 `query_node` limits the items, `sort_obj` orders items with the same score; `offset` and `limit` work,
 `start_after` does not. It compares characters, not meanings. Requires DeltaTraceDB 0.11.0 or later.
+From 0.11.3, the query fails if `text` is longer than 1000 characters.
 
 ```python
 st = db.execute_query(RawQueryBuilder.search_text(

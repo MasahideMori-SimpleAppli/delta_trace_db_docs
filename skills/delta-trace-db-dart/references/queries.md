@@ -364,6 +364,7 @@ Case, full / half width and hiragana / katakana are not distinguished, and not a
 Join words with the same meaning with `|`. Without `textFields`, all strings in the items are used.
 `queryNode` limits the items, `sortObj` orders items with the same score; `offset` and `limit` work,
 `startAfter` does not. It compares characters, not meanings. Requires DeltaTraceDB 0.11.0 or later.
+From 0.11.3, the query fails if `text` is longer than 1000 characters.
 
 ```dart
 final st = db.executeQuery(

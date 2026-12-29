@@ -40,22 +40,26 @@
 <p class="rubric">Classes</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Permission</span></code></a>(allows)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#delta_trace_db.query.cause.permission.Permission" title="delta_trace_db.query.cause.permission.Permission"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Permission</span></code></a>(allows[, deny_regex])</p></td>
 <td><p>(en) This class deals with database permissions.</p></td>
 </tr>
 </tbody>
 </table>
 <dl class="py class">
 <dt class="sig sig-object py" id="delta_trace_db.query.cause.permission.Permission">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">delta_trace_db.query.cause.permission.</span></span><span class="sig-name descname"><span class="pre">Permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">allows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="delta_trace_db.query.enum_query_type.html#delta_trace_db.query.enum_query_type.EnumQueryType" title="delta_trace_db.query.enum_query_type.EnumQueryType"><span class="pre">EnumQueryType</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#delta_trace_db.query.cause.permission.Permission" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">delta_trace_db.query.cause.permission.</span></span><span class="sig-name descname"><span class="pre">Permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">allows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="delta_trace_db.query.enum_query_type.html#delta_trace_db.query.enum_query_type.EnumQueryType" title="delta_trace_db.query.enum_query_type.EnumQueryType"><span class="pre">EnumQueryType</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deny_regex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#delta_trace_db.query.cause.permission.Permission" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CloneableFile</span></code></p>
 <p>(en) This class deals with database permissions.</p>
 <p>(ja) データベースのパーミッションに関するクラスです。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>allows</strong> (<em>List</em><em>[</em><a class="reference internal" href="delta_trace_db.query.enum_query_type.html#delta_trace_db.query.enum_query_type.EnumQueryType" title="delta_trace_db.query.enum_query_type.EnumQueryType"><em>EnumQueryType</em></a><em>]</em>) – Only calls of the specified type are allowed.
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>allows</strong> (<em>List</em><em>[</em><a class="reference internal" href="delta_trace_db.query.enum_query_type.html#delta_trace_db.query.enum_query_type.EnumQueryType" title="delta_trace_db.query.enum_query_type.EnumQueryType"><em>EnumQueryType</em></a><em>]</em>) – Only calls of the specified type are allowed.
 If you attempt to process a query of a type not specified here,
-the QueryResult will return false.</p>
+the QueryResult will return false.</p></li>
+<li><p><strong>deny_regex</strong> (<em>bool</em>) – If True, queries whose query_node contains FieldMatchesRegex are not permitted.
+Versions before 0.11.3 ignore this.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> – Throws on ValueError if the allows is None.</p>
@@ -108,7 +112,7 @@ to_dictを連鎖的に呼び出すようにしてください。</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="delta_trace_db.query.cause.permission.Permission.version">
-<span class="sig-name descname"><span class="pre">version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'1'</span></em><a class="headerlink" href="#delta_trace_db.query.cause.permission.Permission.version" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">version</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'2'</span></em><a class="headerlink" href="#delta_trace_db.query.cause.permission.Permission.version" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>

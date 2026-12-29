@@ -40,6 +40,7 @@ By design, `update`, `updateOne`, `delete`, `deleteOne`, `renameField`, `mask`, 
 To allow writing only, grant only `add`, which returns only the added items.
 A pattern of `FieldMatchesRegex` such as `(a+)+$` can block the server for a long time even with a single short value,
 so reject queries containing it if they come from untrusted users.
+From 0.11.3, `denyRegex: true` in the `Permission` of each collection does this (the default allows them).
 Grant `aggregate` only together with read access: counts and min / max values can reveal the
 contents of a collection even though no items are returned.
 
