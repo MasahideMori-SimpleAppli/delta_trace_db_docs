@@ -49,7 +49,7 @@ When the future completes with a successful result, the change is on the disk; t
   Use queries, `collectionToDict(name)`, `importDict(src)` and `toDict()`.
 - Results are copies; editing them does not change the database.
 - File problems throw instead of returning a failed result: `DiskDatabaseException` (`DatabaseLockedException`,
-  `CorruptedException`, `UnsupportedFormatException`, `WriteFailedException`) or `FileSystemException`.
+  `CorruptedException`, `DecodeException`, `UnsupportedFormatException`, `WriteFailedException`) or `FileSystemException`.
   If writes are still refused after a `WriteFailedException`, close and open the database; the saved data is not lost.
 - Values that are not JSON (such as `DateTime` objects) and unpaired surrogates cannot be saved; the query fails.
 - Each commit waits for the disk. Put many items in one `add` (about 1000 at a time), or many queries in one transaction.
@@ -63,7 +63,7 @@ try {
 ```
 
 Options of `open`: `create = true`, `sync = true` (`false` is faster, but the last commits may be lost on power failure),
-`compactBytes`, `autoCompact = true`, `cacheBlocks`, `lockTimeout`.
+`compactBytes`, `autoCompact = true`, `cacheBlocks`, `lockTimeout`, `encode` and `decode` (see Encryption).
 
 ## Flutter
 
@@ -144,6 +144,22 @@ await db.close();
 
 - The destination must not exist or must be empty. Never copy the directory of an open database with other tools.
 - The history grows until it is purged. For long use, regularly make a savepoint and purge the history before it.
-- **Nothing is encrypted**, and deleted or masked values remain in the history. To erase personal data, delete or mask it with a query
+- **Nothing is encrypted by default** (see below), and deleted or masked values remain in the history. To erase personal data, delete or mask it with a query
   and then call `purgeHistory()` without arguments. Backups made earlier still contain it.
   Do not put backups or restored copies in shared directories such as `/tmp`.
+
+## Encryption
+
+From 0.11.3+1, pass `encode` and `decode` (both `Uint8List Function(Uint8List)`) to `open` to convert all files:
+`DeltaTraceDiskDatabase.open(path, encode: encrypt, decode: decrypt)`.
+
+- Copy the AES-GCM functions for `webcrypto` (Dart 3.13.3 or later) from
+  https://github.com/MasahideMori-SimpleAppli/delta_trace_db_disk/blob/main/encryption_example/lib/aes_gcm.dart .
+  The functions must be synchronous, although `webcrypto` returns futures; that file shows how to call it.
+  Do not use `pointycastle` for this: it is too slow.
+- Specify both every time. Without them or with a wrong key, opening throws `DecodeException` and changes nothing.
+- An existing database cannot be converted in place. Move the contents to a new one with `importDict` (without its history).
+- Backups and restored databases are also encrypted, but `exportFile` writes plain JSON.
+- If the key is lost, the database and its backups cannot be opened. Do not write the key in the source code;
+  in Flutter, keep it with a package such as `flutter_secure_storage`.
+- The functions are copied to other isolates, so they must not capture objects that cannot be sent, such as a `State` or a `BuildContext`.

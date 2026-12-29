@@ -41,7 +41,7 @@ When a query returns success, the change is on the disk; there is nothing to sav
 - There is no `collection()`, `raw`, `find_collection()`, `remove_collection()`, `from_dict()` or `clone()`.
   Use queries, `collection_to_dict(name)`, `import_dict(src)` and `to_dict()`.
 - File problems raise exceptions instead of returning a failed result: `DiskDatabaseError` (`DatabaseLockedError`,
-  `CorruptedError`, `UnsupportedFormatError`, `WriteFailedError`) or `OSError`. If the message of `WriteFailedError` tells you to
+  `CorruptedError`, `DecodeError`, `UnsupportedFormatError`, `WriteFailedError`) or `OSError`. If the message of `WriteFailedError` tells you to
   open the database again, close and open it; the saved data is not lost.
 - Integers over 64 bits and keys that are not strings cannot be saved; the query fails.
 - Each commit waits for the disk. Put many items in one `add`, or many queries in one transaction.
@@ -54,7 +54,7 @@ except DatabaseLockedError as e:
 ```
 
 Constructor options (all keyword-only): `create=True`, `sync=True` (`False` is faster, but the last commits may be lost on power
-failure), `compact_bytes`, `compaction="process"` (`"thread"` if processes cannot be created, `"manual"`), `cache_blocks`.
+failure), `compact_bytes`, `compaction="process"` (`"thread"` if processes cannot be created, `"manual"`), `cache_blocks`, `encode` and `decode` (see Encryption).
 
 ## Moving data and indexes
 
@@ -126,9 +126,39 @@ print(db.verify())  # []
 
 - The destination must not exist or must be empty. Never copy the directory of an open database with other tools.
 - The history grows until it is purged. For long use, regularly make a savepoint and purge the history before it.
-- **Nothing is encrypted**, and deleted or masked values remain in the history. To erase personal data, delete or mask it with a query
+- **Nothing is encrypted by default** (see below), and deleted or masked values remain in the history. To erase personal data, delete or mask it with a query
   and then call `purge_history()` without arguments. Backups made earlier still contain it.
   Do not put backups or restored copies in shared directories such as `/tmp`.
+
+## Encryption
+
+From 0.11.3.post1, pass `encode` and `decode` (bytes to bytes) to convert all files. Example with AES-GCM (`pip install cryptography`):
+
+```python
+import os
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+cipher = AESGCM(AESGCM.generate_key(bit_length=256))  # keep the real key in a safe place, not next to the database
+
+
+def encrypt(data: bytes) -> bytes:
+    nonce = os.urandom(12)  # always new
+    return nonce + cipher.encrypt(nonce, data, None)
+
+
+def decrypt(data: bytes) -> bytes:
+    return cipher.decrypt(data[:12], data[12:], None)  # raises if the key or the data is wrong
+
+
+with DeltaTraceDiskDatabase("secret_db", encode=encrypt, decode=decrypt) as secret:
+    secret.import_dict(db.to_dict())  # an existing database cannot be converted in place; move it (without its history)
+    print(secret.verify())  # []
+```
+
+- Specify both every time. Without them or with a wrong key, opening raises `DecodeError` and changes nothing.
+- Backups and restored databases are also encrypted, but `export_file` writes plain JSON.
+- If the key is lost, the database and its backups cannot be opened. Do not write the key in the source code.
+- The functions must be thread-safe. `dtdb` cannot open such a database directly; use `LocalServer` in the program that has it open.
 
 ## Letting AIs use the database (MCP)
 
