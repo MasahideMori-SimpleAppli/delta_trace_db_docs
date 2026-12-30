@@ -40,15 +40,22 @@ Dart / Flutter:
 
    dart run skills@ get
 
+This command only looks at the direct dependencies of your project.
+If only the disk-based version is in the dependencies, a small skill that points to the skill above is installed instead,
+and the AI assistant reads it from the installed package.
+
 Python (:code:`--claude` also installs it for Claude Code):
 
 .. code-block:: bash
 
-   uvx library-skills --claude
+   uvx library-skills --claude --skill delta-trace-db-python
 
-These commands only look at the direct dependencies of your project.
-The skills above also cover the disk-based version. If only the disk-based version is in the dependencies, a small skill that points to them is installed instead,
-and the AI assistant reads them from the installed package.
+This also works if only the disk-based version is in the dependencies.
+Without :code:`--skill`, you can choose from the skills of the direct dependencies in :code:`pyproject.toml`.
+If your project has no :code:`pyproject.toml` (for example, only :code:`requirements.txt`), the skills of all installed packages are offered,
+so check which ones you install.
+
+The skills above also cover the disk-based version.
 
 You can also copy the skill folder into the skills directory of your AI assistant yourself.
 For example, with Claude Code:

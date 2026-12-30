@@ -70,13 +70,18 @@ Run the following command in your project after adding DeltaTraceDB to its depen
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dart<span class="w"> </span>run<span class="w"> </span>skills@<span class="w"> </span>get
 </pre></div>
 </div>
+<p>This command only looks at the direct dependencies of your project.
+If only the disk-based version is in the dependencies, a small skill that points to the skill above is installed instead,
+and the AI assistant reads it from the installed package.</p>
 <p>Python (<code class="code docutils literal notranslate"><span class="pre">--claude</span></code> also installs it for Claude Code):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uvx<span class="w"> </span>library-skills<span class="w"> </span>--claude
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uvx<span class="w"> </span>library-skills<span class="w"> </span>--claude<span class="w"> </span>--skill<span class="w"> </span>delta-trace-db-python
 </pre></div>
 </div>
-<p>These commands only look at the direct dependencies of your project.
-The skills above also cover the disk-based version. If only the disk-based version is in the dependencies, a small skill that points to them is installed instead,
-and the AI assistant reads them from the installed package.</p>
+<p>This also works if only the disk-based version is in the dependencies.
+Without <code class="code docutils literal notranslate"><span class="pre">--skill</span></code>, you can choose from the skills of the direct dependencies in <code class="code docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.
+If your project has no <code class="code docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (for example, only <code class="code docutils literal notranslate"><span class="pre">requirements.txt</span></code>), the skills of all installed packages are offered,
+so check which ones you install.</p>
+<p>The skills above also cover the disk-based version.</p>
 <p>You can also copy the skill folder into the skills directory of your AI assistant yourself.
 For example, with Claude Code:</p>
 <ul class="simple">
