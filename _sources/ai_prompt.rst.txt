@@ -24,14 +24,32 @@ There is one skill per language. Install only the one for the language you use;
 each skill is self-contained, which avoids mixing up the Dart and Python APIs.
 
 - Dart / Flutter:
-  `skills/delta-trace-db-dart <https://github.com/MasahideMori-SimpleAppli/delta_trace_db_docs/tree/main/skills/delta-trace-db-dart>`__
+  `skills/delta-trace-db-dart <https://github.com/MasahideMori-SimpleAppli/delta_trace_db/tree/main/skills/delta-trace-db-dart>`__
 - Python:
-  `skills/delta-trace-db-python <https://github.com/MasahideMori-SimpleAppli/delta_trace_db_docs/tree/main/skills/delta-trace-db-python>`__
+  `delta_trace_db/.agents/skills/delta-trace-db-python <https://github.com/MasahideMori-SimpleAppli/delta_trace_db_py/tree/main/delta_trace_db/.agents/skills/delta-trace-db-python>`__
 
 How to Install
 --------------
 
-Copy the skill folder into the skills directory of your AI assistant.
+The skills are included in the packages, so you get the skill that matches the version you use.
+Run the following command in your project after adding DeltaTraceDB to its dependencies.
+
+Dart / Flutter:
+
+.. code-block:: bash
+
+   dart run skills@ get
+
+Python (:code:`--claude` also installs it for Claude Code):
+
+.. code-block:: bash
+
+   uvx library-skills --claude
+
+These commands only look at the direct dependencies of your project.
+If you use the disk-based version, also add :code:`delta_trace_db` (Dart) or :code:`delta-trace-db` (Python) to the dependencies.
+
+You can also copy the skill folder into the skills directory of your AI assistant yourself.
 For example, with Claude Code:
 
 - For one project: :code:`<your project>/.claude/skills/delta-trace-db-dart/`
@@ -61,6 +79,6 @@ What the Skills Cover
 
 .. note::
 
-   Every code example in the skills has been executed and checked against DeltaTraceDB 0.11.3
-   and its disk-based version 0.11.3.
+   Every code example in the skills has been executed and checked against DeltaTraceDB 0.11.4
+   and its disk-based version 0.11.4.
    The skills are updated together with the library when the API changes.

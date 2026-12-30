@@ -57,14 +57,26 @@ This is especially useful for:</p>
 each skill is self-contained, which avoids mixing up the Dart and Python APIs.</p>
 <ul class="simple">
 <li><p>Dart / Flutter:
-<a class="reference external" href="https://github.com/MasahideMori-SimpleAppli/delta_trace_db_docs/tree/main/skills/delta-trace-db-dart">skills/delta-trace-db-dart</a></p></li>
+<a class="reference external" href="https://github.com/MasahideMori-SimpleAppli/delta_trace_db/tree/main/skills/delta-trace-db-dart">skills/delta-trace-db-dart</a></p></li>
 <li><p>Python:
-<a class="reference external" href="https://github.com/MasahideMori-SimpleAppli/delta_trace_db_docs/tree/main/skills/delta-trace-db-python">skills/delta-trace-db-python</a></p></li>
+<a class="reference external" href="https://github.com/MasahideMori-SimpleAppli/delta_trace_db_py/tree/main/delta_trace_db/.agents/skills/delta-trace-db-python">delta_trace_db/.agents/skills/delta-trace-db-python</a></p></li>
 </ul>
 </section>
 <section id="how-to-install">
 <h2>How to Install<a class="headerlink" href="#how-to-install" title="Link to this heading">¶</a></h2>
-<p>Copy the skill folder into the skills directory of your AI assistant.
+<p>The skills are included in the packages, so you get the skill that matches the version you use.
+Run the following command in your project after adding DeltaTraceDB to its dependencies.</p>
+<p>Dart / Flutter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dart<span class="w"> </span>run<span class="w"> </span>skills@<span class="w"> </span>get
+</pre></div>
+</div>
+<p>Python (<code class="code docutils literal notranslate"><span class="pre">--claude</span></code> also installs it for Claude Code):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uvx<span class="w"> </span>library-skills<span class="w"> </span>--claude
+</pre></div>
+</div>
+<p>These commands only look at the direct dependencies of your project.
+If you use the disk-based version, also add <code class="code docutils literal notranslate"><span class="pre">delta_trace_db</span></code> (Dart) or <code class="code docutils literal notranslate"><span class="pre">delta-trace-db</span></code> (Python) to the dependencies.</p>
+<p>You can also copy the skill folder into the skills directory of your AI assistant yourself.
 For example, with Claude Code:</p>
 <ul class="simple">
 <li><p>For one project: <code class="code docutils literal notranslate"><span class="pre">&lt;your</span> <span class="pre">project&gt;/.claude/skills/delta-trace-db-dart/</span></code></p></li>
@@ -94,8 +106,8 @@ enum member names, and JSON keys (Python skill only)</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Every code example in the skills has been executed and checked against DeltaTraceDB 0.11.3
-and its disk-based version 0.11.3.
+<p>Every code example in the skills has been executed and checked against DeltaTraceDB 0.11.4
+and its disk-based version 0.11.4.
 The skills are updated together with the library when the API changes.</p>
 </div>
 </section>
