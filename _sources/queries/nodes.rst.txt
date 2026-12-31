@@ -31,6 +31,9 @@ Logical nodes are used to combine multiple conditions into composite expressions
 - **NotNode**
   Negates the result of the child node.
 
+With DeltaTraceDB 0.12.0 or later, a query in JSON whose logical nodes are nested more than 100 levels is refused with
+**QueryFormatError**.
+
 
 Comparison Nodes
 ----------------------------

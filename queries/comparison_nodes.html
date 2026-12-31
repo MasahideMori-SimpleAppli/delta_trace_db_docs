@@ -202,8 +202,9 @@ numbers within 64 bits (<code class="docutils literal notranslate"><span class="
 are not converted, and bool values are not converted to numbers.</p></li>
 <li><p><strong>NaN and infinity</strong>: <code class="docutils literal notranslate"><span class="pre">Infinity</span></code> is equal to itself, but <code class="docutils literal notranslate"><span class="pre">NaN</span></code> is not equal to any number, including itself.
 To search for <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, use <code class="docutils literal notranslate"><span class="pre">string_</span></code> with <code class="docutils literal notranslate"><span class="pre">&quot;NaN&quot;</span></code>.</p></li>
-<li><p><strong>Order of strings</strong>: greater / less comparisons of strings that contain emoji or some kanji (characters outside the
-Unicode BMP) can give different results in the Dart and Python versions.</p></li>
+<li><p><strong>Order of strings</strong>: greater / less comparisons use the order of Unicode code points in both the Dart and Python versions.
+Before DeltaTraceDB 0.12.0, comparisons of strings that contain emoji or some kanji (characters outside the
+Unicode BMP) could give different results in the Dart version.</p></li>
 <li><p><strong>Large numbers</strong>: an integer above 2<sup>53</sup> compared with a floating-point number can give different results in the
 Dart and Python versions.</p></li>
 <li><p><strong>boolean_</strong> accepts only <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code> (case-insensitive) and bool values.</p></li>

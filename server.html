@@ -117,7 +117,8 @@ To allow writing only, grant only <strong>add</strong>. It returns only the adde
 block the server for a long time even with a single short value.
 Before executing queries from untrusted users, reject those that contain this node.
 With DeltaTraceDB 0.11.3 or later, set <code class="code docutils literal notranslate"><span class="pre">denyRegex:</span> <span class="pre">true</span></code> / <code class="code docutils literal notranslate"><span class="pre">deny_regex=True</span></code> in the <strong>Permission</strong>
-of each collection. Queries that contain this node are then not permitted.</p>
+of each collection. Queries that contain this node are then not permitted.
+With DeltaTraceDB 0.12.0 or later, this also applies to <strong>aggregate</strong> queries that join the collection.</p>
 </div>
 <ol class="arabic simple" start="4">
 <li><p>It <strong>stores the query</strong>, handles any errors, and then returns the results to the front end.</p></li>

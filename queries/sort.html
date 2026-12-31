@@ -211,7 +211,8 @@ converts numbers (0 is false, others are true) and the strings <code class="docu
 <li><p>With <code class="docutils literal notranslate"><span class="pre">auto_</span></code>, int and double (float) values cannot be sorted together, and the query fails without changing anything.
 Specify <code class="docutils literal notranslate"><span class="pre">floatStrict_</span></code> to sort them.</p></li>
 <li><p>Items with equal values keep their original order (DeltaTraceDB 0.9.0 or later).</p></li>
-<li><p>Strings that contain emoji may be ordered differently in the Dart and Python versions.</p></li>
+<li><p>Strings are sorted in the order of Unicode code points. Before DeltaTraceDB 0.12.0, strings that contain emoji
+could be ordered differently in the Dart version.</p></li>
 <li><p>With <code class="docutils literal notranslate"><span class="pre">datetime_</span></code>, when a timezone-aware value is compared with a naive value, the naive value is treated as null,
 so aware values come first and naive values follow them.
 To sort them together, specify <strong>naiveUtcOffsetMinutes / naive_utc_offset_minutes</strong> (e.g. 540 for UTC+9).</p></li>

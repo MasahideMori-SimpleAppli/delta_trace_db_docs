@@ -97,6 +97,7 @@ Example:
    Before executing queries from untrusted users, reject those that contain this node.
    With DeltaTraceDB 0.11.3 or later, set :code:`denyRegex: true` / :code:`deny_regex=True` in the **Permission**
    of each collection. Queries that contain this node are then not permitted.
+   With DeltaTraceDB 0.12.0 or later, this also applies to **aggregate** queries that join the collection.
 
 4. It **stores the query**, handles any errors, and then returns the results to the front end.
 

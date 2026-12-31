@@ -38,6 +38,8 @@ Errors and Warnings
 
 If a query in JSON has a wrong or missing value, **QueryFormatError** says where it is and what can be used instead.
 It is a subclass of **ArgumentError** in Dart and of **ValueError** in Python.
+With DeltaTraceDB 0.12.0 or later, values of a wrong kind are refused in the same way in both versions
+(e.g. :code:`"returnData": "false"` instead of :code:`false`).
 
 With :code:`"withWarnings": true`, probable mistakes in a valid query, such as a field name that does not exist, are
 returned in :code:`QueryResult.warnings`. The query is executed even if there are warnings.

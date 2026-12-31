@@ -100,6 +100,15 @@ The message says what can be used instead, so it can be returned to an AI as it 
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="delta_trace_db.query.query_format_error.QueryFormatError.value">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.query.query_format_error.QueryFormatError.value" title="Link to this definition">¶</a></dt>
+<dd><p>(en) Returns the value of the key, and raises an exception if it is not of the kind.
+If it is not required, None is returned for a missing key or None.</p>
+<p>(ja) キーの値を返します。種類が違う場合は例外にします。
+必須でない場合は、キーが無いときと None のときに None を返します。</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.query.query_format_error.QueryFormatError.with_traceback">
 <span class="sig-name descname"><span class="pre">with_traceback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tb</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#delta_trace_db.query.query_format_error.QueryFormatError.with_traceback" title="Link to this definition">¶</a></dt>
 <dd><p>Set self.__traceback__ to tb and return self.</p>

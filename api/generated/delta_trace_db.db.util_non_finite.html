@@ -52,19 +52,28 @@
 <p>(en) Utilities for storing NaN, Infinity and -Infinity in JSON, which has
 no notation for them. They are converted to a dict such as
 <code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;NaN&quot;}</span></code> by to_dict and converted back to a float by from_dict.
+Note: A regular dict of the exact form <code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;NaN&quot;}</span></code>,
+<code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;Infinity&quot;}</span></code>, or <code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;-Infinity&quot;}</span></code> is reserved as
+this marker and will be decoded as a float after serialization.
 The results are identical to the Dart version.</p>
 <p>(ja) JSON に表記が無い NaN、Infinity、-Infinity を保存するためのユーティリティです。
 to_dict で <code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;NaN&quot;}</span></code> のような辞書に変換し、from_dict で小数に戻します。
+注意: <code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;NaN&quot;}</span></code>、<code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;Infinity&quot;}</span></code>、<code class="docutils literal notranslate"><span class="pre">{&quot;$float&quot;:</span> <span class="pre">&quot;-Infinity&quot;}</span></code>
+と完全に一致する通常の辞書はマーカーとして予約されており、シリアライズ後の復元時に
+小数として解釈されます。
 結果はDart版と同一になります。</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.db.util_non_finite.UtilNonFinite.decode">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.decode" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.decode" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Returns a copy of a value in which the dicts made by encode are
 converted back to non-finite numbers.</p>
 <p>(ja) encode で作られた辞書を、有限でない小数に戻したコピーを返します。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p></li>
+<li><p><strong>depth</strong> (<em>int</em>) – This is an internal parameter to limit recursive calls.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -85,14 +94,17 @@ Other values are returned as they are.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="delta_trace_db.db.util_non_finite.UtilNonFinite.decode_map">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">decode_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.decode_map" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">decode_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#delta_trace_db.db.util_non_finite.UtilNonFinite.decode_map" title="Link to this definition">¶</a></dt>
 <dd><p>(en) Applies decode to each value of a dict that is always a dict, such
 as an item. Other values are returned as they are.</p>
 <p>(ja) アイテムのように必ず辞書である値について、中の各値に decode を適用します。
 辞書以外の値はそのまま返します。</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p></li>
+<li><p><strong>depth</strong> (<em>int</em>) – This is an internal parameter to limit recursive calls.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -107,9 +119,10 @@ to dicts that can be stored in JSON.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>value</strong> (<em>Any</em>) – The conversion target.</p></li>
-<li><p><strong>strict</strong> (<em>bool</em>) – If true, raises ValueError on unsupported types and excessive depth,
+<li><p><strong>strict</strong> (<em>bool</em>) – If true, raises ValueError on unsupported types,
 the same as UtilCopy.jsonable_deep_copy.
-If false, values of unsupported types are returned as they are.</p></li>
+If false, values of unsupported types are returned as they are.
+Excessive nesting depth always raises ValueError.</p></li>
 <li><p><strong>depth</strong> (<em>int</em>) – This is an internal parameter to limit recursive calls.</p></li>
 </ul>
 </dd>

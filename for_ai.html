@@ -67,7 +67,9 @@ See <a class="reference internal" href="server.html#server-side-coding"><span cl
 <section id="errors-and-warnings">
 <h2>Errors and Warnings<a class="headerlink" href="#errors-and-warnings" title="Link to this heading">¶</a></h2>
 <p>If a query in JSON has a wrong or missing value, <strong>QueryFormatError</strong> says where it is and what can be used instead.
-It is a subclass of <strong>ArgumentError</strong> in Dart and of <strong>ValueError</strong> in Python.</p>
+It is a subclass of <strong>ArgumentError</strong> in Dart and of <strong>ValueError</strong> in Python.
+With DeltaTraceDB 0.12.0 or later, values of a wrong kind are refused in the same way in both versions
+(e.g. <code class="code docutils literal notranslate"><span class="pre">&quot;returnData&quot;:</span> <span class="pre">&quot;false&quot;</span></code> instead of <code class="code docutils literal notranslate"><span class="pre">false</span></code>).</p>
 <p>With <code class="code docutils literal notranslate"><span class="pre">&quot;withWarnings&quot;:</span> <span class="pre">true</span></code>, probable mistakes in a valid query, such as a field name that does not exist, are
 returned in <code class="code docutils literal notranslate"><span class="pre">QueryResult.warnings</span></code>. The query is executed even if there are warnings.</p>
 <div class="sd-tab-set docutils">

@@ -236,6 +236,8 @@ Supported expressions include:
 - **popped.N[...]**
   Create a deep copy of the N-th source collection (0-based) object with specified fields removed.
 
+At least one field is required in the brackets of :code:`popped` (DeltaTraceDB 0.12.0 or later).
+
 If a source record is not found, all references to that source return **null**,
 including :code:`0` and :code:`popped.0[...]`.
 Fields whose names contain a comma cannot be referenced.

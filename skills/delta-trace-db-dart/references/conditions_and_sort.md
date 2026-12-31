@@ -164,7 +164,6 @@ print(jst.evaluate({"createdAt": "2025-06-01T00:00:00"})); // true
 - With `auto_`, `int` and `double` values cannot be sorted together and the query fails without changing anything;
   use `floatStrict_`.
 - `int_` and `boolean_` convert more values than in conditions (e.g. `1.9` is sorted as 1, `"yes"` as true).
-- Strings that contain emoji may be ordered differently (also in greater / less conditions) from the Python version.
 
 ```dart
 final db = DeltaTraceDatabase();
